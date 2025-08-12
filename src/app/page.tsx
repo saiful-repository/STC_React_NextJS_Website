@@ -1,6 +1,5 @@
-import HomePage from './[locale]/page';
+import { redirect } from 'next/navigation';
 
 export default function Home() {
-  // Render the English locale page directly
-  return <HomePage params={Promise.resolve({ locale: 'en' })} />;
+  redirect('/en');
 }

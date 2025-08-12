@@ -1,0 +1,76 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "installCommand": "npm install",
+  "devCommand": "npm run dev",
+  "regions": ["iad1"],
+  "functions": {
+    "src/app/[locale]/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/about/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/contact/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/careers/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/industries/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/solutions/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/news/page.tsx": {
+      "maxDuration": 30
+    },
+    "src/app/[locale]/blog/page.tsx": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/en"
+    },
+    {
+      "source": "/ar",
+      "destination": "/ar"
+    },
+    {
+      "source": "/en",
+      "destination": "/en"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+} 

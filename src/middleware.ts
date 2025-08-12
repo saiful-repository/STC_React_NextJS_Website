@@ -1,25 +1,30 @@
 import { NextRequest, NextResponse } from 'next/server';
 
 export function middleware(request: NextRequest) {
-  // Get the pathname from the request
-  const pathname = request.nextUrl.pathname;
+  const { pathname } = request.nextUrl;
 
-  // Only redirect the root path to /en
+  // Handle root path redirect
   if (pathname === '/') {
-    const url = request.nextUrl.clone();
-    url.pathname = '/en';
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(new URL('/en', request.url));
   }
 
-  // For all other paths, continue normally
+  // Handle locale paths
+  const pathnameHasLocale = /^\/(?:en|ar)(?:\/|$)/.test(pathname);
+
+  if (!pathnameHasLocale) {
+    // Redirect to default locale (en) if no locale is specified
+    const locale = 'en';
+    return NextResponse.redirect(
+      new URL(`/${locale}${pathname}`, request.url)
+    );
+  }
+
   return NextResponse.next();
 }
 
 export const config = {
   matcher: [
-    /*
-     * Match only the root path
-     */
-    '/',
+    // Skip all internal paths (_next)
+    '/((?!_next|api|favicon.ico|assets).*)',
   ],
 }; 
