@@ -1,0 +1,638 @@
+'use client';
+
+import React, { useState, useRef, useEffect } from 'react';
+
+// TypeScript declarations for reCAPTCHA
+declare global {
+  interface Window {
+    grecaptcha: {
+      render: (elementId: string, options: RecaptchaOptions) => number;
+      getResponse: (widgetId?: number) => string;
+      reset: (widgetId?: number) => void;
+    };
+  }
+}
+
+interface RecaptchaOptions {
+  sitekey: string;
+  theme?: 'light' | 'dark';
+  size?: 'normal' | 'compact' | 'invisible';
+}
+
+interface ContactFormProps {
+  title?: string;
+  subtitle?: string;
+  showContactInfo?: boolean;
+  className?: string;
+}
+
+export default function ContactForm({ 
+  title = "With you every step of the way.", 
+  subtitle = "Our team is ready to answer your inquiries and provide the support you need contact us now",
+  showContactInfo = true,
+  className = ""
+}: ContactFormProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showComplaintSection, setShowComplaintSection] = useState(false);
+  const [hasAccount, setHasAccount] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [showError, setShowError] = useState(false);
+  const [showThankYouModal, setShowThankYouModal] = useState(false);
+  const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
+  
+  const formRef = useRef<HTMLFormElement>(null);
+  const accountNumberRef = useRef<HTMLInputElement>(null);
+  const recaptchaRef = useRef<HTMLDivElement>(null);
+  
+  // Load reCAPTCHA script and initialize
+  useEffect(() => {
+    // Check if reCAPTCHA is already loaded
+    if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      setRecaptchaLoaded(true);
+      return;
+    }
+
+    // Check if script is already being loaded
+    const existingScript = document.querySelector('script[src*="recaptcha"]');
+    if (existingScript) {
+      const checkGrecaptcha = () => {
+        if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+          setRecaptchaLoaded(true);
+        } else {
+          setTimeout(checkGrecaptcha, 100);
+        }
+      };
+      checkGrecaptcha();
+      return;
+    }
+
+    // Load reCAPTCHA script
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    
+    script.onload = () => {
+      const checkGrecaptcha = () => {
+        if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+          setRecaptchaLoaded(true);
+        } else {
+          setTimeout(checkGrecaptcha, 100);
+        }
+      };
+      checkGrecaptcha();
+    };
+
+    script.onerror = () => {
+      console.error('Failed to load reCAPTCHA script');
+      // Continue without reCAPTCHA
+    };
+
+    document.head.appendChild(script);
+
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, []);
+
+  // Render reCAPTCHA when loaded
+  useEffect(() => {
+    if (recaptchaLoaded && recaptchaRef.current && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      // Clear the container first
+      recaptchaRef.current.innerHTML = '';
+      
+      // Render reCAPTCHA
+      try {
+        window.grecaptcha.render('recaptcha-container', {
+          sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
+          theme: 'light',
+          size: 'normal'
+        });
+      } catch (error) {
+        console.error('reCAPTCHA render error:', error);
+        // If render fails, we'll work without reCAPTCHA
+      }
+    }
+  }, [recaptchaLoaded]);
+  
+  const [formData, setFormData] = useState({
+    fullName: '',
+    company: '',
+    email: '',
+    phone: '',
+    city: '',
+    requestType: '',
+    service: '',
+    accountNumber: '',
+    subject: '',
+    message: ''
+  });
+
+  // Handle service selection for complaint section
+  const handleServiceChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const { value } = e.target;
+    setFormData(prev => ({ ...prev, service: value }));
+    
+    if (value === 'Complaint') {
+      setShowComplaintSection(true);
+    } else {
+      setShowComplaintSection(false);
+      setHasAccount(false);
+      setFormData(prev => ({ ...prev, accountNumber: '' }));
+    }
+  };
+
+  // Handle account checkbox
+  const handleAccountCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const checked = e.target.checked;
+    setHasAccount(checked);
+    if (!checked) {
+      setFormData(prev => ({ ...prev, accountNumber: '' }));
+    }
+  };
+
+  // Validate account number input (numbers only)
+  const handleAccountNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(/[^0-9]/g, '');
+    setFormData(prev => ({ ...prev, accountNumber: value }));
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setShowError(false);
+    setErrorMessage('');
+
+    try {
+      // Check if form is valid
+      if (!formRef.current?.checkValidity()) {
+        e.stopPropagation();
+        formRef.current?.classList.add('was-validated');
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Get reCAPTCHA response
+      let captchaToken = 'recaptcha-not-available';
+      if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
+        try {
+          const response = window.grecaptcha.getResponse();
+          if (response && response.length > 0) {
+            captchaToken = response;
+          } else {
+            setErrorMessage('Please confirm you are not a robot');
+            setShowError(true);
+            setIsSubmitting(false);
+            return;
+          }
+        } catch (error) {
+          console.error('reCAPTCHA getResponse error:', error);
+          // Continue without reCAPTCHA if there's an error
+        }
+      }
+
+      // Prepare form data
+      const submitData = {
+        fullName: formData.fullName,
+        companyName: formData.company,
+        email: formData.email,
+        mobileNumber: formData.phone,
+        city: formData.city,
+        requiredService: formData.service,
+        requestType: formData.requestType,
+        accountNumber: hasAccount ? formData.accountNumber : '',
+        subject: formData.subject,
+        message: formData.message,
+        captchaToken: captchaToken
+      };
+
+      // Debug: Log the payload being sent
+      console.log('Contact Form Payload:', submitData);
+
+      // Submit form via API
+      const response = await fetch('https://stc.nexacmstest.com/api/Contact/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submitData)
+      });
+
+      if (!response.ok) {
+        if (response.status === 400) {
+          throw new Error('bad_request');
+        } else if (response.status === 500) {
+          throw new Error('server_error');
+        }
+        throw new Error('unknown_error');
+      }
+
+      const data = await response.json();
+
+      if (data.status === true) {
+        // Show thank you modal
+        setShowThankYouModal(true);
+        
+        // Reset form
+        setFormData({
+          fullName: '',
+          company: '',
+          email: '',
+          phone: '',
+          city: '',
+          requestType: '',
+          service: '',
+          accountNumber: '',
+          subject: '',
+          message: ''
+        });
+        setShowComplaintSection(false);
+        setHasAccount(false);
+        formRef.current?.classList.remove('was-validated');
+        
+        // Reset reCAPTCHA
+        if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+          try {
+            window.grecaptcha.reset();
+          } catch (error) {
+            console.error('reCAPTCHA reset error:', error);
+          }
+        }
+      } else {
+        // Show error message for failed submission
+        setErrorMessage('We were unable to process your request. Please try again.');
+        setShowError(true);
+      }
+    } catch (error: unknown) {
+      console.error('Error:', error);
+      setShowError(true);
+
+      // Set appropriate error message based on error type
+      let errorText = 'We were unable to process your request. Please try again.';
+      if (error instanceof Error) {
+        if (error.message === 'bad_request') {
+          errorText = 'Please check the entered data and try again.';
+        } else if (error.message === 'server_error') {
+          errorText = 'An error occurred on the server. Please try again later.';
+        }
+      }
+
+      setErrorMessage(errorText);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const formContent = (
+    <form ref={formRef} id="contactForm" onSubmit={handleSubmit}>
+      <div className="row mb-3">
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="fullName">First Name</label>
+            <input 
+              type="text" 
+              className="form-control" 
+              id="fullName" 
+              name="fullName"
+              value={formData.fullName}
+              onChange={handleInputChange}
+              required 
+            />
+            <div className="invalid-feedback">Please enter your First Name</div>
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="company">Organization / Company Name</label>
+            <input 
+              type="text" 
+              className="form-control" 
+              id="company" 
+              name="company"
+              value={formData.company}
+              onChange={handleInputChange}
+              required 
+            />
+            <div className="invalid-feedback">Please enter your Organization / Company Name</div>
+          </div>
+        </div>
+      </div>
+      <div className="row mb-3">
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="email">Email Address</label>
+            <input 
+              type="email" 
+              className="form-control" 
+              id="email" 
+              name="email"
+              value={formData.email}
+              onChange={handleInputChange}
+              required 
+            />
+            <div className="invalid-feedback">Please enter a valid email address</div>
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="phone">Mobile Number</label>
+            <input 
+              type="tel" 
+              className="form-control" 
+              id="phone" 
+              name="phone"
+              value={formData.phone}
+              onChange={handleInputChange}
+              required 
+            />
+            <div className="invalid-feedback">Please enter a valid mobile number (10 digits)</div>
+          </div>
+        </div>
+      </div>
+      <div className="row mb-3">
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="city">City</label>
+            <select 
+              className="form-select" 
+              id="city" 
+              name="city"
+              value={formData.city}
+              onChange={handleInputChange}
+              required
+            >
+              <option value="">Select City</option>
+              <option value="riyadh">riyadh</option>
+              <option value="Mecca">Mecca</option>
+              <option value="Medina">Medina</option>
+              <option value="Eastern Province">Eastern Province</option>
+              <option value="Qassim">Qassim</option>
+              <option value="Asir">Asir</option>
+              <option value="Jazan">Jazan</option>
+              <option value="Najran">Najran</option>
+              <option value="Al Bahah">Al Bahah</option>
+              <option value="Hail">Hail</option>
+              <option value="Tabuk">Tabuk</option>
+              <option value="Northern Borders">Northern Borders</option>
+            </select>
+            <div className="invalid-feedback">Please select a city</div>
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="requestType">Required Service</label>
+            <select 
+              className="form-select" 
+              id="requestType" 
+              name="requestType"
+              value={formData.requestType}
+              onChange={handleInputChange}
+              required
+            >
+              <option value="">Select Service</option>
+              <option value="Forun">Forun by stc</option>
+              <option value="Tetra">Tetra</option>
+              <option value="Event Management">Event Management</option>
+              <option value="Business Critical Network">Business Critical Network by stc</option>
+              <option value="Other">Other</option>
+            </select>
+            <div className="invalid-feedback">Please select the required service</div>
+          </div>
+        </div>
+      </div>
+      <div className="row mb-3">
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="service">Request Type</label>
+            <select 
+              className="form-select" 
+              id="service" 
+              name="service"
+              value={formData.service}
+              onChange={handleServiceChange}
+              required
+            >
+              <option value="">Select Request Type</option>
+              <option value="General Inquiry">General Inquiry</option>
+              <option value="Suggestions">Suggestions</option>
+              <option value="Complaint">Complaint</option>
+              <option value="Other">Other</option>
+            </select>
+            <div className="invalid-feedback">Please select the request type</div>
+          </div>
+        </div>
+        <div className="col-md-6">
+          <div className="form-group">
+            <label htmlFor="accountNumber">Account Number</label>
+            <input 
+              ref={accountNumberRef}
+              type="text" 
+              className="form-control" 
+              id="accountNumber" 
+              name="accountNumber"
+              value={formData.accountNumber}
+              onChange={handleAccountNumberChange}
+              pattern="[0-9]*" 
+              inputMode="numeric"
+              disabled={!hasAccount}
+            />
+            <div className="invalid-feedback">Please enter a valid account number</div>
+          </div>
+        </div>
+      </div>
+      {showComplaintSection && (
+        <div className="row mb-3 complaint-section">
+          <div className="col-12">
+            <div className="form-check">
+              <input 
+                className="form-check-input" 
+                type="checkbox" 
+                id="hasAccount"
+                checked={hasAccount}
+                onChange={handleAccountCheckboxChange}
+              />
+              <label className="form-check-label" htmlFor="hasAccount">
+                Are you a current client?
+              </label>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="row mb-3">
+        <div className="col-12">
+          <div className="form-group">
+            <label htmlFor="subject">Subject</label>
+            <input 
+              type="text" 
+              className="form-control" 
+              id="subject" 
+              name="subject"
+              value={formData.subject}
+              onChange={handleInputChange}
+              required 
+            />
+            <div className="invalid-feedback">Please enter the subject</div>
+          </div>
+        </div>
+      </div>
+      <div className="row mb-3">
+        <div className="col-12">
+          <div className="form-group">
+            <label htmlFor="message">Your Message</label>
+            <textarea 
+              className="form-control" 
+              id="message" 
+              name="message"
+              value={formData.message}
+              onChange={handleInputChange}
+              rows={4} 
+              required
+            ></textarea>
+            <div className="invalid-feedback">Please enter your message</div>
+          </div>
+        </div>
+      </div>
+      <div className="row mb-3">
+        <div className="col-12">
+          <div className="form-group">
+            {recaptchaLoaded ? (
+              <div ref={recaptchaRef} id="recaptcha-container"></div>
+            ) : (
+              <div className="text-muted">
+                <small>Loading security verification...</small>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+      <div className="row mt-5">
+        <div className="col-12 d-flex justify-content-end">
+          <button type="submit" className="btn-default-red" id="submitBtn" disabled={isSubmitting}>
+            <span>{isSubmitting ? 'Sending...' : 'Send'}</span>
+          </button>
+        </div>
+      </div>
+      {showError && (
+        <div className="row mt-3">
+          <div className="col-12">
+            <div className="alert alert-danger" id="errorMessage">
+              <i className="fas fa-exclamation-circle me-2"></i>
+              <span>{errorMessage}</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </form>
+  );
+
+  // If showContactInfo is false, return just the form
+  if (!showContactInfo) {
+    return (
+      <>
+        {formContent}
+        
+        {/* Thank You Modal */}
+        {showThankYouModal && (
+          <div className="modal fade show" id="thankYouModal" style={{display: 'block'}} tabIndex={-1} aria-labelledby="thankYouModalLabel" aria-hidden="true">
+            <div className="modal-dialog modal-dialog-centered">
+              <div className="modal-content">
+                <div className="modal-body text-center">
+                  <button 
+                    type="button" 
+                    className="btn-close" 
+                    onClick={() => setShowThankYouModal(false)}
+                    aria-label="Close"
+                  ></button>
+                  <i className="fas fa-check-circle text-success mb-3"></i>
+                  <p>Your message has been sent successfully. We will contact you soon.</p>
+                </div>
+              </div>
+            </div>
+            <div className="modal-backdrop fade show"></div>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  // Return full component with contact info
+  return (
+    <>
+      <div className={`contact-inner ${className}`}>
+        <div className="container-fluid px-5">
+          <section className="contact-section" style={{backgroundImage: "url('/assets/img/contact-inner-banner.png')"}}>
+            <div className="row">
+              <div className="col-lg-6 d-flex justify-content-start">
+                <div className="form-box" data-aos="fade-up">
+                  {formContent}
+                </div>
+              </div>
+              <div className="col-lg-6 d-flex align-items-center">
+                <div className="contact-text text-white" data-aos="fade-down">
+                  <h2 className="mb-4">{title}</h2>
+                  <p className="lead">{subtitle}</p>
+                  <div className="contact-info">
+                    <ul className="list-unstyled d-flex flex-column gap-2">
+                      <li className="d-flex align-items-center gap-2">
+                        <div className="icon icon-phone">
+                          <img src="/assets/img/call.png" alt="phone" />
+                        </div>
+                        <a href="#">Unified number 909</a>
+                      </li>
+                      <li className="d-flex align-items-center gap-3">
+                        <div className="icon icon-email">
+                          <img src="/assets/img/email.png" alt="email" />
+                        </div>
+                        <a href="mailto:info@stcsc.sa">info@stcsc.sa</a>
+                      </li>
+                      <li className="d-flex align-items-center gap-3">
+                        <div className="icon icon-location">
+                          <img src="/assets/img/build.png" alt="location" />
+                        </div>
+                        <p>
+                          King Abdulaziz Telecom Complex,
+                          stc Building No. 1
+                        </p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* Thank You Modal */}
+      {showThankYouModal && (
+        <div className="modal fade show" id="thankYouModal" style={{display: 'block'}} tabIndex={-1} aria-labelledby="thankYouModalLabel" aria-hidden="true">
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content">
+              <div className="modal-body text-center">
+                <button 
+                  type="button" 
+                  className="btn-close" 
+                  onClick={() => setShowThankYouModal(false)}
+                  aria-label="Close"
+                ></button>
+                <i className="fas fa-check-circle text-success mb-3"></i>
+                <p>Your message has been sent successfully. We will contact you soon.</p>
+              </div>
+            </div>
+          </div>
+          <div className="modal-backdrop fade show"></div>
+        </div>
+      )}
+    </>
+  );
+}

@@ -1,0 +1,262 @@
+/* Arabic-specific styles - Only for Arabic locale */
+[lang="ar"] .slider-dots {
+  right: auto;
+  left: 3rem;
+}
+
+/* Direction and text alignment for Arabic */
+[lang="ar"] .sectors-grid-center {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Font Awesome icon direction for Arabic */
+[lang="ar"] .fa-chevron-left:before {
+  content: "\f053";
+}
+
+/* Team section Arabic layout */
+.our-team-section .leader-content::before {
+  right: -40px;
+  left: auto;
+}
+
+.our-team-section .leader-content .title {
+  right: 430px;
+  left: auto;
+}
+
+.team-info {
+  text-align: right;
+  width: calc(100% - 101px);
+}
+
+.team-action {
+  width: 102px;
+}
+
+/* Vision section Arabic layout */
+.vision-section .box > .row {
+  flex-flow: row;
+}
+
+.values-words {
+  text-align: center;
+}
+
+/* Contact form Arabic layout */
+.contact-section .form-box input[type="checkbox"] {
+  margin-left: 10px;
+  margin-right: -1.5em;
+  margin-top: -.5rem;
+}
+
+/* STC word positioning for Arabic */
+img.stc-word2 {
+  top: -7rem;
+  left: 8rem;
+  right: auto;
+}
+
+img.stc-word1 {
+  top: 1rem;
+  left: -2rem;
+  right: auto;
+}
+
+img.stc-word3 {
+  top: -8rem;
+  right: -1rem;
+  left: auto;
+}
+
+img.stc-word4 {
+  position: absolute;
+  top: 3rem;
+  right: -10rem;
+  left: auto;
+}
+
+/* Slider navigation for Arabic */
+.next-slide-title {
+  left: 3rem;
+  right: auto;
+}
+
+.previous-slide-title {
+  right: 3rem;
+  left: auto;
+}
+
+/* Solution layout for Arabic */
+.solution-row:nth-child(odd) .solution-image .box-image.box-img1 {
+  right: auto;
+  left: -4vw;
+  top: -4vw;
+}
+
+.solution-row:nth-child(odd) .solution-image .box-image.box-img3 {
+  right: auto;
+  left: -4vw;
+  top: -4vw;
+}
+
+/* Footer Arabic layout */
+.logo-footer {
+  text-align: left;
+}
+
+/* Services and solutions Arabic layout */
+.services-solutions-section .hover-solution li .overlay {
+  text-align: right;
+}
+
+.services-solutions-section .hover-solution li:hover .content-box, 
+.services-solutions-section .hover-solution li.active .content-box {
+  text-align: right;
+}
+
+.solution-inner-section .slider .owl-carousel .item .overlay h2 {
+  text-align: right;
+}
+
+.solution-inner-section .slider .owl-carousel .item .overlay h2::after {
+  right: 0;
+  left: auto;
+}
+
+.sectors-slider-section .container-fluid {
+  direction: rtl;
+}
+
+/* Dropdown Arabic layout */
+.custom-dropdown .dropdown-header {
+  text-align: right;
+}
+
+.custom-dropdown .dropdown-header {
+  direction: rtl;
+}
+
+/* Career section Arabic layout */
+.career-inner-section .contact-section .form-box input.form-control {
+  text-align: right;
+}
+
+.career-inner-section .contact-section .form-box .linkedin-input .floating-icon {
+  right: 15px;
+  left: auto;
+}
+
+.career-inner-section .contact-section .form-box .linkedin-input input.form-control {
+  padding-right: 45px;
+  padding-left: 15px;
+}
+
+.career-inner-section .contact-section .form-box .gpa-input .floating-select .form-select {
+  text-align: right;
+}
+
+.career-inner-section .contact-section .form-box .gpa-input .floating-select {
+  direction: rtl;
+}
+
+.career-inner-section .contact-section .form-box input::placeholder,
+.career-inner-section .contact-section .form-box textarea::placeholder {
+  text-align: right;
+}
+
+/* Available jobs Arabic layout */
+.available-jobs-section ul li a .content .top-info .title {
+  text-align: right;
+}
+
+.available-jobs-section ul li a .content .top-info .description span {
+  text-align: right;
+}
+
+.career-banner-section .banner-content-career::before {
+  right: 0;
+  left: auto;
+}
+
+.career-banner-section .banner-content-career::after {
+  left: 0;
+  right: auto;
+}
+
+.last-posts-section .post-content .img-content .overlay .time {
+  text-align: right;
+}
+
+.contact-section h2 {
+  text-align: right;
+}
+
+/* Industry solutions Arabic layout */
+.industry-solutions .item ul li .box {
+  text-align: right;
+}
+
+.industry-solutions .item {
+  direction: rtl;
+}
+
+.industry-solutions .item .content {
+  text-align: right;
+}
+
+header .screen .a-podcast-for-makers {
+  text-align: right;
+}
+
+.owl-carousel .owl-nav button .fa-chevron-right:before {
+  content: "\f053";
+}
+
+header .dropdown-menu {
+  text-align: right;
+}
+
+header .dropdown-menu.large-dropdown {
+  text-align: right;
+}
+
+/* Responsive design for Arabic */
+@media (min-width: 1200px) {
+  .values-description {
+    text-align: right;
+  }
+}
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  header .dropdown-menu {
+    text-align: right;
+  }
+}
+
+@media (max-width: 991px) {
+  .vision-section .box > .row {
+    flex-flow: row;
+  }
+}
+
+@media (max-width: 767px) {
+  .our-team-section .leader-content .title {
+    right: 50%;
+    transform: translateX(50%);
+  }
+
+  .btn-default-red, .btn-default-white, .btn-default-purper {
+    text-align: center;
+  }
+
+  .sectors-slider-section .container-fluid {
+    direction: rtl;
+  }
+
+  .solution-image .box-image {
+    right: 0;
+    left: 0;
+  }
+} 

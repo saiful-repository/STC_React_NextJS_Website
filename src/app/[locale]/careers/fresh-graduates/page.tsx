@@ -1,0 +1,654 @@
+'use client';
+
+import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import Script from 'next/script';
+import { useCountryCity } from '@/lib/hooks/useCountryCity';
+import { CustomDropdown } from '@/components/CustomDropdown';
+
+import { api } from '@/lib/api-config';
+
+// TypeScript declarations for reCAPTCHA
+declare global {
+  interface Window {
+    grecaptcha: {
+      render: (elementId: string, options: RecaptchaOptions) => number;
+      getResponse: (widgetId?: number) => string;
+      reset: (widgetId?: number) => void;
+    };
+  }
+}
+
+interface RecaptchaOptions {
+  sitekey: string;
+  theme?: 'light' | 'dark';
+  size?: 'normal' | 'compact' | 'invisible';
+}
+
+interface FreshGraduatesPageProps {
+  params: Promise<{
+    locale: string;
+  }>;
+}
+
+export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) {
+  const { locale } = React.use(params);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errorMessageRef = useRef<HTMLDivElement>(null);
+  const recaptchaRef = useRef<HTMLDivElement>(null);
+  
+  // Country/City API hook
+  const { countries, cities, loading, loadCities, resetCities } = useCountryCity();
+  
+  // Form state for dropdowns
+  const [nationality, setNationality] = useState('');
+  const [country, setCountry] = useState('');
+  const [city, setCity] = useState('');
+  const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
+
+  // Load reCAPTCHA script and initialize
+  useEffect(() => {
+    // Check if reCAPTCHA is already loaded
+    if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      setRecaptchaLoaded(true);
+      return;
+    }
+
+    // Check if script is already being loaded
+    const existingScript = document.querySelector('script[src*="recaptcha"]');
+    if (existingScript) {
+      const checkGrecaptcha = () => {
+        if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+          setRecaptchaLoaded(true);
+        } else {
+          setTimeout(checkGrecaptcha, 100);
+        }
+      };
+      checkGrecaptcha();
+      return;
+    }
+
+    // Load reCAPTCHA script
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    
+    script.onload = () => {
+      const checkGrecaptcha = () => {
+        if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+          setRecaptchaLoaded(true);
+        } else {
+          setTimeout(checkGrecaptcha, 100);
+        }
+      };
+      checkGrecaptcha();
+    };
+
+    script.onerror = () => {
+      console.error('Failed to load reCAPTCHA script');
+      // Continue without reCAPTCHA
+    };
+
+    document.head.appendChild(script);
+
+    return () => {
+      if (document.head.contains(script)) {
+        document.head.removeChild(script);
+      }
+    };
+  }, []);
+
+  // Render reCAPTCHA when loaded
+  useEffect(() => {
+    if (recaptchaLoaded && recaptchaRef.current && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      // Clear the container first
+      recaptchaRef.current.innerHTML = '';
+      
+      // Render reCAPTCHA
+      try {
+        window.grecaptcha.render('recaptcha-container-career-3', {
+          sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
+          theme: 'light',
+          size: 'normal'
+        });
+      } catch (error) {
+        console.error('reCAPTCHA render error:', error);
+        // If render fails, we'll work without reCAPTCHA
+      }
+    }
+  }, [recaptchaLoaded]);
+
+  useEffect(() => {
+    // Initialize AOS
+    if (typeof window !== 'undefined' && window.AOS) {
+      window.AOS.init();
+    }
+
+    // Initialize form handling
+    initializeFormHandling();
+  }, []);
+
+  // Handle country change
+  useEffect(() => {
+    if (country) {
+      loadCities(country);
+    } else {
+      resetCities();
+      setCity('');
+    }
+  }, [country, loadCities, resetCities]);
+
+  // Form submission handler
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    // Get reCAPTCHA response
+    let captchaToken = 'recaptcha-not-available';
+    if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
+      try {
+        const response = window.grecaptcha.getResponse();
+        if (response && response.length > 0) {
+          captchaToken = response;
+        } else {
+          // Show error message for missing reCAPTCHA
+          if (errorMessageRef.current) {
+            errorMessageRef.current.style.display = 'block';
+            const span = errorMessageRef.current.querySelector('span');
+            if (span) span.textContent = 'Please confirm you are not a robot';
+            errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          return;
+        }
+      } catch (error) {
+        console.error('reCAPTCHA getResponse error:', error);
+        // Continue without reCAPTCHA if there's an error
+      }
+    }
+
+    const submitBtn = formRef.current?.querySelector('#submitBtn') as HTMLButtonElement;
+    const originalText = submitBtn?.querySelector('span')?.textContent;
+    
+    try {
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        if (submitBtn.querySelector('span')) {
+          submitBtn.querySelector('span')!.textContent = 'Submitting...';
+        }
+      }
+
+      const formData = new FormData();
+      
+      // Add text fields with correct field names
+      formData.append("ApplyFor", "Fresh Graduates");
+      formData.append("FirstName", (document.getElementById('fullName') as HTMLInputElement)?.value || "");
+      formData.append("MiddleName", (document.getElementById('middleName') as HTMLInputElement)?.value || "");
+      formData.append("LastName", (document.getElementById('lastName') as HTMLInputElement)?.value || "");
+      formData.append("EmailAddress", (document.getElementById('email') as HTMLInputElement)?.value || "");
+      formData.append("MobileNumber", (document.getElementById('phone') as HTMLInputElement)?.value || "");
+      formData.append("Nationality", nationality || "");
+      formData.append("City", city || "");
+      formData.append("CountryOfResidence", country || "");
+      formData.append("DateOfBirth", (document.getElementById('dateOfBirth') as HTMLInputElement)?.value || "");
+      formData.append("Major_Specialization", (document.getElementById('specialization') as HTMLInputElement)?.value || "");
+      formData.append("LinkedInLink", (document.getElementById('linkedinLink') as HTMLInputElement)?.value || "");
+      formData.append("University_CollegeName", (document.getElementById('universityName') as HTMLInputElement)?.value || "");
+      formData.append("AcademicQualification", (document.getElementById('educationQualification') as HTMLInputElement)?.value || "");
+      formData.append("GraduationYear", (document.getElementById('graduationYear') as HTMLInputElement)?.value || "");
+      formData.append("GPA", (document.getElementById('gpa') as HTMLInputElement)?.value || "");
+      formData.append("CurrentAcademicLevel", ""); // Not in this form
+      formData.append("TrainingAvailabilityPeriod", ""); // Not in this form
+      formData.append("JobTitle_Specialization", ""); // Not in this form
+      formData.append("YearsOfExperience", ""); // Not in this form
+
+      // Add files
+      const cvFile = (document.getElementById('cv') as HTMLInputElement)?.files?.[0];
+      if (cvFile) formData.append("CV", cvFile);
+
+      // Add captcha token
+      formData.append("CaptchaToken", captchaToken);
+
+      // Submit form using API
+      const response = await api.submitCareerApplication(formData);
+
+      if (response && typeof response === 'object' && 'ok' in response && (response as { ok: boolean }).ok) {
+        // Show success modal
+        const modal = new (window as { bootstrap: { Modal: new (element: HTMLElement) => { show: () => void } } }).bootstrap.Modal(document.getElementById('thankYouModal')!);
+        modal.show();
+        formRef.current?.reset();
+        resetFileUpload();
+        
+        // Reset form state
+        setNationality('');
+        setCountry('');
+        setCity('');
+        
+        // Reset reCAPTCHA
+        if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
+          try {
+            window.grecaptcha.reset();
+          } catch (error) {
+            console.error('reCAPTCHA reset error:', error);
+          }
+        }
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      if (errorMessageRef.current) {
+        errorMessageRef.current.style.display = 'block';
+        errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        if (submitBtn.querySelector('span') && originalText) {
+          submitBtn.querySelector('span')!.textContent = originalText;
+        }
+      }
+    }
+  };
+
+  const initializeFormHandling = () => {
+    // File upload handling
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileInput = document.getElementById('cv') as HTMLInputElement;
+    const uploadContent = fileUploadArea?.querySelector('.upload-content') as HTMLElement;
+    const fileInfo = fileUploadArea?.querySelector('.file-info') as HTMLElement;
+    const fileName = fileUploadArea?.querySelector('.file-name') as HTMLElement;
+    const removeFileBtn = fileUploadArea?.querySelector('.remove-file') as HTMLElement;
+
+    if (fileUploadArea && fileInput && uploadContent && fileInfo && fileName && removeFileBtn) {
+      // Drag and drop functionality
+      fileUploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        fileUploadArea.classList.add('dragover');
+      });
+
+      fileUploadArea.addEventListener('dragleave', () => {
+        fileUploadArea.classList.remove('dragover');
+      });
+
+      fileUploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        fileUploadArea.classList.remove('dragover');
+        const files = e.dataTransfer?.files;
+        if (files && files.length > 0) {
+          handleFileSelection(files[0]);
+        }
+      });
+
+      // File input change
+      fileInput.addEventListener('change', (e) => {
+        const target = e.target as HTMLInputElement;
+        if (target.files && target.files.length > 0) {
+          handleFileSelection(target.files[0]);
+        }
+      });
+
+      // Remove file
+      removeFileBtn.addEventListener('click', () => {
+        removeFile();
+      });
+    }
+
+    // Real-time validation
+    const form = formRef.current;
+    if (form) {
+      const inputs = form.querySelectorAll('input, select, textarea');
+      inputs.forEach(input => {
+        input.addEventListener('blur', () => {
+          validateField(input as HTMLInputElement);
+        });
+      });
+    }
+  };
+
+  const validateForm = () => {
+    const form = formRef.current;
+    if (!form) return false;
+
+    let isValid = true;
+
+    // Validate regular form fields
+    const requiredFields = [
+      'fullName', 'middleName', 'lastName', 'email', 'phone',
+      'dateOfBirth', 'universityName', 'educationQualification',
+      'specialization', 'graduationYear', 'gpa', 'cv'
+    ];
+
+    requiredFields.forEach(fieldId => {
+      const field = document.getElementById(fieldId) as HTMLInputElement;
+      if (field && !field.value.trim()) {
+        field.classList.add('is-invalid');
+        isValid = false;
+      } else if (field) {
+        field.classList.remove('is-invalid');
+      }
+    });
+
+    // Validate dropdown values
+    if (!nationality.trim()) {
+      isValid = false;
+    }
+    if (!country.trim()) {
+      isValid = false;
+    }
+    if (!city.trim()) {
+      isValid = false;
+    }
+
+    return isValid;
+  };
+
+  const validateField = (field: HTMLInputElement) => {
+    const isValid = field.checkValidity();
+    const isValueEmpty = !field.value.trim();
+    
+    if (!isValid || isValueEmpty) {
+      field.classList.add('is-invalid');
+    } else {
+      field.classList.remove('is-invalid');
+    }
+  };
+
+  const handleFileSelection = (file: File) => {
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const uploadContent = fileUploadArea?.querySelector('.upload-content') as HTMLElement;
+    const fileInfo = fileUploadArea?.querySelector('.file-info') as HTMLElement;
+    const fileName = fileUploadArea?.querySelector('.file-name') as HTMLElement;
+    const fileInput = document.getElementById('cv') as HTMLInputElement;
+
+          if (isValidFileType(file)) {
+        if (uploadContent) uploadContent.style.display = 'none';
+        if (fileInfo) fileInfo.style.display = 'block';
+        if (fileName) fileName.textContent = file.name;
+        if (fileUploadArea) fileUploadArea.classList.add('has-file');
+        // Create a new FileList with the selected file
+        const dataTransfer = new DataTransfer();
+        dataTransfer.items.add(file);
+        if (fileInput) fileInput.files = dataTransfer.files;
+      } else {
+      showFileError('Please upload a valid PDF or DOC file');
+      if (fileInput) fileInput.value = '';
+    }
+  };
+
+  const removeFile = () => {
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const uploadContent = fileUploadArea?.querySelector('.upload-content') as HTMLElement;
+    const fileInfo = fileUploadArea?.querySelector('.file-info') as HTMLElement;
+    const fileInput = document.getElementById('cv') as HTMLInputElement;
+
+    if (uploadContent) uploadContent.style.display = 'block';
+    if (fileInfo) fileInfo.style.display = 'none';
+    if (fileInput) fileInput.value = '';
+    if (fileUploadArea) fileUploadArea.classList.remove('has-file');
+  };
+
+  const resetFileUpload = () => {
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const uploadContent = fileUploadArea?.querySelector('.upload-content') as HTMLElement;
+    const fileInfo = fileUploadArea?.querySelector('.file-info') as HTMLElement;
+    const fileInput = document.getElementById('cv') as HTMLInputElement;
+
+    if (uploadContent) uploadContent.style.display = 'block';
+    if (fileInfo) fileInfo.style.display = 'none';
+    if (fileInput) fileInput.value = '';
+    if (fileUploadArea) fileUploadArea.classList.remove('has-file');
+  };
+
+  const isValidFileType = (file: File) => {
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    return allowedTypes.includes(file.type);
+  };
+
+  const showFileError = (message: string) => {
+    if (errorMessageRef.current) {
+      errorMessageRef.current.style.display = 'block';
+      const span = errorMessageRef.current.querySelector('span');
+      if (span) span.textContent = message;
+      errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  return (
+    <>
+      <Script src="https://unpkg.com/aos@next/dist/aos.js" />
+      
+      {/* Inner Banner */}
+      <section className="career-inner-section">
+        <div className="container-fluid px-7">
+          <div className="contact-section" style={{backgroundImage: 'url(\'/assets/img/careers/bg3.png\')'}}>
+            <div className="contact-text text-white" data-aos="fade-left">
+              <h1 className="mb-4"> 
+                Fresh Graduates
+              </h1>
+              <h2>
+                Develop your career with us.
+              </h2>
+              <p>
+                We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are a recent graduate, we provide an innovative work environment that supports your ambitions and helps you develop your skills, while offering real opportunities for growth and professional advancement.
+              </p>
+            </div>
+            <div className="form-box" data-aos="fade-up">
+              <form ref={formRef} id="jobForm" onSubmit={handleSubmit}>
+                <div className="row mb-3">
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="fullName">First Name</label>
+                      <input type="text" className="form-control" id="fullName" placeholder="Please enter your first name" required />
+                      <div className="invalid-feedback">Please enter your first name</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="middleName">Middle Name</label>
+                      <input type="text" className="form-control" id="middleName" placeholder="Enter your middle name" required />
+                      <div className="invalid-feedback">Please enter your middle name</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="lastName">Last Name</label>
+                      <input type="text" className="form-control" id="lastName" placeholder="Enter your last name" required />
+                      <div className="invalid-feedback">Please enter your last name</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="email">Email Address</label>
+                      <input type="email" className="form-control" id="email" placeholder="Enter your email" required />
+                      <div className="invalid-feedback">Please enter a valid email</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="phone">Mobile Number</label>
+                      <input type="text" className="form-control" id="phone" maxLength={10} placeholder="Enter your phone number" required />
+                      <div className="invalid-feedback">Please enter a valid 10-digit phone number</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <CustomDropdown
+                      id="nationality"
+                      label="Nationality"
+                      placeholder="Select nationality"
+                      options={countries}
+                      value={nationality}
+                      onChange={setNationality}
+                      required
+                      loading={loading}
+                    />
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="dateOfBirth">Date of Birth</label>
+                      <input type="date" className="form-control" id="dateOfBirth" required />
+                      <div className="invalid-feedback">Please enter your date of birth</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <CustomDropdown
+                      id="country"
+                      label="Country of Residence"
+                      placeholder="Select country"
+                      options={countries}
+                      value={country}
+                      onChange={setCountry}
+                      required
+                      loading={loading}
+                    />
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <CustomDropdown
+                      id="city"
+                      label="City"
+                      placeholder="Select city"
+                      options={cities}
+                      value={city}
+                      onChange={setCity}
+                      required
+                      disabled={!country}
+                      loading={loading}
+                    />
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="universityName">University / College Name</label>
+                      <input type="text" className="form-control" id="universityName" placeholder="Please enter university name" required />
+                      <div className="invalid-feedback">Please enter university name</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="educationQualification">Educational Qualification</label>
+                      <input type="text" className="form-control" id="educationQualification" placeholder="Please enter your qualification" required />
+                      <div className="invalid-feedback">Please enter your qualification</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="specialization">Specialization</label>
+                      <input type="text" className="form-control" id="specialization" placeholder="Please enter your specialization" required />
+                      <div className="invalid-feedback">Please enter your specialization</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="graduationYear">Graduation Year</label>
+                      <input type="number" className="form-control" id="graduationYear" placeholder="Please enter your graduation year" required />
+                      <div className="invalid-feedback">Please enter your graduation year</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group gpa-input">
+                      <label htmlFor="gpa">GPA</label>
+                      <input type="number" className="form-control" id="gpa" placeholder="GPA" required />
+                      <div className="floating-select">
+                        <select className="form-select" id="gpaSelection">
+                          <option value="1">From 5</option>
+                          <option value="2">From 4</option>
+                        </select>
+                      </div>
+                      <div className="invalid-feedback">Please enter your GPA</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group linkedin-input">
+                      <label htmlFor="linkedinLink">
+                        LinkedIn URL <span>(Optional)</span>
+                      </label>
+                      <input type="text" className="form-control" id="linkedinLink" placeholder="LinkedIn URL" />
+                      <div className="invalid-feedback">Please enter a valid LinkedIn URL</div>
+                      <div className="floating-icon">
+                        <i className="fa-brands fa-linkedin"></i>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="cv">Upload Resume <span className="required"> *(Required)</span></label>
+                      <div className="custom-file-upload" id="fileUploadArea">
+                        <input type="file" className="file-input" id="cv" accept=".pdf,.doc,.docx" />
+                        <div className="upload-content">
+                          <div className="upload-icon">
+                            <i className="fas fa-cloud-upload-alt"></i>
+                          </div>
+                          <p className="upload-text">Drag your file here or upload it in PDF or DOC format</p>
+                        </div>
+                        <div className="file-info" id="fileInfo" style={{display: 'none'}}>
+                          <div className="file-details">
+                            <i className="fas fa-file-alt"></i>
+                            <span className="file-name" id="fileName"></span>
+                            <button type="button" className="remove-file" id="removeFile">
+                              <i className="fas fa-times"></i>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="invalid-feedback">Please upload your resume</div>
+                    </div>
+                  </div>
+                  <div className="col-12">
+                    <div className="form-check">
+                      <input className="form-check-input" type="checkbox" id="hasAccount" required />
+                      <label className="form-check-label" htmlFor="hasAccount">
+                        Agree to <Link href={`/${locale}/terms-and-conditions`}>terms and conditions</Link>
+                      </label>
+                    </div>
+                  </div>
+                  <div className="col-12">
+                    <div className="form-group">
+                      {recaptchaLoaded ? (
+                        <div ref={recaptchaRef} id="recaptcha-container-career-3"></div>
+                      ) : (
+                        <div className="text-muted">
+                          <small>Loading security verification...</small>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="row mt-5">
+                  <div className="col-12 d-flex justify-content-end">
+                    <button type="submit" className="btn-default-red" id="submitBtn">
+                      <span>Submit</span>
+                    </button>
+                  </div>
+                </div>
+                <div className="row mt-3">
+                  <div className="col-12">
+                    <div className="alert alert-danger" ref={errorMessageRef} style={{display: 'none'}}>
+                      <i className="fas fa-exclamation-circle me-2"></i>
+                      <span>An error occurred while submitting the form. Please try again.</span>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Thank You Modal */}
+      <div className="modal fade" id="thankYouModal" tabIndex={-1} aria-labelledby="thankYouModalLabel" aria-hidden="true">
+        <div className="modal-dialog modal-dialog-centered">
+          <div className="modal-content">
+            <div className="modal-body text-center">
+              <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              <i className="fas fa-check-circle text-success mb-3"></i>
+              <p>Your message has been sent successfully. We will contact you soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+} 

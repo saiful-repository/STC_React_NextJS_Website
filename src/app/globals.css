@@ -1,26 +1,652 @@
-@import "tailwindcss";
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'aos/dist/aos.css';
 
-:root {
+/* Custom Next.js specific styles */
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: "STC Forward-Medium", -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="ltr"] {
+  text-align: left;
+}
+
+/* Theme Support */
+[data-theme="dark"] {
+  --background: #1c262e;
+  --foreground: #ffffff;
+}
+
+[data-theme="light"] {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1c262e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Font Face Definitions */
+@font-face {
+  font-family: "STC Forward-Medium";
+  src: url("/assets/fonts/STC Forward Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@font-face {
+  font-family: "STC Forward-Regular";
+  src: url("/assets/fonts/STCForward-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STC Forward-Bold";
+  src: url("/assets/fonts/STC Forward ExtraBold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Add custom styles for Slick Carousel */
+/* Custom Arrow Styling */
+/* .slick-prev,
+.slick-next {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10 !important;
+  width: 50px !important;
+  height: 50px !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 50% !important;
+  color: white !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  opacity: 0.8 !important;
+} */
+
+/* .slick-prev:hover,
+.slick-next:hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+  color: white !important;
+  opacity: 1 !important;
+  transform: translateY(-50%) scale(1.1) !important;
+} */
+
+.slick-prev {
+  left: 20px !important;
+}
+
+.slick-next {
+  right: 20px !important;
+}
+
+.slick-prev:before,
+.slick-next:before {
+  display: none !important;
+}
+
+/* Hide default arrow content */
+.slick-prev:after,
+.slick-next:after {
+  display: none !important;
+}
+
+/* Mobile responsive adjustments for arrows */
+@media (max-width: 768px) {
+  .slick-prev {
+    left: 10px !important;
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 16px !important;
+  }
+
+  .slick-next {
+    right: 10px !important;
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 16px !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Slick carousel container styles */
+.slider .slick-slider {
+  margin: 0 -15px;
+}
+
+.slider .slick-slide {
+  padding: 0 15px;
+}
+
+/* Ensure feature boxes maintain their styling */
+.feature-box {
+  margin: 0;
+}
+
+/* Mobile sectors slider adjustments */
+.mobile-sector-card {
+  margin: 0 10px;
+}
+
+/* Hover image styles for feature boxes */
+.feature-box .hover-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.feature-box:hover .hover-image {
+  opacity: 1;
+}
+
+.feature-box .hover-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain!important;
+  border-radius: 8px;
+  height: 350px!important;
+}
+
+/* Ensure feature content is visible on hover */
+.feature-box .feature-content {
+  position: relative;
+  z-index: 3;
+  transition: opacity 0.3s ease;
+}
+
+.feature-box:hover .feature-content {
+  opacity: 0.9;
+}
+
+/* Slider placeholder for hydration */
+.slider-placeholder {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Slider section visibility and styling */
+.slider-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Slider wrapper to isolate Slick Slider */
+.slider-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure Slick Slider is visible and working */
+.slick-slider {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.slick-list {
+  overflow: hidden;
+  height: 100% !important;
+}
+
+.slick-track {
+  display: flex !important;
+  align-items: center;
+  height: 100% !important;
+}
+
+.slick-slide {
+  height: 100vh !important;
+  min-height: 600px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.slick-slide > div {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slide styling */
+.slide {
+  position: relative;
+  width: 100% !important;
+  height: 100vh !important;
+  min-height: 600px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slide-image {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  z-index: 1 !important;
+}
+
+.slide-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform 3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Zoom animation for active slide - like original */
+.slide.active .slide-image img {
+  transform: scale(1.15) !important;
+}
+
+/* Active slide zoom effect for Swiper */
+.swiper-slide-active .slide-image img {
+  transform: scale(1.15) !important;
+}
+
+/* Ensure zoom effect works with Swiper's fade effect */
+.swiper-slide-active .slide-image img,
+.swiper-slide-active .slide .slide-image img {
+  transform: scale(1.15) !important;
+}
+
+/* Additional specificity for fade effect */
+.swiper-slide-active .slide-image img,
+.swiper-slide-active .slide .slide-image img,
+.swiper-slide.swiper-slide-active .slide-image img {
+  transform: scale(1.15) !important;
+}
+
+/* Temporary debug rule - make zoom more obvious */
+.swiper-slide-active .slide-image img {
+  transform: scale(1.2) !important;
+  filter: brightness(1.1) !important;
+}
+
+/* Active slide zoom effect for Slick */
+.slick-active .slide-image img {
+  transform: scale(1.15);
+}
+
+/* Slider overlay and content */
+.slide-overlay {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  ) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  z-index: 10 !important;
+  pointer-events: auto !important;
+}
+
+.slide-content {
+  max-width: 600px !important;
+  padding: 0 1rem !important;
+  color: #fff !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s !important;
+  position: relative !important;
+  z-index: 11 !important;
+}
+
+.slide-title {
+  font-size: 3rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 1.5rem !important;
+  font-family: "STC Forward-ExtraBold" !important;
+  color: #fff !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5) !important;
+}
+
+.slide-subtitle {
+  font-size: 1.34em !important;
+  margin-bottom: 2rem !important;
+  color: #fff !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Slider dots styling */
+.slider-dots {
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.slider-dots .dot {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+  border: 1px solid #cbcbcb;
+  position: relative;
+  background-color: transparent;
+  border-radius: 50%;
+}
+
+.slider-dots .dot.active {
+  transform: scale(1.5);
+  border: 2px solid #fff;
+}
+
+.slider-dots .dot.active::after {
+  width: 5px;
+  height: 5px;
+  background-color: #ff385e;
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.slider-dots .dot:hover {
+  border-color: #fff;
+  transform: scale(1.2);
+}
+
+
+
+/* Mobile responsive for slider */
+@media (max-width: 768px) {
+  .slider-section {
+    height: 70vh;
+    min-height: 500px;
+  }
+  
+  .slide {
+    height: 70vh;
+    min-height: 500px;
+  }
+  
+  .slide-content {
+    max-width: 100%;
+    padding: 0 1rem;
+  }
+  
+  .slide-title {
+    font-size: 2rem;
+  }
+  
+  .slide-subtitle {
+    font-size: 1.1em;
+  }
+  
+  .slider-dots {
+    right: 1rem;
+  }
+}
+
+/* Swiper Custom Styles
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+} */
+
+/* Main Slider Styles */
+.main-slider {
+  position: relative;
+}
+
+.main-slider .swiper-slide {
+  height: 100vh;
+  min-height: 600px;
+}
+
+.main-slider .slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.main-slider .slide-image {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.main-slider .slide-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.main-slider .slide.active .slide-image img {
+  transform: scale(1.15);
+}
+
+.main-slider .swiper-slide-active .slide-image img {
+  transform: scale(1.15);
+}
+
+.main-slider .slide-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main-slider .slide-content {
+  text-align: center;
+  color: white;
+  max-width: 600px;
+  padding: 2rem;
+}
+
+.main-slider .slide-title {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.main-slider .slide-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* Features Slider Styles */
+.features-swiper {
+  padding: 2rem 0;
+}
+
+.features-swiper .swiper-slide {
+  height: auto;
+}
+
+.features-swiper .feature-box {
+  height: 100%;
+  margin: 0 15px;
+}
+
+/* Mobile Sectors Slider Styles */
+.mobile-sectors-swiper {
+  padding: 2rem 0;
+}
+
+.mobile-sectors-swiper .swiper-slide {
+  height: auto;
+}
+
+.mobile-sectors-swiper .mobile-sector-card {
+  height: 100%;
+  margin: 0 10px;
+}
+
+/* Swiper Navigation Styles */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: scale(1.1);
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 20px;
+}
+
+/* Swiper Pagination Styles */
+.swiper-pagination {
+  position: relative;
+  margin-top: 2rem;
+}
+
+.swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+.swiper-pagination-bullet-active {
+  background: #FF385E;
+  transform: scale(1.2);
+}
+
+/* Custom Dots for Main Slider */
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 2rem;
+}
+
+.slider-dots .dot {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-dots .dot.active {
+  background: #FF385E;
+  transform: scale(1.2);
+}
+.modal.show .modal-dialog {
+  z-index: 5555;
+}
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .main-slider .slide-title {
+    font-size: 2rem;
+  }
+  
+  .main-slider .slide-subtitle {
+    font-size: 1rem;
+  }
+  
+  .swiper-button-next,
+  .swiper-button-prev {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .swiper-button-next:after,
+  .swiper-button-prev:after {
+    font-size: 16px;
+  }
 }

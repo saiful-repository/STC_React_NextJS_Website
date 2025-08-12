@@ -1,0 +1,110 @@
+// API Configuration
+export const API_CONFIG = {
+  // Base URL for all APIs
+  BASE_URL: 'https://stc.nexacmstest.com',
+  
+  // API Endpoints
+  ENDPOINTS: {
+    // Country and City APIs (using proxy to avoid CORS)
+    COUNTRIES: '/api/proxy/countries',
+    CITIES: '/api/proxy/cities',
+    
+    // Career APIs
+    CAREERS: '/api/careers',
+    
+    // Add more endpoints here as needed
+  },
+  
+  // API Headers
+  HEADERS: {
+    'Content-Type': 'application/json',
+  },
+  
+  // Timeout settings
+  TIMEOUT: 10000, // 10 seconds
+} as const;
+
+// Helper function to build full API URL
+export const buildApiUrl = (endpoint: string, params?: Record<string, string>): string => {
+  // For proxy endpoints, use relative URLs
+  if (endpoint.startsWith('/api/proxy/')) {
+    const url = new URL(endpoint, typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
+    
+    if (params) {
+      Object.entries(params).forEach(([key, value]) => {
+        url.searchParams.append(key, value);
+      });
+    }
+    
+    return url.toString();
+  }
+  
+  // For external APIs, use the full URL
+  const url = new URL(`${API_CONFIG.BASE_URL}${endpoint}`);
+  
+  if (params) {
+    Object.entries(params).forEach(([key, value]) => {
+      url.searchParams.append(key, value);
+    });
+  }
+  
+  return url.toString();
+};
+
+// Helper function to make API requests
+export const apiRequest = async <T>(
+  endpoint: string, 
+  options: RequestInit = {},
+  params?: Record<string, string>
+): Promise<T> => {
+  const url = buildApiUrl(endpoint, params);
+  
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        ...options.headers,
+      },
+      signal: controller.signal,
+      ...options,
+    });
+    
+    clearTimeout(timeoutId);
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    clearTimeout(timeoutId);
+    throw error;
+  }
+};
+
+// Specific API functions
+export const api = {
+  // Get countries list
+  getCountries: () => apiRequest<string[]>(API_CONFIG.ENDPOINTS.COUNTRIES),
+  
+  // Get cities by country
+  getCities: (country: string) => apiRequest<string[]>(
+    API_CONFIG.ENDPOINTS.CITIES, 
+    {}, 
+    { country }
+  ),
+  
+  // Submit career application
+  submitCareerApplication: (formData: FormData) => 
+    fetch(`${API_CONFIG.BASE_URL}/api/career/submit`, {
+      method: 'POST',
+      body: formData,
+    }),
+}; 
