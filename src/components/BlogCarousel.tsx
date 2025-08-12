@@ -3,10 +3,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+import { Navigation, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 interface BlogPost {
   slug: string;
@@ -68,7 +67,7 @@ export default function BlogCarousel({
         </div>
         <div className="slider" data-aos="fade-up">
           <Swiper
-            modules={[Navigation, Pagination, Autoplay]}
+            modules={[Navigation, Autoplay]}
             slidesPerView={1}
             spaceBetween={30}
             loop={true}
@@ -79,9 +78,6 @@ export default function BlogCarousel({
             navigation={{
               nextEl: '.swiper-button-next',
               prevEl: '.swiper-button-prev',
-            }}
-            pagination={{
-              clickable: true,
             }}
             breakpoints={{
               640: {
@@ -122,8 +118,10 @@ export default function BlogCarousel({
             ))}
           </Swiper>
           {/* Navigation buttons */}
-          <div className="swiper-button-next"></div>
-          <div className="swiper-button-prev"></div>
+          <div className="slider-navigation">
+              <div className="swiper-button-prev"></div>
+              <div className="swiper-button-next"></div>
+          </div>
         </div>
         <div className="see-all mt-5 text-center" data-aos="fade-up">
           <Link href={`/${locale}/blog`} className="btn-default-red">

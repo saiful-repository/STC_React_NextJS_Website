@@ -335,6 +335,10 @@ export default function HomePage({ params }: HomePageProps) {
                 prevEl: '.swiper-button-prev',
               }}
               breakpoints={{
+                320: {
+                  slidesPerView: 1,
+                  spaceBetween: 20,
+                },
                 768: {
                   slidesPerView: 2,
                   spaceBetween: 30,
@@ -643,8 +647,8 @@ export default function HomePage({ params }: HomePageProps) {
             <h2 className="section-title">Industries</h2>
             <p className="section-subtitle">We support every sector that requires rapid response, secure communication, and uninterrupted operations.</p>
           </div>
-                    <Swiper
-            modules={[Navigation, Pagination, Autoplay]}
+          <Swiper
+            modules={[Navigation, Autoplay]}
             speed={1000}
             slidesPerView={1.5}
             spaceBetween={30}
@@ -653,28 +657,21 @@ export default function HomePage({ params }: HomePageProps) {
               delay: 5000,
               disableOnInteraction: false,
             }}
-            pagination={{
-              clickable: true,
-              el: '.mobile-sectors-pagination',
-            }}
             navigation={{
-              nextEl: '.mobile-sectors-button-next',
-              prevEl: '.mobile-sectors-button-prev',
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
             }}
             breakpoints={{
               '768': {
-                slidesPerView: 1.5,
+                slidesPerView: 3.5,
                 spaceBetween: 30,
               },
               '480': {
-                slidesPerView: 1.5,
+                slidesPerView: 3.5,
                 spaceBetween: 10,
               }
             }}
-            onSlideChange={handleSlideChange}
-            onSlideChangeTransitionStart={handleSlideChangeTransitionStart}
-            onSlideChangeTransitionEnd={handleSlideChangeTransitionEnd}
-            className="mobile-sectors-swiper"
+            className="sectors-swiper"
           >
             {/* Slide 1 */}
             <SwiperSlide>
@@ -799,9 +796,10 @@ export default function HomePage({ params }: HomePageProps) {
               </Link>
             </SwiperSlide>
           </Swiper>
-          <div className="mobile-sectors-pagination"></div>
-          <div className="mobile-sectors-button-prev"></div>
-          <div className="mobile-sectors-button-next"></div>
+          <div className="slider-navigation">
+              <div className="swiper-button-prev"></div>
+              <div className="swiper-button-next"></div>
+            </div>
         </div>
       </section>
 

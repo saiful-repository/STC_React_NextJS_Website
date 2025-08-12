@@ -632,6 +632,9 @@ header.sticky a.link-default {
 }
 
 @media (max-width: 767px) {
+  .features-navigation {
+    justify-content: center!important;
+}
   .leader-description.expanded {
     max-height: max-content;
   }
@@ -1387,8 +1390,8 @@ header.sticky a.link-default {
     }
   }
 }
-.features-section .owl-carousel .owl-nav.disabled {display: none;}
-.features-section .owl-carousel .owl-nav button {
+.features-section  .owl-nav.disabled {display: none;}
+.features-section  .owl-nav button {
   display: flex;
   width: 40px;
   height: 40px;
@@ -1397,7 +1400,7 @@ header.sticky a.link-default {
   border: 1px solid #fff;
   border-radius: 1px;
 }
-.features-section .owl-carousel .owl-nav {
+.features-section  .owl-nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -1869,7 +1872,11 @@ header.sticky a.link-default {
 }
 
 @media (max-width: 767px) {
-  .features-section .owl-carousel .owl-nav {
+  .features-section .container-fluid {
+    padding: 0 1rem!important;
+  }
+  
+  .features-section  .owl-nav {
     justify-content: center;
     padding: 0;
 }
@@ -3333,17 +3340,19 @@ img.stc-word4 {
   display: none;
 }
 .next-slide-title {
-  position: absolute;
   left: 3rem;
-  top: 12rem;
-  font-size: 1.2rem;
+  /* top: 12rem; */
 }
 .previous-slide-title {
-  position: absolute;
   right: 3rem;
-  top: 12rem;
-  font-size: 1.2rem;
+  /* top: 12rem; */
+}
+.previous-slide-title,
+.next-slide-title {
+  min-width: 300px;
+  font-size: 1rem;
   color: #fff;
+  position: absolute;
 }
 
 .contact-inner {
@@ -4811,6 +4820,8 @@ input:-ms-input-placeholder {
   font-weight: 800;
   font-family: "STC Forward-ExtraBold";
   text-decoration: none;
+  display: flex;
+  gap: .4rem;
 }
 .last-posts-section .title-post a:hover {
   transform: scale(1.05);
@@ -5099,7 +5110,7 @@ input:-ms-input-placeholder {
   width: auto;
 }
 
-.industry-solutions .owl-carousel .owl-nav {
+.industry-solutions  .owl-nav {
   display: flex;
   justify-content: flex-end;
   align-items: center;
@@ -5107,7 +5118,7 @@ input:-ms-input-placeholder {
   gap: 1rem;
   margin-top: 1rem;
 }
-.industry-solutions .owl-carousel .owl-nav button {
+.industry-solutions  .owl-nav button {
   display: flex;
   width: 40px;
   height: 40px;
@@ -5116,7 +5127,7 @@ input:-ms-input-placeholder {
   border: 1px solid #fff;
   border-radius: 1px;
 }
-.industry-solutions .owl-carousel .owl-nav button:hover {
+.industry-solutions .owl-nav button:hover {
   background-color: #fff;
   color: #000;
 }
@@ -5348,15 +5359,15 @@ input:-ms-input-placeholder {
   width: 900px;
   margin: 0 auto;
 }
-.solution-inner-section .slider .owl-carousel .item {
+.solution-inner-section .slider .item {
   position: relative;
   /* direction: rtl; */
 }
-.solution-inner-section .slider .owl-carousel .item .img-content {
+.solution-inner-section .slider .item .img-content {
   width: 100%;
   height: 100%;
 }
-.solution-inner-section .slider .owl-carousel .item .overlay {
+.solution-inner-section .slider  .item .overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -5372,7 +5383,7 @@ input:-ms-input-placeholder {
   align-items: flex-start;
   gap: 2rem;
 }
-.solution-inner-section .slider .owl-carousel .item .overlay span {
+.solution-inner-section .slider .item .overlay span {
   border-radius: 2px;
   border: 1px solid #535353;
   background: #4F008C;
@@ -5383,7 +5394,7 @@ input:-ms-input-placeholder {
   color: #fff;
   padding: 0.5rem 1rem;
 }
-.solution-inner-section .slider .owl-carousel .item .overlay h2 {
+.solution-inner-section .slider  .item .overlay h2 {
   font-size: 32px;
   font-weight: 700;
   font-family: "STC Forward-Bold";
@@ -5392,7 +5403,7 @@ input:-ms-input-placeholder {
   position: relative;
   padding-right: 15px;
 }
-.solution-inner-section .slider .owl-carousel .item .overlay h2::after {
+.solution-inner-section .slider  .item .overlay h2::after {
   content: '';
   position: absolute;
   top: 0;
@@ -5401,27 +5412,7 @@ input:-ms-input-placeholder {
   width: 8px;
   background: #FF385E;
 }
-.solution-inner-section .slider .owl-carousel  .owl-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-.solution-inner-section .slider .owl-carousel  .owl-nav button {
-  display: flex;
-  width: 40px;
-  height: 40px;
-  justify-content: center;
-  align-items: center;
-  border: 1px solid #fff;
-  border-radius: 1px;
-}
-.slider .owl-carousel  .owl-nav button:hover{
-  background-color: #fff!important;
-  color: #000!important;
-}
+
 section.solutions-features-section {
   padding: 5rem 0;
 }
@@ -5584,14 +5575,14 @@ section.solutions-features-section {
   font-family: "STC Forward-Regular";
   margin-bottom: 0;
 }
-.sectors-slider-section .slider .owl-carousel .item a{
+.sectors-slider-section .slider .item a{
   display: flex;
   position: relative;
   color: #fff;
   text-decoration: none;
   overflow: hidden;
 }
-.sectors-slider-section .slider .owl-carousel .item a .overlay {
+.sectors-slider-section .slider .item a .overlay {
   position: absolute;
   top: 0;
   left: 0;
@@ -5602,13 +5593,13 @@ section.solutions-features-section {
   align-items: flex-start;
   padding: 1rem;
 }
-.sectors-slider-section .slider .owl-carousel .item a .overlay h3 {
+.sectors-slider-section .slider .item a .overlay h3 {
   width: calc(100% - 40px);
   font-size: 26px;
   font-weight: 500;
   margin-bottom: 0;
 }
-.sectors-slider-section .slider .owl-carousel .item a .overlay .button {
+.sectors-slider-section .slider .item a .overlay .button {
   width: 40px;
   height: 40px;
   display: flex;
@@ -5617,17 +5608,18 @@ section.solutions-features-section {
   color: #fff;
   background-color: #FF385E;
 }
-.sectors-slider-section .slider .owl-carousel .item a .img-content {
+.sectors-slider-section .slider .item a .img-content {
   width: 100%;
 }
-.sectors-slider-section .slider .owl-carousel .item a img {
+.sectors-slider-section .slider .item a img {
   transition: all 0.3s ease;
+  width: 100%;
 }
-.sectors-slider-section .slider .owl-carousel .item a:hover img {
+.sectors-slider-section .slider .item a:hover img {
   transform: scale(1.1);
 }
-.sectors-section .slider .owl-carousel  .owl-nav,
-.sectors-slider-section .slider .owl-carousel  .owl-nav {
+.sectors-section .slider  .owl-nav,
+.sectors-slider-section .slider  .owl-nav {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -5635,8 +5627,8 @@ section.solutions-features-section {
   gap: 1rem;
   margin-top: 1rem;
 }
-.sectors-section .slider .owl-carousel  .owl-nav button,
-.sectors-slider-section .slider .owl-carousel  .owl-nav button {
+.sectors-section .slider  .owl-nav button,
+.sectors-slider-section .slider  .owl-nav button {
   display: flex;
   width: 40px;
   height: 40px;
@@ -6156,18 +6148,18 @@ header .screen .frame {
   font-size: 28px;
 }
 .services-solutions-section .hover-solution li .content-box h3 {font-size: 18px;}
-.solution-inner-section .slider .owl-carousel .item .overlay h2 {
-  font-size: 24px;
+.solution-inner-section .slider .item .overlay h2 {
+  font-size: 21px;
   line-height: 1.5;
 }
-.sectors-slider-section .slider .owl-carousel .item a .overlay h3 {font-size: 20px;}
-.solution-inner-section .slider .owl-carousel .item .img-content {
-  height: 320px
+.sectors-slider-section .slider .item a .overlay h3 {font-size: 20px;}
+.solution-inner-section .slider .item .img-content {
+  height: 360px
 }
 .sectors-slider-section .container-fluid {
   padding: 0 15px !important;
 }
-.solution-inner-section .slider .owl-carousel .item .img-content img {
+.solution-inner-section .slider  .item .img-content img {
   height: 100%;
   object-fit: cover;
   object-position: center;
@@ -6210,7 +6202,7 @@ section.solutions-features-section {
 .solutions-features-section .nav-tabs-content ul li {
   width: calc(50% - 1rem);
 }
-.solution-inner-section .slider .owl-carousel .item .overlay {
+.solution-inner-section .slider .item .overlay {
   padding: 1rem;
   gap: 1rem;
 }
@@ -6243,7 +6235,7 @@ section.solutions-features-section {
   .industry-solutions .item .content {
     padding-left: 0;
 }
-  .industry-solutions .owl-carousel .owl-nav {justify-content: center;}
+  .industry-solutions .owl-nav {justify-content: center;}
   .industry-solutions .item ul {
     margin: 2rem 0;
     gap: 1rem;
@@ -6340,7 +6332,7 @@ section.solutions-features-section {
     justify-content: center;
 }
 .industries-list-section ul li {
-  width: calc(100% / 3);
+  width: calc(100% / 2);
 }
   .inner-banner-section {
     padding: 11rem 0 6rem;
@@ -6673,7 +6665,7 @@ section.solutions-features-section {
   }
   .slider-section .slider-dots {
     flex-direction: row;
-    right: 36% !important;
+    right: 0 !important;
     top: auto;
     bottom: 15px;
   }
@@ -6819,13 +6811,59 @@ section.solutions-features-section {
   }
 }
 
-/* last updates */
-.solution-row:nth-child(5),
-.solutions-dropdown .menu-list-container-image .menu-list:nth-child(5),
-.solutions-dropdown .menu-list-container .menu-item:nth-child(5) {
-  display: none;
-}
 
 .spinner-border.text-primary {
   color: rgb(255 57 94) !important;
+}
+.slider-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.industry-slider-navigation {
+  justify-content: flex-end;
+}
+@media (max-width: 768px) {
+  .industry-slider-navigation {
+    justify-content: center;
+  }
+  .slider-navigation {
+    margin-top: 1.5rem;
+  }
+}
+.swiper-button-next,
+.swiper-button-prev {
+  position: relative!important;
+  top: 0!important;
+  left: 0!important;
+  right: 0!important;
+  bottom: 0!important;
+  display: flex;
+  width: 40px;
+  height: 40px;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #fff;
+  border-radius: 1px;
+  position: relative;
+  left: 0;
+  right: 0;
+  top: 0;
+  background-color: transparent;
+  color: #fff;
+}
+.swiper-button-lock{display: none!important;}
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background-color: #fff;
+  color: #000;
+}
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 18px !important;
+  font-weight: bold !important;
+  color: inherit !important;
 }

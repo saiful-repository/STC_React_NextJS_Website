@@ -10,6 +10,8 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import FAQ from '@/components/FAQ';
 import ContactForm from '@/components/ContactForm';
+import HoverSolution from '@/components/HoverSolution';
+import TabNavigation from '@/components/TabNavigation';
 
 interface SolutionPageProps {
   params: Promise<{
@@ -112,21 +114,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
           <div className="tite-solution">
             <h2>{locale === 'ar' ? 'كيف يعمل؟' : 'How does it work?'}</h2>
           </div>
-          <ul className="list-unstyled hover-solution">
-            {solution.benefits.map((benefit, index) => (
-              <li key={benefit.id} className={index === 0 ? 'active' : ''}>
-                <div className="content-box">
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.description}</p>
-                </div>
-                <div className="overlay">
-                  <div className="content-img">
-                    <img src={`/assets/img/solution/how${index + 4}.png`} className="img-fluid" alt="overlay" />
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <HoverSolution benefits={solution.benefits} />
         </div>
       </section>
 
@@ -137,10 +125,13 @@ export default function SolutionPage({ params }: SolutionPageProps) {
             <Swiper
               modules={[Autoplay, Navigation]}
               loop={true}
-              navigation={true}
               autoplay={{
                 delay: 5000,
                 disableOnInteraction: false,
+              }}
+              navigation={{
+                nextEl: '.scenarios-swiper-button-next',
+                prevEl: '.scenarios-swiper-button-prev',
               }}
               speed={1000}
               spaceBetween={30}
@@ -179,13 +170,21 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                 </div>
               </SwiperSlide>
             </Swiper>
+            {/* Navigation Buttons */}
+            <div className="slider-navigation">
+              <div className="swiper-button-prev scenarios-swiper-button-prev"></div>
+              <div className="swiper-button-next scenarios-swiper-button-next"></div>
+            </div>
           </div>
 
           <div className="slider" data-aos="fade-up">
             <Swiper
               modules={[Autoplay, Navigation]}
               loop={true}
-              navigation={true}
+              navigation={{
+                nextEl: '.usecases-swiper-button-next',
+                prevEl: '.usecases-swiper-button-prev',
+              }}
               autoplay={{
                 delay: 5000,
                 disableOnInteraction: false,
@@ -227,23 +226,22 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                 </div>
               </SwiperSlide>
             </Swiper>
+            {/* Navigation Buttons */}
+            <div className="slider-navigation">
+              <div className="swiper-button-prev usecases-swiper-button-prev"></div>
+              <div className="swiper-button-next usecases-swiper-button-next"></div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Features */}
-      <section className="solutions-features-section">
-        <div className="container-fluid px-7" data-aos="fade-up">
-          <div className="nav-tabs">
-            <button type="button" className="btn-default-red nav-tab1 active">
-              <span>{locale === 'ar' ? 'الفوائد التشغيلية' : 'Operational Benefits'}</span>
-            </button>
-            <button type="button" className="btn-default-red nav-tab2">
-              <span>{locale === 'ar' ? 'الميزات التقنية' : 'Technical Features'}</span>
-            </button>
-          </div>
-          <div className="nav-tabs-content">
-            <div className="tab tab1 active">
+      <TabNavigation
+        tabs={[
+          {
+            id: 'operational-benefits',
+            label: locale === 'ar' ? 'الفوائد التشغيلية' : 'Operational Benefits',
+            content: (
               <ul className="list-unstyled d-flex gap-3">
                 {solution.benefits.map((benefit) => (
                   <li key={benefit.id}>
@@ -252,8 +250,12 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-            <div className="tab tab2">
+            )
+          },
+          {
+            id: 'technical-features',
+            label: locale === 'ar' ? 'الميزات التقنية' : 'Technical Features',
+            content: (
               <ul className="list-unstyled d-flex gap-3">
                 {solution.features.map((feature) => (
                   <li key={feature.id}>
@@ -262,10 +264,10 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+            )
+          }
+        ]}
+      />
 
       {/* Solution devices */}
       <section className="solutions-devices-section">
@@ -309,7 +311,10 @@ export default function SolutionPage({ params }: SolutionPageProps) {
             <Swiper
               modules={[Autoplay, Navigation]}
               loop={true}
-              navigation={true}
+              navigation={{
+                nextEl: '.sectors-swiper-button-next',
+                prevEl: '.sectors-swiper-button-prev',
+              }}
               autoplay={{
                 delay: 5000,
                 disableOnInteraction: false,
@@ -349,6 +354,11 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                 </SwiperSlide>
               ))}
             </Swiper>
+            {/* Navigation Buttons */}
+            <div className="slider-navigation">
+              <div className="swiper-button-prev sectors-swiper-button-prev"></div>
+              <div className="swiper-button-next sectors-swiper-button-next"></div>
+            </div>
           </div>
         </div>
       </section>

@@ -130,11 +130,11 @@ footer {
 .services-solutions-section .hover-solution li:hover .content-box, .services-solutions-section .hover-solution li.active .content-box {
     transform: translateX(10px);
 }
-.solution-inner-section .slider .owl-carousel .item .overlay h2 {
+.solution-inner-section .slider .item .overlay h2 {
     padding-left: 15px;
     padding-right: 0;
 }
-.solution-inner-section .slider .owl-carousel .item .overlay h2::after {
+.solution-inner-section .slider .item .overlay h2::after {
     left: 0;
     right: auto;
 }
@@ -222,7 +222,8 @@ header .dropdown-menu {
 }
 header .dropdown-menu.large-dropdown {
     transform: translateX(-50%) translateY(-10px) !important;
-  }
+}
+.next-slide-title {text-align: right;}
   @media (min-width: 1200px) {
     .values-description {
         min-height: 100px;

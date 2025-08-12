@@ -93,7 +93,10 @@ export default function IndustryPage({ params }: IndustryPageProps) {
             <Swiper
               modules={[Autoplay, Navigation]}
               loop={true}
-              navigation={true}
+              navigation={{
+                nextEl: '.industry-swiper-button-next',
+                prevEl: '.industry-swiper-button-prev',
+              }}
               autoplay={{
                 delay: 5000,
                 disableOnInteraction: false,
@@ -146,6 +149,11 @@ export default function IndustryPage({ params }: IndustryPageProps) {
                 </SwiperSlide>
               ))}
             </Swiper>
+            {/* Navigation Buttons */}
+            <div className="slider-navigation industry-slider-navigation">
+              <div className="swiper-button-prev industry-swiper-button-prev"></div>
+              <div className="swiper-button-next industry-swiper-button-next"></div>
+            </div>
           </div>
         </div>
       </section>

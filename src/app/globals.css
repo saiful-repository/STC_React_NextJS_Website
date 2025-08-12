@@ -415,15 +415,15 @@ body {
 
 /* Mobile responsive for slider */
 @media (max-width: 768px) {
-  .slider-section {
+  /* .slider-section {
     height: 70vh;
     min-height: 500px;
-  }
+  } */
   
-  .slide {
+  /* .slide {
     height: 70vh;
     min-height: 500px;
-  }
+  } */
   
   .slide-content {
     max-width: 100%;

@@ -221,7 +221,18 @@ header .dropdown-menu {
 header .dropdown-menu.large-dropdown {
   text-align: right;
 }
-
+.next-slide-title {
+  text-align: left;
+}
+.solutions-banner .nav-slider .fa-arrow-right:before {
+  content: "\f060";
+}
+.solutions-banner .nav-slider .fa-arrow-left:before {
+  content: "\f061";
+}
+.slider-navigation {
+  direction: ltr;
+}
 /* Responsive design for Arabic */
 @media (min-width: 1200px) {
   .values-description {

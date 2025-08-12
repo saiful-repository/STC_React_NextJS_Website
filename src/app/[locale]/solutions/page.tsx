@@ -184,17 +184,17 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
         <div className="container-fluid px-7">
           <Swiper
             ref={swiperRef}
-            modules={[Navigation, Autoplay, EffectFade]}
+            modules={[Navigation, EffectFade]}
             slidesPerView={1}
             effect="fade"
             fadeEffect={{
               crossFade: true
             }}
             speed={1000}
-            autoplay={{
-              delay: 5000,
-              disableOnInteraction: false,
-            }}
+            // autoplay={{
+            //   delay: 5000,
+            //   disableOnInteraction: false,
+            // }}
             navigation={{
               nextEl: '.swiper-button-next',
               prevEl: '.swiper-button-prev',
@@ -254,19 +254,19 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
 
           <div className="nav-slider">
             <div className="slider-arrow">
-              <div className="arrow left-arrow swiper-button-next">
-                <i className="fa-solid fa-arrow-right"></i>
-              </div>
-              <div className="arrow right-arrow swiper-button-prev">
+              <div className="arrow left-arrow swiper-button-prev">
                 <i className="fa-solid fa-arrow-left"></i>
+                {slideTitles.showPrevious && (
+                  <div className="previous-slide-title">{slideTitles.previousTitle}</div>
+                )}
+              </div>
+              <div className="arrow right-arrow swiper-button-next">
+                <i className="fa-solid fa-arrow-right"></i>
+                {slideTitles.showNext && (
+                  <div className="next-slide-title">{slideTitles.nextTitle}</div>
+                )}
               </div>
             </div>
-            {slideTitles.showPrevious && (
-              <div className="previous-slide-title">{slideTitles.previousTitle}</div>
-            )}
-            {slideTitles.showNext && (
-              <div className="next-slide-title">{slideTitles.nextTitle}</div>
-            )}
           </div>
 
           <div className="content-banner" data-aos="zoom-in-up">
