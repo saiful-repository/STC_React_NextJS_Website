@@ -12,9 +12,21 @@ export default function ThemeCSSLoader({ isDarkTheme }: ThemeCSSLoaderProps) {
     const existingLinks = document.querySelectorAll('link[data-theme-css]');
     existingLinks.forEach(link => link.remove());
 
-    // Only load light.css when in light mode
-    // Dark mode uses the default styles.css
-    if (!isDarkTheme) {
+    // Get the actual theme from body class
+    const bodyHasDarkClass = document.body.classList.contains('dark-theme');
+    const bodyHasLightClass = document.body.classList.contains('light-theme');
+    const localStorageTheme = localStorage.getItem('theme');
+
+    // CRITICAL: If body has dark-theme class, NEVER load light.css
+    if (bodyHasDarkClass) {
+      return;
+    }
+
+    // Only load light.css when actually in light mode
+    const shouldLoadLightCSS = bodyHasLightClass || (!isDarkTheme && localStorageTheme === 'light');
+    
+    if (shouldLoadLightCSS) {
+      // Create and add the light theme CSS link
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = '/assets/css/light.css';

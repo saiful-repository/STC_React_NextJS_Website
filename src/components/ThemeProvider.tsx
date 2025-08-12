@@ -9,11 +9,12 @@ interface ThemeProviderProps {
 }
 
 export default function ThemeProvider({ children }: ThemeProviderProps) {
-  const { isDarkTheme } = useTheme();
+  const { isDarkTheme, isInitialized } = useTheme();
 
   return (
     <>
-      <ThemeCSSLoader isDarkTheme={isDarkTheme} />
+      {/* Only render ThemeCSSLoader after theme is initialized to prevent flicker */}
+      {isInitialized && <ThemeCSSLoader isDarkTheme={isDarkTheme} />}
       {children}
     </>
   );

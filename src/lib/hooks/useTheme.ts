@@ -2,12 +2,13 @@ import { useState, useEffect, useCallback } from 'react';
 
 export const useTheme = () => {
   const [isDarkTheme, setIsDarkTheme] = useState(true); // Default to dark mode
+  const [isInitialized, setIsInitialized] = useState(false);
 
   const toggleTheme = useCallback(() => {
     const newTheme = !isDarkTheme;
     setIsDarkTheme(newTheme);
     
-    // Update body class
+    // Update body class immediately for smooth transition
     if (newTheme) {
       document.body.classList.remove('light-theme');
       document.body.classList.add('dark-theme');
@@ -50,6 +51,7 @@ export const useTheme = () => {
     
     setIsDarkTheme(isDark);
     
+    // Apply theme classes immediately
     if (isDark) {
       document.body.classList.add('dark-theme');
       document.body.classList.remove('light-theme');
@@ -59,10 +61,12 @@ export const useTheme = () => {
     }
     
     updateThemeSwitchImages(isDark);
+    setIsInitialized(true);
   }, [updateThemeSwitchImages]);
 
   return {
     isDarkTheme,
     toggleTheme,
+    isInitialized,
   };
 }; 

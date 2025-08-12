@@ -42,9 +42,9 @@ body.light-theme .dropdown-item:hover {
 }
 
 /* Main content areas */
-.sectors-section,
-.about-section,
-.features-section,
+body.light-theme .sectors-section,
+body.light-theme .about-section,
+body.light-theme .features-section,
 body.light-theme .main {
   background-color: #ffffff;
 }
