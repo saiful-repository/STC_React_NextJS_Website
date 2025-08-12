@@ -6,6 +6,7 @@ import AOSInitializer from '@/components/AOSInitializer';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
 import BlogCarousel from '@/components/BlogCarousel';
+import PageMetadata from '@/components/PageMetadata';
 
 interface AboutPageProps {
   params: Promise<{
@@ -111,6 +112,7 @@ export default function AboutPage({ params }: AboutPageProps) {
 
   return (
     <>
+      <PageMetadata pageKey="about" locale={locale} />
       <AOSInitializer />
       
       {/* About Section */}

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import PageMetadata from '@/components/PageMetadata';
 
 interface CareersPageProps {
   params: Promise<{
@@ -14,6 +15,7 @@ export default function CareersPage({ params }: CareersPageProps) {
 
   return (
     <>
+      <PageMetadata pageKey="careers" locale={locale} />
       {/* Inner Banner */}
       <section className="career-banner-section">
         <div className="container-fluid px-7">

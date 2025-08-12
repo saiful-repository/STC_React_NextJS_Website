@@ -12,6 +12,8 @@ import { useForm } from '@/lib/hooks/useForm';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
+import ModelViewer from '@/components/ModelViewer';
+import PageMetadata from '@/components/PageMetadata';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -166,7 +168,8 @@ export default function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-    
+      <PageMetadata pageKey="home" locale={locale} />
+      
       {/* Slider Section */}
       <section className="slider-section" suppressHydrationWarning>
         <div className="slider-container container-fluid px-7" data-aos="fade-up">
@@ -357,11 +360,10 @@ export default function HomePage({ params }: HomePageProps) {
                   </div>
                   <div className="feature-overlay">
                     <div className="hover-image">
-                    {/* <iframe src="https://cdpn.io/pen/debug/NPGaazN?authentication_hash=LDAmdWvamPZr" style={{width: '100%', height: '400px', border: 'none'}}></iframe> */}
-                      <img 
-                        src="/assets/img/hover2.gif" 
+                      <ModelViewer 
+                        src="/assets/img/hover2.glb" 
                         alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'cover' }} />
+                      />
                     </div>
                     <div className="feature-content">
                       <div className="feature-number">02</div>
@@ -390,10 +392,10 @@ export default function HomePage({ params }: HomePageProps) {
                   </div>
                   <div className="feature-overlay">
                     <div className="hover-image">
-                      <img 
-                        src="/assets/img/hover4.gif" 
+                      <ModelViewer 
+                        src="/assets/img/hover4.glb" 
                         alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'cover' }} />
+                      />
                     </div>
                     <div className="feature-content">
                       <div className="feature-number">01</div>
@@ -421,10 +423,10 @@ export default function HomePage({ params }: HomePageProps) {
                   </div>
                   <div className="feature-overlay">
                     <div className="hover-image">
-                      <img 
-                        src="/assets/img/hover1.gif" 
+                      <ModelViewer 
+                        src="/assets/img/hover1.glb" 
                         alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'cover' }} />
+                      />
                     </div>
                     <div className="feature-content">
                       <div className="feature-number">02</div>
@@ -452,10 +454,11 @@ export default function HomePage({ params }: HomePageProps) {
                   </div>
                   <div className="feature-overlay">
                     <div className="hover-image">
-                      <img 
-                        src="/assets/img/hover3.gif" 
+                      <ModelViewer 
+                        src="/assets/img/hover3.glb" 
                         alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'cover' }} />
+                        cameraOrbit="0deg -90deg auto"
+                      />
                     </div>
                     <div className="feature-content">
                       <div className="feature-number">03</div>
@@ -483,10 +486,10 @@ export default function HomePage({ params }: HomePageProps) {
                   </div>
                   <div className="feature-overlay">
                     <div className="hover-image">
-                      <img 
-                        src="/assets/img/hover2.gif" 
+                      <ModelViewer 
+                        src="/assets/img/hover2.glb" 
                         alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'cover' }} />
+                      />
                     </div>
                     <div className="feature-content">
                       <div className="feature-number">04</div>

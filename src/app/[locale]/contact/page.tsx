@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 import { getContactPage, ContactPage as ContactPageData } from '@/lib/api';
 
 interface ContactPageProps {
@@ -59,6 +60,7 @@ export default function ContactPage({ params }: ContactPageProps) {
 
   return (
     <>
+      <PageMetadata pageKey="contact" locale={locale} />
       {/* Contact Form and Info */}
       <section className="contact-section" style={{backgroundImage: "url('/assets/img/contact-bg.jpg')"}}>
         <div className="container-fluid px-7">

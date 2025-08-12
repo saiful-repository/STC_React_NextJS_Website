@@ -1,21 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AOSInitializer from "@/components/AOSInitializer";
+import { generatePageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Specialized by STC",
-  description: "Specialized by STC provides cutting-edge communication solutions designed specifically for defense and military applications.",
-  keywords: "STC, communication, defense, military, specialized solutions",
-  authors: [{ name: "STC" }],
-  viewport: "width=device-width, initial-scale=1",
-  robots: "index, follow",
-  openGraph: {
-    title: "Specialized by STC",
-    description: "Specialized by STC provides cutting-edge communication solutions",
-    type: "website",
-    locale: "en_US",
-  },
-};
+export const metadata: Metadata = generatePageMetadata('home', 'en');
 
 export default function RootLayout({
   children,
@@ -25,7 +13,10 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr">
       <head>
-        <link rel="icon" href="/assets/img/favicon.png" type="image/x-icon" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
+        <link rel="shortcut icon" href="/assets/img/favicon.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
         <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
         <link rel="stylesheet" href="/assets/css/styles.css" />

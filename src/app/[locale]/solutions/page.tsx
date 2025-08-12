@@ -6,6 +6,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay, EffectFade } from 'swiper/modules';
 import { solutionsData } from '@/data/mock/solutions';
 import ContactForm from '@/components/ContactForm';
+import ModelViewer from '@/components/ModelViewer';
+import PageMetadata from '@/components/PageMetadata';
 import AOS from 'aos';
 
 // Import Swiper styles
@@ -179,6 +181,7 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
 
   return (
     <>
+      <PageMetadata pageKey="solutions" locale={locale} />
       {/* Banner Section with Swiper */}
       <section className="solutions-banner">
         <div className="container-fluid px-7">
@@ -210,10 +213,10 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
               <p>
                 A robust infrastructure designed to support your critical operations through a dedicated network that performs even under the most demanding conditions.
               </p>
-              <img 
-                        src="/assets/img/hover4.gif" 
-                        alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'contain' }} />
+              <ModelViewer 
+                src="/assets/img/hover4.glb" 
+                alt="3D hover image"
+              />
             </SwiperSlide>
             
             <SwiperSlide className="slide">
@@ -222,9 +225,10 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
               <p>
                 A field response system that enables teams to send reports, pinpoint locations, and organize tasks in real time through a simple and secure interface.
               </p>
-              <img src="/assets/img/hover2.gif" 
-                        alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'contain' }} />
+              <ModelViewer 
+                src="/assets/img/hover2.glb" 
+                alt="3D hover image"
+              />
             </SwiperSlide>
 
             <SwiperSlide className="slide">
@@ -233,10 +237,11 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
               <p>
                 A comprehensive digital platform for event and crisis management, enabling planning, supervision, and documentation of all operations from initiation to completion.
               </p>
-              <img 
-                        src="/assets/img/hover3.gif" 
-                        alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'contain' }} />
+              <ModelViewer 
+                src="/assets/img/hover3.glb" 
+                alt="3D hover image"
+                cameraOrbit="0deg -90deg auto"
+              />
             </SwiperSlide>
 
             <SwiperSlide className="slide">
@@ -245,10 +250,10 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
               <p>
                 A secure radio network for critical communications, dedicated to emergency and safety teams. Robust coverage, high reliability, and stable operation across all locations.
               </p>
-              <img 
-                        src="/assets/img/hover2.gif" 
-                        alt="3D hover image"
-                        style={{ width: '70%', height: '400px', margin: '0 auto', objectFit: 'contain' }} />
+              <ModelViewer 
+                src="/assets/img/hover2.glb" 
+                alt="3D hover image"
+              />
             </SwiperSlide>
           </Swiper>
 
