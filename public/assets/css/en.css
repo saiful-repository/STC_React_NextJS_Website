@@ -223,6 +223,13 @@ header .dropdown-menu {
 header .dropdown-menu.large-dropdown {
     transform: translateX(-50%) translateY(-10px) !important;
 }
+.solution-image .box-image {
+    font-size: 15px;
+    padding: .5rem;
+}
+.solution-image .box-image img {
+    max-width: 35px;
+}
 .next-slide-title {text-align: right;}
   @media (min-width: 1200px) {
     .values-description {

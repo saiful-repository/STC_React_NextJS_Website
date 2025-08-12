@@ -3,6 +3,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import type { SwiperRef } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Autoplay, EffectFade } from 'swiper/modules';
 import { solutionsData } from '@/data/mock/solutions';
 import ContactForm from '@/components/ContactForm';
@@ -23,7 +25,7 @@ interface SolutionsPageProps {
 
 export default function SolutionsPage({ params }: SolutionsPageProps) {
   const { locale } = React.use(params);
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperRef | null>(null);
   const solutions = Object.values(solutionsData);
   
   // State for slide titles
@@ -43,7 +45,7 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
   ];
 
   // Function to update slide titles based on current slide
-  const updateSlideTitles = (swiper: any) => {
+  const updateSlideTitles = (swiper: SwiperType) => {
     const currentIndex = swiper.activeIndex;
     const totalSlides = sliderSolutions.length;
     

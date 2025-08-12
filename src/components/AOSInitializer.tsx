@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 declare global {
   interface Window {
     AOS: {
-      init: (config?: any) => void;
+      init: (config?: Record<string, unknown>) => void;
     };
   }
 }

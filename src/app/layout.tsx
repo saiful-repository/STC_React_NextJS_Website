@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import AOSInitializer from "@/components/AOSInitializer";
 import { generatePageMetadata } from "@/lib/metadata";
@@ -13,14 +14,10 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/assets/img/favicon.png" type="image/png" />
-        <link rel="shortcut icon" href="/assets/img/favicon.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/assets/img/favicon.png" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
         <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
         <link rel="stylesheet" href="/assets/css/styles.css" />
-        <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+        <Script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" strategy="beforeInteractive" />
       </head>
       <body className="antialiased">
         <div className="page-wrapper">
@@ -29,9 +26,9 @@ export default function RootLayout({
         <AOSInitializer />
 
         {/* Scripts */}
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+        <Script src="https://code.jquery.com/jquery-3.7.1.min.js" strategy="beforeInteractive" />
+        <Script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" strategy="beforeInteractive" />
+        <Script src="https://unpkg.com/aos@next/dist/aos.js" strategy="beforeInteractive" />
       </body>
     </html>
   );

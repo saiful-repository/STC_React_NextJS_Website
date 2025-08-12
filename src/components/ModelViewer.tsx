@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Script from 'next/script';
 import styles from './ModelViewer.module.css';
 
 interface ModelViewerProps {
@@ -29,22 +28,12 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
     }
   }, []);
 
-  const handleScriptLoad = () => {
-    setIsLoaded(true);
-  };
-
   const defaultStyle = {
     ...style
   };
 
   return (
     <>
-      <Script
-        src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"
-        strategy="beforeInteractive"
-        onLoad={handleScriptLoad}
-      />
-      
       {isLoaded ? (
         <div
           ref={modelViewerRef}

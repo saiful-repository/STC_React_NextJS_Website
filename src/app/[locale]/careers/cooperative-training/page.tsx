@@ -264,7 +264,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
     // Form submission
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      handleSubmit(e as any);
+      handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
     });
 
     // Real-time validation

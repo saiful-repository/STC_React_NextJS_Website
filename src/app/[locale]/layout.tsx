@@ -1,6 +1,8 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import LocaleCSSLoader from '@/components/LocaleCSSLoader';
+import ThemeProvider from '@/components/ThemeProvider';
 import { getDirection } from '@/lib/utils';
 
 interface LocaleLayoutProps {
@@ -14,23 +16,17 @@ export default function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = React.use(params);
   const direction = getDirection(locale);
   const isEnglish = locale === 'en';
-  const isArabic = locale === 'ar';
 
   return (
-    <div dir={direction} lang={locale}>
-      {/* Conditionally load locale-specific CSS */}
-      {isEnglish && (
-        <link rel="stylesheet" href="/assets/css/en.css" />
-      )}
-      {isArabic && (
-        <link rel="stylesheet" href="/assets/css/ar.css" />
-      )}
-      
-      <Header locale={locale} />
-      <main className="main">
-        {children}
-      </main>
-      <Footer locale={locale} />
+    <div dir={direction} lang={locale} className={isEnglish ? 'en-locale' : 'ar-locale'}>
+      <LocaleCSSLoader locale={locale} />
+      <ThemeProvider>
+        <Header locale={locale} />
+        <main className="main">
+          {children}
+        </main>
+        <Footer locale={locale} />
+      </ThemeProvider>
     </div>
   );
 } 

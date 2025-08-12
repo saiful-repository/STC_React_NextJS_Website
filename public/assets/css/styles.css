@@ -119,6 +119,7 @@ main {
 
 header .theme-switch a img {
   transition: all 0.3s ease;
+  opacity: 1!important;
 }
 header .theme-switch a img:hover {
   filter: grayscale(1);
@@ -1096,7 +1097,6 @@ header.sticky a.link-default {
 .about-section {
   padding: 3rem 0 6rem;
   margin: 4rem 0;
-  background-color: #1c262e;
   position: relative;
   overflow: hidden;
 
@@ -1194,7 +1194,6 @@ header.sticky a.link-default {
 /* Features Section Styles */
 .features-section {
   position: relative;
-  background-color: #1c262e;
   overflow: hidden;
 
   .feature-box {
@@ -1495,7 +1494,6 @@ header.sticky a.link-default {
 /* Client Logos Section Styles */
 .client-logos-section {
   padding: 6rem 0;
-  background-color: #1c262e;
   overflow: hidden;
 }
 
@@ -1654,7 +1652,6 @@ header.sticky a.link-default {
 /* Sectors Section Styles */
 .sectors-section {
   padding: 6rem 0;
-  background-color: #1c262e;
   position: relative;
   overflow: hidden;
 }
@@ -2237,7 +2234,6 @@ header.sticky a.link-default {
 
 footer {
   border-top: 1px solid rgba(255, 255, 255, 0.15);
-  background: #1c262e;
   position: relative;
   &::before {
     content: "";
@@ -5637,10 +5633,10 @@ section.solutions-features-section {
   border: 1px solid #fff;
   border-radius: 1px;
 }
-.mobile-footer .right-side.d-flex.align-items-center.gap-2,
+/* .mobile-footer .right-side.d-flex.align-items-center.gap-2,
 .theme-switch {
   display: none!important;
-}
+} */
 
 /* Responsive Styles */
 @media (min-width: 1200px) {

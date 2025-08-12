@@ -5,10 +5,9 @@ import Link from 'next/link';
 import { getHomeContent, getPartnerContent, HomeContent, PartnerContent } from '@/lib/api';
 import { isArabic } from '@/lib/utils';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
 import { useSlider } from '@/lib/hooks/useSlider';
-import { useTheme } from '@/lib/hooks/useTheme';
-import { useForm } from '@/lib/hooks/useForm';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
@@ -23,9 +22,6 @@ import 'swiper/css/effect-fade';
 declare global {
   interface Window {
     jQuery: unknown;
-    AOS: {
-      init: (config?: any) => void;
-    };
   }
 }
 
@@ -76,26 +72,14 @@ export default function HomePage({ params }: HomePageProps) {
   ];
   
   // Custom hooks
-  const { currentSlide, updateSlide } = useSlider(4); // 4 slides in main slider
+  const { updateSlide } = useSlider(4); // 4 slides in main slider
   
   // Swiper event handlers
-  const handleSlideChange = useCallback((swiper: any) => {
+  const handleSlideChange = useCallback((swiper: SwiperType) => {
     updateSlide(swiper.realIndex);
     console.log('Slide changed to:', swiper.realIndex);
     console.log('Active slide element:', swiper.slides[swiper.activeIndex]);
   }, [updateSlide]);
-  
-  const handleSlideChangeTransitionStart = useCallback(() => {
-    // Handle transition start if needed
-    console.log('Slide transition started');
-  }, []);
-  
-  const handleSlideChangeTransitionEnd = useCallback(() => {
-    // Handle transition end if needed
-    console.log('Slide transition ended');
-  }, []);
-  const { isDarkTheme, toggleTheme } = useTheme();
-  const { formData, errors, isSubmitting, updateField, handleSubmit } = useForm();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -199,8 +183,6 @@ export default function HomePage({ params }: HomePageProps) {
               //   prevEl: '.swiper-button-prev',
               // }}
               onSlideChange={handleSlideChange}
-              onSlideChangeTransitionStart={handleSlideChangeTransitionStart}
-              onSlideChangeTransitionEnd={handleSlideChangeTransitionEnd}
               className="main-slider"
             >
               <SwiperSlide>

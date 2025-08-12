@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 
 export const useTheme = () => {
-  const [isDarkTheme, setIsDarkTheme] = useState(false);
+  const [isDarkTheme, setIsDarkTheme] = useState(true); // Default to dark mode
 
   const toggleTheme = useCallback(() => {
     const newTheme = !isDarkTheme;
@@ -43,9 +43,9 @@ export const useTheme = () => {
   // Initialize theme on mount
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     
-    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+    // Default to dark mode if no preference is saved
+    const initialTheme = savedTheme || 'dark';
     const isDark = initialTheme === 'dark';
     
     setIsDarkTheme(isDark);

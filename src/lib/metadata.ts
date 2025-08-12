@@ -275,12 +275,7 @@ export function generatePageMetadata(pageKey: string, locale: string): Metadata 
       canonical: metadata.canonical,
     },
     icons: {
-      icon: [
-        { url: '/favicon.ico', sizes: 'any' },
-        { url: '/assets/img/favicon.png', type: 'image/png' },
-      ],
-      shortcut: '/assets/img/favicon.png',
-      apple: '/assets/img/favicon.png',
+      icon: '/favicon.ico',
     },
   };
 }
