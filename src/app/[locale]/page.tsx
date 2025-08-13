@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { getHomeContent, getPartnerContent, HomeContent, PartnerContent } from '@/lib/api';
-import { isArabic } from '@/lib/utils';
+import { getHomeContent, HomeContent } from '@/lib/api';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
@@ -34,45 +33,10 @@ interface HomePageProps {
 export default function HomePage({ params }: HomePageProps) {
   const { locale } = React.use(params);
   const [homeData, setHomeData] = useState<HomeContent | null>(null);
-  const [partnerData, setPartnerData] = useState<PartnerContent | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Home page FAQ data
-  const homeFAQs = [
-    {
-      id: 1,
-      question: "Are the services suitable for small and large companies?",
-      answer: "Yes, all our services are designed to meet the needs of companies of all sizes. Whether you manage a small startup or a large multi-site corporation, specialized by stc solutions enables you to improve internal communication, organize field operations, and increase productivity efficiently. We offer features such as Push-To-Talk (PTT) calls, encrypted communications, and support for mobile teams, fully compatible with Saudi systems."
-    },
-    {
-      id: 2,
-      question: "Can the services be customized to suit my company's requirements?",
-      answer: "Certainly. At specialized by stc, we offer highly customizable solutions tailored to your business needs. You can select the features that suit you, specify the number of users, and integrate the service with your existing systems for optimal performance."
-    },
-    {
-      id: 3,
-      question: "What is the cost of specialized by stc services?",
-      answer: "The cost of services depends on several factors, such as the type of package, number of users, data volume, and the level of customization required. For a detailed and tailored quote that suits your needs, please contact us via the unified number 909 or through the \"Contact Us\" page."
-    },
-    {
-      id: 4,
-      question: "How can I contact technical support or submit a complaint?",
-      answer: "To contact customer service or submit complaints, please call 909 or send an email to: care@stcsc.sa. For maintenance support, you can call: 0515448000 or email us at: servicecentercare@stcsc.sa"
-    },
-    {
-      id: 5,
-      question: "Can the services be integrated with the existing communication infrastructure?",
-      answer: "Yes, our services can be easily integrated with existing communication systems without the need for major modifications. Our solutions are flexible and adaptable to different infrastructures, helping to accelerate deployment and reduce operational costs."
-    },
-    {
-      id: 6,
-      question: "Is my company's data secure with specialized by stc?",
-      answer: "Yes, we guarantee the highest security standards. All communications are encrypted using advanced protection protocols, and we fully comply with all data protection regulations approved in the Kingdom of Saudi Arabia. Your data is safeguarded and secure with us every step of the way."
-    }
-  ];
-  
   // Custom hooks
-  const { updateSlide } = useSlider(4); // 4 slides in main slider
+  const { updateSlide } = useSlider(homeData?.topSlider?.length || 4); // Dynamic number of slides
   
   // Swiper event handlers
   const handleSlideChange = useCallback((swiper: SwiperType) => {
@@ -85,31 +49,47 @@ export default function HomePage({ params }: HomePageProps) {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const [homeResponse, partnerResponse] = await Promise.all([
-          getHomeContent(locale),
-          getPartnerContent(locale)
-        ]);
+        const homeResponse = await getHomeContent(locale);
 
         if (homeResponse.success) {
           setHomeData(homeResponse.data);
         }
 
-        if (partnerResponse.success) {
-          setPartnerData(partnerResponse.data);
-        }
+
       } catch (error) {
         console.error('Error fetching home data:', error);
+        // Fallback data structure matching the new API format
         setHomeData({
-          title: 'Specialized by STC',
-          subtitle: 'Leadership in communications. Specialization in solutions.',
-          description: 'We provide cutting-edge communication solutions designed specifically for critical operations and specialized applications.',
-          banner_image: '/assets/img/banner.png'
+          topSlider: [
+            {
+              title: 'Business Critical Network by stc',
+              description: 'The next generation of communications for vital sectors starts here.',
+              image: '/assets/img/slide4.png',
+              readMoreLink: '/solutions',
+              readMoreText: 'Learn more'
+            }
+          ],
+          videoInfo: {
+            title: 'Instant Response. Secure Operations. Smart Technologies.',
+            description: 'At specialized by stc, we provide advanced mission-critical communication solutions powered by the latest AI and IoT technologies.',
+            video: 'https://html.nexatestwp.com/stc/assets/videos/0504.mp4',
+            readMoreLink: '/about',
+            readMoreText: 'Learn more'
+          },
+          solutions: [],
+          industry: {
+            title: 'Industries',
+            description: 'We support every sector that requires rapid response, secure communication, and uninterrupted operations.',
+            readMoreLink: '/industries',
+            readMoreText: 'Read more',
+            industries: []
+          },
+          faq: {
+            description: 'Your Questions Answered Here.',
+            faqs: []
+          }
         });
-        setPartnerData({
-          title: 'Our Partners',
-          subtitle: 'Trusted by leading organizations worldwide',
-          partners: []
-        });
+
       } finally {
         setLoading(false);
       }
@@ -131,14 +111,6 @@ export default function HomePage({ params }: HomePageProps) {
     }
   }, []);
 
-  // Debug slider initialization
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      console.log('Slider section found:', document.querySelector('.slider-section'));
-      console.log('Main slider found:', document.querySelector('.main-slider'));
-      console.log('Active slide found:', document.querySelector('.swiper-slide-active'));
-    }
-  }, []);
 
   if (loading) {
     return (
@@ -178,91 +150,35 @@ export default function HomePage({ params }: HomePageProps) {
                 bulletClass: 'dot',
                 bulletActiveClass: 'active',
               }}
-              // navigation={{
-              //   nextEl: '.swiper-button-next',
-              //   prevEl: '.swiper-button-prev',
-              // }}
               onSlideChange={handleSlideChange}
               className="main-slider"
             >
-              <SwiperSlide>
-                <div className="slide">
-                  <div className="slide-image">
-                    <img src="/assets/img/slide4.png" alt="Critical Communications Network by STC" />
-                  </div>
-                  <div className="slide-overlay">
-                    <div className="slide-content">
-                      <h2 className="slide-title">Business Critical Network by stc</h2>
-                      <p className="slide-subtitle">
-                        The next generation of communications for vital sectors starts here.
-                      </p>
-                      <Link href={`/${locale}/solutions/business-critical-network`} className="btn-default-red">
-                        <span>Learn more</span>
-                      </Link>
+              {homeData?.topSlider?.map((slide, index) => (
+                <SwiperSlide key={index}>
+                  <div className="slide">
+                    <div className="slide-image">
+                      <img src={slide.image} alt={slide.title} />
+                    </div>
+                    <div className="slide-overlay">
+                      <div className="slide-content">
+                        <h2 className="slide-title">{slide.title}</h2>
+                        <div 
+                          className="slide-subtitle"
+                          dangerouslySetInnerHTML={{ __html: slide.description }}
+                        />
+                        <Link href={slide.readMoreLink} className="btn-default-red">
+                          <span>{slide.readMoreText}</span>
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="slide">
-                  <div className="slide-image">
-                    <img src="/assets/img/slide1.webp" alt="Forun" />
-                  </div>
-                  <div className="slide-overlay">
-                    <div className="slide-content">
-                      <h2 className="slide-title">Forun by stc </h2>
-                      <p className="slide-subtitle">
-                        Forun empowers sectors to efficiently handle urgent situations through instant, secure, and effective communication.
-                      </p>
-                      <Link href={`/${locale}/solutions/forun`} className="btn-default-red">
-                        <span>Learn more</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="slide">
-                  <div className="slide-image">
-                    <img src="/assets/img/slide3.png" alt=" Event Management Platform " />
-                  </div>
-                  <div className="slide-overlay">
-                    <div className="slide-content">
-                      <h2 className="slide-title"> Event Management Platform </h2>
-                      <p className="slide-subtitle">
-                         A unified platform that empowers you to take smart, immediate control of incidents from the very first minute.
-                      </p>
-                      <Link href={`/${locale}/solutions/event-management-platform`} className="btn-default-red">
-                        <span>Learn more</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="slide">
-                  <div className="slide-image">
-                    <img src="/assets/img/slide2.png" alt="Tetra " />
-                  </div>
-                  <div className="slide-overlay">
-                    <div className="slide-content">
-                      <h2 className="slide-title">Tetra </h2>
-                      <p className="slide-subtitle">
-                        Ensures secure, encrypted, and efficient communication in any environment reliably serving you when it matters most.
-                      </p>
-                      <Link href={`/${locale}/solutions/tetra`} className="btn-default-red">
-                        <span>Learn more</span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
+                </SwiperSlide>
+              ))}
             </Swiper>
             <div className="slider-dots">
-              <button className="dot active" data-slide="0"></button>
-              <button className="dot" data-slide="1"></button>
-              <button className="dot" data-slide="2"></button>
-              <button className="dot" data-slide="3"></button>
+              {homeData?.topSlider?.map((_, index) => (
+                <button key={index} className={`dot ${index === 0 ? 'active' : ''}`} data-slide={index}></button>
+              ))}
             </div>
           </div>
         </div>
@@ -275,7 +191,7 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-6" data-aos="fade-left">
               <div className="about-video">
                 <video autoPlay muted loop playsInline>
-                  <source src="https://html.nexatestwp.com/stc/assets/videos/0504.mp4" type="video/mp4" />
+                  <source src={homeData?.videoInfo?.video} type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -283,13 +199,14 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-6" data-aos="fade-right">
               <div className="about-content">
                 <h1 className="about-title">
-                  Instant Response. Secure Operations. Smart Technologies.
+                  {homeData?.videoInfo?.title}
                 </h1>
-                <p className="about-subtitle">
-                  At specialized by stc, we provide advanced mission-critical communication solutions powered by the latest AI and IoT technologies. Our aim is to empower vital sectors to achieve the highest levels of safety, efficiency, and responsiveness. We deliver a reliable communication infrastructure that ensures effective team coordination and rapid response especially in the most critical moments.
-                </p>
-                <Link href={`/${locale}/about`} className="btn-default-red">
-                  <span>Learn more</span>
+                <div 
+                  className="about-subtitle"
+                  dangerouslySetInnerHTML={{ __html: homeData?.videoInfo?.description || '' }}
+                />
+                <Link href={homeData?.videoInfo?.readMoreLink || '/about'} className="btn-default-red">
+                  <span>{homeData?.videoInfo?.readMoreText || 'Learn more'}</span>
                 </Link>
               </div>
             </div>
@@ -311,10 +228,6 @@ export default function HomePage({ params }: HomePageProps) {
               slidesPerView={4}
               spaceBetween={10}
               loop={false}
-              // autoplay={{
-              //   delay: 5000,
-              //   disableOnInteraction: false,
-              // }}
               navigation={{
                 nextEl: '.swiper-button-next',
                 prevEl: '.swiper-button-prev',
@@ -335,164 +248,40 @@ export default function HomePage({ params }: HomePageProps) {
               }}
               className="features-swiper"
             >
-              <SwiperSlide>
-                <div className="feature-box">
-                  <div className="feature-bg">
-                    <img src="/assets/img/box2.png" alt="feature background" />
-                  </div>
-                  <div className="feature-overlay">
-                    <div className="hover-image">
-                      <ModelViewer 
-                        src="/assets/img/hover2.glb" 
-                        alt="3D hover image"
-                      />
+              {homeData?.solutions?.map((solution, index) => (
+                <SwiperSlide key={index}>
+                  <div className="feature-box">
+                    <div className="feature-bg">
+                      <img src={solution.image} alt={solution.title} />
                     </div>
-                    <div className="feature-content">
-                      <div className="feature-number">02</div>
-                      <h3 className="feature-title">Tetra </h3>
-                      <p className="feature-subtitle">
-                        Tetra ensures continuous field readiness at every critical moment.
-                        An ideal solution for security operations and emergencies in complex environments.
-                      </p>
-                      <div className="feature-buttons">
-                        <Link href={`/${locale}/solutions/tetra`} className="btn-default-white">
-                          <span>Read more </span>
-                        </Link>
-                        <Link href={`/${locale}/solutions`} className="link-default">
-                          <span>Start the service</span>
-                          <i className="fas fa-chevron-left"></i>
-                        </Link>
+                    <div className="feature-overlay">
+                      <div className="hover-image">
+                        <ModelViewer 
+                          src={solution.hoverImage} 
+                          alt="3D hover image"
+                        />
+                      </div>
+                      <div className="feature-content">
+                        <div className="feature-number">{(index + 1).toString().padStart(2, '0')}</div>
+                        <h3 className="feature-title">{solution.title}</h3>
+                        <div 
+                          className="feature-subtitle"
+                          dangerouslySetInnerHTML={{ __html: solution.description }}
+                        />
+                        <div className="feature-buttons">
+                          <Link href={solution.readMoreLink} className="btn-default-white">
+                            <span>{solution.readMoreText}</span>
+                          </Link>
+                          <Link href={solution.startServiceLink} className="link-default">
+                            <span>{solution.startServiceText}</span>
+                            <i className="fas fa-chevron-left"></i>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="feature-box">
-                  <div className="feature-bg">
-                    <img src="/assets/img/box4.png" alt="feature background" />
-                  </div>
-                  <div className="feature-overlay">
-                    <div className="hover-image">
-                      <ModelViewer 
-                        src="/assets/img/hover4.glb" 
-                        alt="3D hover image"
-                      />
-                    </div>
-                    <div className="feature-content">
-                      <div className="feature-number">01</div>
-                      <h3 className="feature-title">Business Critical Network by stc</h3>
-                      <p className="feature-subtitle">
-                        An encrypted, dedicated, and AI-powered network, keeping you always at the heart of the action.
-                      </p>
-                      <div className="feature-buttons">
-                        <Link href={`/${locale}/solutions/business-critical-network`} className="btn-default-white">
-                          <span>Read more </span>
-                        </Link>
-                        <Link href={`/${locale}/solutions`} className="link-default">
-                          <span>Start the service</span>
-                          <i className="fas fa-chevron-left"></i>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="feature-box">
-                  <div className="feature-bg">
-                    <img src="/assets/img/box1.png" alt="feature background" />
-                  </div>
-                  <div className="feature-overlay">
-                    <div className="hover-image">
-                      <ModelViewer 
-                        src="/assets/img/hover1.glb" 
-                        alt="3D hover image"
-                      />
-                    </div>
-                    <div className="feature-content">
-                      <div className="feature-number">02</div>
-                      <h3 className="feature-title"> Forun by stc  </h3>
-                      <p className="feature-subtitle">
-                        Field readiness starts with Forun. Faster response and unprecedented operational efficiency.
-                      </p>
-                      <div className="feature-buttons">
-                        <Link href={`/${locale}/solutions/forun`} className="btn-default-white">
-                          <span>Read more </span>
-                        </Link>
-                        <Link href={`/${locale}/solutions`} className="link-default">
-                          <span>Start the service</span>
-                          <i className="fas fa-chevron-left"></i>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="feature-box">
-                  <div className="feature-bg">
-                    <img src="/assets/img/box3.png" alt="feature background" />
-                  </div>
-                  <div className="feature-overlay">
-                    <div className="hover-image">
-                      <ModelViewer 
-                        src="/assets/img/hover3.glb" 
-                        alt="3D hover image"
-                        cameraOrbit="0deg -90deg auto"
-                      />
-                    </div>
-                    <div className="feature-content">
-                      <div className="feature-number">03</div>
-                      <h3 className="feature-title">    Event Management Platform (EMP)</h3>
-                      <p className="feature-subtitle">
-                        Full control over every event, from planning to response.
-                      </p>
-                      <div className="feature-buttons">
-                        <Link href={`/${locale}/solutions`} className="btn-default-white">
-                          <span>Read more </span>
-                        </Link>
-                        <Link href={`/${locale}/solutions/event-management-platform`} className="link-default">
-                          <span>Start the service</span>
-                          <i className="fas fa-chevron-left"></i>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
-              <SwiperSlide>
-                <div className="feature-box">
-                  <div className="feature-bg">
-                    <img src="/assets/img/box2.png" alt="feature background" />
-                  </div>
-                  <div className="feature-overlay">
-                    <div className="hover-image">
-                      <ModelViewer 
-                        src="/assets/img/hover2.glb" 
-                        alt="3D hover image"
-                      />
-                    </div>
-                    <div className="feature-content">
-                      <div className="feature-number">04</div>
-                      <h3 className="feature-title">Tetra </h3>
-                      <p className="feature-subtitle">
-                        Tetra ensures continuous field readiness at every critical moment.
-                        An ideal solution for security operations and emergencies in complex environments.
-                      </p>
-                      <div className="feature-buttons">
-                        <Link href={`/${locale}/solutions/tetra`} className="btn-default-white">
-                          <span>Read more </span>
-                        </Link>
-                        <Link href={`/${locale}/solutions`} className="link-default">
-                          <span>Start the service</span>
-                          <i className="fas fa-chevron-left"></i>
-                        </Link>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </SwiperSlide>
+                </SwiperSlide>
+              ))}
             </Swiper>
             {/* Navigation Buttons */}
             <div className="features-navigation">
@@ -504,7 +293,7 @@ export default function HomePage({ params }: HomePageProps) {
       </section>
 
       {/* Client Logos Section */}
-      <ClientLogos />
+      <ClientLogos locale={locale} />
 
       {/* Sectors Section */}
       <section className="sectors-section" id="sectors">
@@ -513,115 +302,60 @@ export default function HomePage({ params }: HomePageProps) {
           <div className="row sectors-grid">
             {/* Left Column */}
             <div className="col-lg-3 sectors-column">
-              <Link href={`/${locale}/industries/tourism`} className="sector-card" data-aos="fade-down">
-                <img src="/assets/img/ind1.png" alt="Sector 1" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Tourism</h3>
-          </div>
-              </Link>
-              <Link href={`/${locale}/industries/transportation-and-logistics`} className="sector-card" data-aos="fade-left">
-                <img src="/assets/img/ind2.png" alt="Sector 2" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Transportation and Logistics</h3>
-                </div>
-              </Link>
-              <Link href={`/${locale}/industries/entertainment`} className="sector-card" data-aos="fade-up">
-                <img src="/assets/img/ind3.png" alt="Sector 3" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Entertainment</h3>
-                </div>
-              </Link>
+              {homeData?.industry?.industries?.slice(0, 3).map((industry, index) => (
+                <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
+                  <img src={industry.shortImage} alt={industry.title} />
+                  <div className="sector-content">
+                    <button className="sector-icon">
+                      <i className="fas fa-arrow-left"></i>
+                    </button>
+                    <h3>{industry.title}</h3>
+                  </div>
+                </Link>
+              ))}
             </div>
             
             {/* Center Column */}
             <div className="col-lg-6 sectors-column center-column">
               <div className="sectors-grid-center">
-                <Link href={`/${locale}/industries/defense`} className="sector-card" data-aos="fade-down">
-                  <img src="/assets/img/ind4.png" alt="Sector 4" />
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3> Defense</h3>
-                  </div>
-                </Link>
-                <Link href={`/${locale}/industries/financial-and-banking-services`} className="sector-card" data-aos="fade-down">
-                  <img src="/assets/img/ind6.png" alt="Sector 5" />
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3> Finance and Banking</h3>
-                  </div>
-                </Link>
-                <Link href={`/${locale}/industries/public-sector`} className="sector-card" data-aos="fade-up">
-                  <img src="/assets/img/ind5.png" alt="Sector 6" />
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3> Public Sector</h3>
-                  </div>
-                </Link>
-                <Link href={`/${locale}/industries/healthcare`} className="sector-card" data-aos="fade-up">
-                  <img src="/assets/img/ind7.png" alt="Sector 7" />
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3> Healthcare</h3>
-                  </div>
-                </Link>
+                {homeData?.industry?.industries?.slice(3, 7).map((industry, index) => (
+                  <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
+                    <img src={industry.shortImage} alt={industry.title} />
+                    <div className="sector-content">
+                      <button className="sector-icon">
+                        <i className="fas fa-arrow-left"></i>
+                      </button>
+                      <h3>{industry.title}</h3>
+                    </div>
+                  </Link>
+                ))}
               </div>
               {/* Center Circle */}
               <div className="ellipse-2"></div>
               <div className="center-circle">
-                <h2>Industries</h2>
-                <p>We support every sector that requires rapid response, secure communication, and uninterrupted operations.</p>
-                <Link href={`/${locale}/industries`} className="btn-default-red">
-                  <span>Read More</span>
+                <h2>{homeData?.industry?.title}</h2>
+                <div 
+                  dangerouslySetInnerHTML={{ __html: homeData?.industry?.description || '' }}
+                />
+                <Link href={homeData?.industry?.readMoreLink || '/industries'} className="btn-default-red">
+                  <span>{homeData?.industry?.readMoreText || 'Read More'}</span>
                 </Link>
               </div>
             </div>
             
             {/* Right Column */}
             <div className="col-lg-3 sectors-column">
-              <Link href={`/${locale}/industries/hajj`} className="sector-card" data-aos="fade-down">
-                <img src="/assets/img/ind8.png" alt="Sector 8" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Hajj</h3>
-                </div>
-              </Link>
-              <Link href={`/${locale}/industries/public-safety`} className="sector-card" data-aos="fade-right">
-                <img src="/assets/img/ind9.png" alt="Sector 9" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Public safety</h3>
-                </div>
-              </Link>
-              <Link href={`/${locale}/industries/real-estate`} className="sector-card" data-aos="fade-up">
-                <img src="/assets/img/ind10.png" alt="Sector 10" />
-                <div className="sector-content">
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                  <h3> Real Estate</h3>
-                </div>
-              </Link>
+              {homeData?.industry?.industries?.slice(7).map((industry, index) => (
+                <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
+                  <img src={industry.shortImage} alt={industry.title} />
+                  <div className="sector-content">
+                    <button className="sector-icon">
+                      <i className="fas fa-arrow-left"></i>
+                    </button>
+                    <h3>{industry.title}</h3>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
         </div>
@@ -629,8 +363,11 @@ export default function HomePage({ params }: HomePageProps) {
         {/* Mobile Sectors Slider */}
         <div className="container d-lg-none">
           <div className="section-header text-center mb-4">
-            <h2 className="section-title">Industries</h2>
-            <p className="section-subtitle">We support every sector that requires rapid response, secure communication, and uninterrupted operations.</p>
+            <h2 className="section-title">{homeData?.industry?.title}</h2>
+            <div 
+              className="section-subtitle"
+              dangerouslySetInnerHTML={{ __html: homeData?.industry?.description || '' }}
+            />
           </div>
           <Swiper
             modules={[Navigation, Autoplay]}
@@ -658,128 +395,19 @@ export default function HomePage({ params }: HomePageProps) {
             }}
             className="sectors-swiper"
           >
-            {/* Slide 1 */}
-            <SwiperSlide>
-              <div>
-                <div className="mobile-sector-card">
-                  <img src="/assets/img/ind1.png" alt="Sector 1" />
+            {homeData?.industry?.industries?.map((industry, index) => (
+              <SwiperSlide key={index}>
+                <Link href={industry.readMoreLink} className="mobile-sector-card">
+                  <img src={industry.shortImage} alt={industry.title} />
                   <div className="sector-content">
-                    <h3>Tourism</h3>
+                    <h3>{industry.title}</h3>
                     <button className="sector-icon">
                       <i className="fas fa-arrow-left"></i>
                     </button>
                   </div>
-                </div>
-              </div>
-            </SwiperSlide>
-            {/* Slide 2 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/transportation-and-logistics`} className="mobile-sector-card">
-                <img src="/assets/img/ind2.png" alt="Sector 2" />
-                <div className="sector-content">
-                  <h3>Transportation and Logistics</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 3 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/entertainment`} className="mobile-sector-card">
-                <img src="/assets/img/ind3.png" alt="Sector 3" />
-                <div className="sector-content">
-                  <h3>Entertainment</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 4 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/defense`} className="mobile-sector-card">
-                <img src="/assets/img/ind4-1.png" alt="Sector 4" />
-                <div className="sector-content">
-                  <h3>Defense</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 5 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/financial-and-banking-services`} className="mobile-sector-card">
-                <img src="/assets/img/ind6-1.png" alt="Sector 5" />
-                <div className="sector-content">
-                  <h3>Finance and Banking</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 6 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/public-sector`} className="mobile-sector-card">
-                <img src="/assets/img/ind5-1.png" alt="Sector 6" />
-                <div className="sector-content">
-                  <h3>Public Sector</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 7 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/healthcare`} className="mobile-sector-card">
-                <img src="/assets/img/ind7-1.png" alt="Sector 7" />
-                <div className="sector-content">
-                  <h3>Healthcare</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 8 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/hajj`} className="mobile-sector-card">
-                <img src="/assets/img/ind8.png" alt="Sector 8" />
-                <div className="sector-content">
-                  <h3>Hajj</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 9 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/public-safety`} className="mobile-sector-card">
-                <img src="/assets/img/ind9.png" alt="Sector 9" />
-                <div className="sector-content">
-                  <h3>Public safety</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
-            {/* Slide 10 */}
-            <SwiperSlide>
-              <Link href={`/${locale}/industries/real-estate`} className="mobile-sector-card">
-                <img src="/assets/img/ind10.png" alt="Sector 10" />
-                <div className="sector-content">
-                  <h3>Real Estate</h3>
-                  <button className="sector-icon">
-                    <i className="fas fa-arrow-left"></i>
-                  </button>
-                </div>
-              </Link>
-            </SwiperSlide>
+                </Link>
+              </SwiperSlide>
+            ))}
           </Swiper>
           <div className="slider-navigation">
               <div className="swiper-button-prev"></div>
@@ -791,15 +419,17 @@ export default function HomePage({ params }: HomePageProps) {
       {/* FAQ Section */}
       <FAQ 
         title={
-          <>
-            <span>Your Questions</span> <br /> Answered Here.
-          </>
+          <div dangerouslySetInnerHTML={{ __html: homeData?.faq?.description || '' }} />
         } 
-        faqs={homeFAQs} 
+        faqs={homeData?.faq?.faqs?.map((faq, index) => ({
+          id: index + 1,
+          question: faq.question,
+          answer: faq.answer
+        })) || []} 
       />
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 } 

@@ -1722,16 +1722,16 @@ header.sticky a.link-default {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 2rem;
+  padding: 1rem;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
   color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row-reverse;
 }
 
 .sector-icon {
-  display: none !important;
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
   width: 40px;
   height: 40px;
   border: none;

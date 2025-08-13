@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { getContactSection, ContactSection } from '@/lib/api';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -24,13 +25,15 @@ interface ContactFormProps {
   subtitle?: string;
   showContactInfo?: boolean;
   className?: string;
+  locale?: string;
 }
 
 export default function ContactForm({ 
   title = "With you every step of the way.", 
   subtitle = "Our team is ready to answer your inquiries and provide the support you need contact us now",
   showContactInfo = true,
-  className = ""
+  className = "",
+  locale = "en"
 }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showComplaintSection, setShowComplaintSection] = useState(false);
@@ -39,10 +42,54 @@ export default function ContactForm({
   const [showError, setShowError] = useState(false);
   const [showThankYouModal, setShowThankYouModal] = useState(false);
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
+  const [contactData, setContactData] = useState<ContactSection | null>(null);
+  const [loading, setLoading] = useState(true);
   
   const formRef = useRef<HTMLFormElement>(null);
   const accountNumberRef = useRef<HTMLInputElement>(null);
   const recaptchaRef = useRef<HTMLDivElement>(null);
+
+  // Fetch contact section data
+  useEffect(() => {
+    const fetchContactData = async () => {
+      try {
+        setLoading(true);
+        
+        const response = await getContactSection(locale);
+        
+        if (response.success) {
+          setContactData(response.data);
+        } else {
+          console.error('Failed to fetch contact section data:', response.message);
+        }
+      } catch (error) {
+        console.error('Error fetching contact section data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchContactData();
+  }, [locale]);
+
+  // Helper function to get display label
+  const getDisplayLabel = (originalLabel: string): string => {
+    if (!contactData?.staticLabels) return originalLabel;
+    const label = contactData.staticLabels.find(l => l.originalLabel === originalLabel);
+    return label?.displayLabel || originalLabel;
+  };
+
+  // Fallback data in case API fails
+  const fallbackData = {
+    city: ['riyadh', 'Mecca', 'Medina', 'Eastern Province', 'Qassim', 'Asir', 'Jazan', 'Najran', 'Al Bahah', 'Hail', 'Tabuk', 'Northern Borders'],
+    requiredService: ['Business Critical Network by STC', 'Forun by STC', 'Event Management Platform (EMP)', 'Tetra', 'Push-to-Talk over Satellite'],
+    requestType: ['General Inquiry', 'Suggestions', 'Complaint', 'Other']
+  };
+
+  // Helper function to fix image paths in HTML content
+  const fixImagePaths = (htmlContent: string): string => {
+    return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
+  };
   
   // Load reCAPTCHA script and initialize
   useEffect(() => {
@@ -293,12 +340,23 @@ export default function ContactForm({
     }
   };
 
+  // Show loading state while fetching data
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </div>
+      </div>
+    );
+  }
+
   const formContent = (
     <form ref={formRef} id="contactForm" onSubmit={handleSubmit}>
       <div className="row mb-3">
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="fullName">First Name</label>
+            <label htmlFor="fullName">{getDisplayLabel('First Name')}</label>
             <input 
               type="text" 
               className="form-control" 
@@ -313,7 +371,7 @@ export default function ContactForm({
         </div>
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="company">Organization / Company Name</label>
+            <label htmlFor="company">{getDisplayLabel('Organization / Company Name')}</label>
             <input 
               type="text" 
               className="form-control" 
@@ -330,7 +388,7 @@ export default function ContactForm({
       <div className="row mb-3">
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="email">Email Address</label>
+            <label htmlFor="email">{getDisplayLabel('Email Address')}</label>
             <input 
               type="email" 
               className="form-control" 
@@ -345,7 +403,7 @@ export default function ContactForm({
         </div>
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="phone">Mobile Number</label>
+            <label htmlFor="phone">{getDisplayLabel('Mobile Number')}</label>
             <input 
               type="tel" 
               className="form-control" 
@@ -362,7 +420,7 @@ export default function ContactForm({
       <div className="row mb-3">
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="city">City</label>
+            <label htmlFor="city">{getDisplayLabel('City')}</label>
             <select 
               className="form-select" 
               id="city" 
@@ -371,26 +429,17 @@ export default function ContactForm({
               onChange={handleInputChange}
               required
             >
-              <option value="">Select City</option>
-              <option value="riyadh">riyadh</option>
-              <option value="Mecca">Mecca</option>
-              <option value="Medina">Medina</option>
-              <option value="Eastern Province">Eastern Province</option>
-              <option value="Qassim">Qassim</option>
-              <option value="Asir">Asir</option>
-              <option value="Jazan">Jazan</option>
-              <option value="Najran">Najran</option>
-              <option value="Al Bahah">Al Bahah</option>
-              <option value="Hail">Hail</option>
-              <option value="Tabuk">Tabuk</option>
-              <option value="Northern Borders">Northern Borders</option>
+              <option value="">{getDisplayLabel('Select City')}</option>
+              {(contactData?.city || fallbackData.city).map((cityName, index) => (
+                <option key={index} value={cityName}>{cityName}</option>
+              ))}
             </select>
             <div className="invalid-feedback">Please select a city</div>
           </div>
         </div>
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="requestType">Required Service</label>
+            <label htmlFor="requestType">{getDisplayLabel('Required Service')}</label>
             <select 
               className="form-select" 
               id="requestType" 
@@ -399,12 +448,10 @@ export default function ContactForm({
               onChange={handleInputChange}
               required
             >
-              <option value="">Select Service</option>
-              <option value="Forun">Forun by stc</option>
-              <option value="Tetra">Tetra</option>
-              <option value="Event Management">Event Management</option>
-              <option value="Business Critical Network">Business Critical Network by stc</option>
-              <option value="Other">Other</option>
+              <option value="">{getDisplayLabel('Select Service')}</option>
+              {(contactData?.requiredService || fallbackData.requiredService).map((service, index) => (
+                <option key={index} value={service}>{service}</option>
+              ))}
             </select>
             <div className="invalid-feedback">Please select the required service</div>
           </div>
@@ -413,7 +460,7 @@ export default function ContactForm({
       <div className="row mb-3">
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="service">Request Type</label>
+            <label htmlFor="service">{getDisplayLabel('Request Type')}</label>
             <select 
               className="form-select" 
               id="service" 
@@ -422,18 +469,17 @@ export default function ContactForm({
               onChange={handleServiceChange}
               required
             >
-              <option value="">Select Request Type</option>
-              <option value="General Inquiry">General Inquiry</option>
-              <option value="Suggestions">Suggestions</option>
-              <option value="Complaint">Complaint</option>
-              <option value="Other">Other</option>
+              <option value="">{getDisplayLabel('Select Request Type')}</option>
+              {(contactData?.requestType || fallbackData.requestType).map((requestType, index) => (
+                <option key={index} value={requestType}>{requestType}</option>
+              ))}
             </select>
             <div className="invalid-feedback">Please select the request type</div>
           </div>
         </div>
         <div className="col-md-6">
           <div className="form-group">
-            <label htmlFor="accountNumber">Account Number</label>
+            <label htmlFor="accountNumber">{getDisplayLabel('Account Number')}</label>
             <input 
               ref={accountNumberRef}
               type="text" 
@@ -471,7 +517,7 @@ export default function ContactForm({
       <div className="row mb-3">
         <div className="col-12">
           <div className="form-group">
-            <label htmlFor="subject">Subject</label>
+            <label htmlFor="subject">{getDisplayLabel('Subject')}</label>
             <input 
               type="text" 
               className="form-control" 
@@ -488,7 +534,7 @@ export default function ContactForm({
       <div className="row mb-3">
         <div className="col-12">
           <div className="form-group">
-            <label htmlFor="message">Your Message</label>
+            <label htmlFor="message">{getDisplayLabel('Your Message')}</label>
             <textarea 
               className="form-control" 
               id="message" 
@@ -518,7 +564,7 @@ export default function ContactForm({
       <div className="row mt-5">
         <div className="col-12 d-flex justify-content-end">
           <button type="submit" className="btn-default-red" id="submitBtn" disabled={isSubmitting}>
-            <span>{isSubmitting ? 'Sending...' : 'Send'}</span>
+            <span>{isSubmitting ? 'Sending...' : getDisplayLabel('Send')}</span>
           </button>
         </div>
       </div>
@@ -570,7 +616,7 @@ export default function ContactForm({
     <>
       <div className={`contact-inner ${className}`}>
         <div className="container-fluid px-5">
-          <section className="contact-section" style={{backgroundImage: "url('/assets/img/contact-inner-banner.png')"}}>
+          <section className="contact-section" style={{backgroundImage: `url('${contactData?.image || '/assets/img/contact-inner-banner.png'}')`}}>
             <div className="row">
               <div className="col-lg-6 d-flex justify-content-start">
                 <div className="form-box" data-aos="fade-up">
@@ -579,32 +625,42 @@ export default function ContactForm({
               </div>
               <div className="col-lg-6 d-flex align-items-center">
                 <div className="contact-text text-white" data-aos="fade-down">
-                  <h2 className="mb-4">{title}</h2>
-                  <p className="lead">{subtitle}</p>
+                  {contactData?.contactDescription ? (
+                    <div dangerouslySetInnerHTML={{ __html: contactData.contactDescription }} />
+                  ) : (
+                    <>
+                      <h2 className="mb-4">{title}</h2>
+                      <p className="lead">{subtitle}</p>
+                    </>
+                  )}
                   <div className="contact-info">
-                    <ul className="list-unstyled d-flex flex-column gap-2">
-                      <li className="d-flex align-items-center gap-2">
-                        <div className="icon icon-phone">
-                          <img src="/assets/img/call.png" alt="phone" />
-                        </div>
-                        <a href="#">Unified number 909</a>
-                      </li>
-                      <li className="d-flex align-items-center gap-3">
-                        <div className="icon icon-email">
-                          <img src="/assets/img/email.png" alt="email" />
-                        </div>
-                        <a href="mailto:info@stcsc.sa">info@stcsc.sa</a>
-                      </li>
-                      <li className="d-flex align-items-center gap-3">
-                        <div className="icon icon-location">
-                          <img src="/assets/img/build.png" alt="location" />
-                        </div>
-                        <p>
-                          King Abdulaziz Telecom Complex,
-                          stc Building No. 1
-                        </p>
-                      </li>
-                    </ul>
+                    {contactData?.contactInfo ? (
+                      <div dangerouslySetInnerHTML={{ __html: fixImagePaths(contactData.contactInfo) }} />
+                    ) : (
+                      <ul className="list-unstyled d-flex flex-column gap-2">
+                        <li className="d-flex align-items-center gap-2">
+                          <div className="icon icon-phone">
+                            <img src="/assets/img/call.png" alt="phone" />
+                          </div>
+                          <a href="#">Unified number 909</a>
+                        </li>
+                        <li className="d-flex align-items-center gap-3">
+                          <div className="icon icon-email">
+                            <img src="/assets/img/email.png" alt="email" />
+                          </div>
+                          <a href="mailto:info@stcsc.sa">info@stcsc.sa</a>
+                        </li>
+                        <li className="d-flex align-items-center gap-3">
+                          <div className="icon icon-location">
+                            <img src="/assets/img/build.png" alt="location" />
+                          </div>
+                          <p>
+                            King Abdulaziz Telecom Complex,
+                            stc Building No. 1
+                          </p>
+                        </li>
+                      </ul>
+                    )}
                   </div>
                 </div>
               </div>

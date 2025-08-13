@@ -1,25 +1,117 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
+import { getPartnerContent } from '@/lib/api';
 import 'swiper/css';
+import 'swiper/css/autoplay';
+
+interface PartnerLogo {
+  title: string;
+  logo: string;
+}
+
+interface PartnerData {
+  partnerLogo: {
+    description: string;
+    logos: PartnerLogo[];
+  };
+}
 
 interface ClientLogosProps {
   title?: string;
   subtitle?: string;
+  locale?: string;
 }
 
 export default function ClientLogos({ 
   title = "Trusted by Leading Entities", 
-  subtitle = "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." 
+  subtitle,
+  locale = 'en'
 }: ClientLogosProps) {
+  const [partnerData, setPartnerData] = useState<PartnerData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchPartnerData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        const response = await getPartnerContent(locale);
+        
+        if (response.success && response.data) {
+          setPartnerData(response.data);
+        } else {
+          setError('Failed to fetch partner data');
+        }
+      } catch (err) {
+        console.error('Error fetching partner data:', err);
+        setError('Failed to load partner logos');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPartnerData();
+  }, [locale]);
+
+  // Show loading state
+  if (loading) {
+    return (
+      <section className="client-logos-section">
+        <div className="container-fluid">
+          <div className="section-header text-center" data-aos="fade-up">
+            <h2 className="section-title">{title}</h2>
+            <p className="section-subtitle">Loading...</p>
+          </div>
+          <div className="logos-container" data-aos="fade-up">
+            <div className="text-center">
+              <p>Loading partner logos...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Show error state
+  if (error || !partnerData) {
+    return (
+      <section className="client-logos-section">
+        <div className="container-fluid">
+          <div className="section-header text-center" data-aos="fade-up">
+            <h2 className="section-title">{title}</h2>
+            <p className="section-subtitle">{subtitle || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability."}</p>
+          </div>
+          <div className="logos-container" data-aos="fade-up">
+            <div className="text-center">
+              <p>Unable to load partner logos. Please try again later.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Split logos evenly between the two sliders - no duplicates
+  const logos = partnerData.partnerLogo.logos || [];
+  const midPoint = Math.ceil(logos.length / 2);
+  const firstSliderLogos = logos.slice(0, midPoint);
+  const secondSliderLogos = logos.slice(midPoint);
+
+  // Ensure we have enough logos for smooth autoplay
+  const hasEnoughLogos = logos.length > 0;
+
   return (
     <section className="client-logos-section">
       <div className="container-fluid">
         <div className="section-header text-center" data-aos="fade-up">
           <h2 className="section-title">{title}</h2>
-          <p className="section-subtitle">{subtitle}</p>
+          <p className="section-subtitle" 
+             dangerouslySetInnerHTML={{ __html: partnerData.partnerLogo.description || subtitle || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+          </p>
         </div>
         <div className="logos-container" data-aos="fade-up">
           {/* Top Row - Sliding Left to Right */}
@@ -28,27 +120,22 @@ export default function ClientLogos({
               modules={[Autoplay]}
               spaceBetween={0}
               slidesPerView="auto"
-              loop={true}
-              speed={5000}
-              autoplay={{
+              loop={hasEnoughLogos}
+              speed={3000}
+              autoplay={hasEnoughLogos ? {
                 delay: 0,
                 disableOnInteraction: false,
-                reverseDirection: false,
-              }}
+                pauseOnMouseEnter: false,
+              } : false}
               allowTouchMove={false}
+              watchSlidesProgress={true}
               className="logos-swiper"
             >
-              {/* Top row logos - exact order from original HTML */}
-              {[
-                'logo2.png', 'logo3.png', 'logo4.png', 'logo5.png', 'logo6.png', 
-                'logo7.png', 'logo9.png', 'client-logo1.png', 'client-logo2.png',
-                'client-logo3.png', 'client-logo4.png', 'client-logo5.png', 
-                'client-logo6.png', 'client-logo7.png', 'client-logo8.png', 'client-logo9.png'
-              ].map((logo, index) => (
+              {firstSliderLogos.map((logo: PartnerLogo, index: number) => (
                 <SwiperSlide key={`top-${index}`} className="logo-slide">
                   <div className="logo-item">
                     <div className="logo-circle">
-                      <img src={`/assets/img/clients/${logo}`} alt="Client Logo" />
+                      <img src={logo.logo} alt={logo.title} />
                     </div>
                   </div>
                 </SwiperSlide>
@@ -62,27 +149,23 @@ export default function ClientLogos({
               modules={[Autoplay]}
               spaceBetween={0}
               slidesPerView="auto"
-              loop={true}
-              speed={5000}
-              autoplay={{
+              loop={hasEnoughLogos}
+              speed={3000}
+              autoplay={hasEnoughLogos ? {
                 delay: 0,
                 disableOnInteraction: false,
+                pauseOnMouseEnter: false,
                 reverseDirection: true,
-              }}
+              } : false}
               allowTouchMove={false}
+              watchSlidesProgress={true}
               className="logos-swiper"
             >
-              {/* Bottom row logos - exact order from original HTML */}
-              {[
-                'client-logo10.png', 'client-logo11.png', 'client-logo12.png', 'client-logo13.png',
-                'client-logo14.png', 'client-logo15.png', 'client-logo16.png', 'client-logo17.png',
-                'client-logo18.png', 'client-logo19.png', 'client-logo20.png', 'client-logo21.png',
-                'logo11.png', 'logo20.png', 'logo17.png', 'logo22.png'
-              ].map((logo, index) => (
+              {secondSliderLogos.map((logo: PartnerLogo, index: number) => (
                 <SwiperSlide key={`bottom-${index}`} className="logo-slide">
                   <div className="logo-item">
                     <div className="logo-circle">
-                      <img src={`/assets/img/clients/${logo}`} alt="Client Logo" />
+                      <img src={logo.logo} alt={logo.title} />
                     </div>
                   </div>
                 </SwiperSlide>

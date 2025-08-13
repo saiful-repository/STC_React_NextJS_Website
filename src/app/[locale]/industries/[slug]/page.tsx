@@ -189,7 +189,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
       </section>
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 } 

@@ -1,37 +1,82 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://stc.nexacmstest.com/api';
 
+// Global request cache to prevent duplicate API calls
+const requestCache = new Map<string, Promise<any>>();
+
 export interface ApiResponse<T> {
   data: T;
   success: boolean;
   message?: string;
 }
 
+// New HomeContent interface matching the API structure
 export interface HomeContent {
-  title: string;
-  subtitle: string;
-  description: string;
-  banner_image: string;
+  topSlider: Array<{
+    title: string;
+    description: string;
+    image: string;
+    readMoreLink: string;
+    readMoreText: string;
+  }>;
+  videoInfo: {
+    title: string;
+    description: string;
+    video: string;
+    readMoreLink: string;
+    readMoreText: string;
+  };
+  solutions: Array<{
+    title: string;
+    description: string;
+    image: string;
+    hoverImage: string;
+    readMoreLink: string;
+    readMoreText: string;
+    startServiceLink: string;
+    startServiceText: string;
+  }>;
+  industry: {
+    title: string;
+    description: string;
+    readMoreLink: string;
+    readMoreText: string;
+    industries: Array<{
+      title: string;
+      shortImage: string;
+      longImage: string;
+      readMoreLink: string;
+    }>;
+  };
+  faq: {
+    description: string;
+    faqs: Array<{
+      question: string;
+      answer: string;
+    }>;
+  };
 }
 
 export interface PartnerContent {
-  title: string;
-  subtitle: string;
-  partners: Array<{
-    id: string;
-    name: string;
-    logo: string;
-  }>;
+  partnerLogo: {
+    description: string;
+    logos: Array<{
+      title: string;
+      logo: string;
+    }>;
+  };
 }
 
 export interface ContactSection {
-  title: string;
-  subtitle: string;
-  description: string;
-  contact_info: {
-    email: string;
-    phone: string;
-    address: string;
-  };
+  contactDescription: string;
+  contactInfo: string;
+  image: string;
+  city: string[];
+  requiredService: string[];
+  requestType: string[];
+  staticLabels: Array<{
+    originalLabel: string;
+    displayLabel: string;
+  }>;
 }
 
 export interface ContactPage {
@@ -50,25 +95,53 @@ export async function fetchApi<T>(
   endpoint: string,
   locale: string = 'en'
 ): Promise<ApiResponse<T>> {
-  try {
-    const url = `${API_BASE_URL}${endpoint}?lang=${locale}`;
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error('API fetch error:', error);
-    throw error;
+  const cacheKey = `${endpoint}-${locale}`;
+  
+  // Check if we already have a pending request for this endpoint and locale
+  if (requestCache.has(cacheKey)) {
+    return requestCache.get(cacheKey) as Promise<ApiResponse<T>>;
   }
+
+  const requestPromise = (async () => {
+    try {
+      const url = `${API_BASE_URL}${endpoint}?lang=${locale}`;
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      // Check if the response has the expected ApiResponse structure
+      if (data && typeof data === 'object' && 'success' in data && 'data' in data) {
+        return data as ApiResponse<T>;
+      } else {
+        // If the API returns data directly without wrapper, wrap it
+        return {
+          data: data as T,
+          success: true,
+          message: 'Success'
+        };
+      }
+    } catch (error) {
+      console.error('API fetch error:', error);
+      throw error;
+    } finally {
+      // Remove from cache after completion
+      requestCache.delete(cacheKey);
+    }
+  })();
+
+  // Store the promise in cache
+  requestCache.set(cacheKey, requestPromise);
+  
+  return requestPromise;
 }
 
 export async function getHomeContent(locale: string = 'en'): Promise<ApiResponse<HomeContent>> {

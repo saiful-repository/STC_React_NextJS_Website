@@ -257,7 +257,7 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
       </section>
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 } 

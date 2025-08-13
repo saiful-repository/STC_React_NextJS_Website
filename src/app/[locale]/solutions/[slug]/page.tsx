@@ -367,7 +367,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
       <FAQ faqs={solution.faqs} />
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 } 

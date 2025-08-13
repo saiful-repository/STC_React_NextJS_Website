@@ -24,6 +24,9 @@ export const API_CONFIG = {
   TIMEOUT: 10000, // 10 seconds
 } as const;
 
+// Global request cache to prevent duplicate API calls
+const requestCache = new Map<string, Promise<any>>();
+
 // Helper function to build full API URL
 export const buildApiUrl = (endpoint: string, params?: Record<string, string>): string => {
   // For proxy endpoints, use relative URLs
@@ -57,36 +60,53 @@ export const apiRequest = async <T>(
   options: RequestInit = {},
   params?: Record<string, string>
 ): Promise<T> => {
-  const url = buildApiUrl(endpoint, params);
+  const cacheKey = `${endpoint}-${JSON.stringify(params || {})}`;
   
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
-  
-  try {
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json',
-        ...options.headers,
-      },
-      signal: controller.signal,
-      ...options,
-    });
-    
-    clearTimeout(timeoutId);
-    
-    if (!response.ok) {
-      const errorText = await response.text();
-      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
-    }
-    
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    clearTimeout(timeoutId);
-    throw error;
+  // Check if we already have a pending request for this endpoint and params
+  if (requestCache.has(cacheKey)) {
+    return requestCache.get(cacheKey) as Promise<T>;
   }
+
+  const requestPromise = (async () => {
+    const url = buildApiUrl(endpoint, params);
+    
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+    
+    try {
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          ...options.headers,
+        },
+        signal: controller.signal,
+        ...options,
+      });
+      
+      clearTimeout(timeoutId);
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      }
+      
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      clearTimeout(timeoutId);
+      throw error;
+    } finally {
+      // Remove from cache after completion
+      requestCache.delete(cacheKey);
+    }
+  })();
+
+  // Store the promise in cache
+  requestCache.set(cacheKey, requestPromise);
+  
+  return requestPromise;
 };
 
 // Specific API functions

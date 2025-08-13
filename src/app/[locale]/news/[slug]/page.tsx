@@ -224,7 +224,7 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
       </section>
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 } 

@@ -79,6 +79,7 @@ export default function ContactPage({ params }: ContactPageProps) {
                 <ContactForm 
                   showContactInfo={false}
                   className="contact-page-form"
+                  locale={locale}
                 />
               </div>
             </div>

@@ -653,7 +653,7 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
       </section>
 
       {/* Contact Form Section */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 }

@@ -686,13 +686,13 @@ export default function AboutPage({ params }: AboutPageProps) {
       </section>
 
       {/* Client Logos Section */}
-      <ClientLogos />
+      <ClientLogos locale={locale} />
 
       {/* Blogs Section */}
       <BlogCarousel locale={locale} />
 
       {/* Contact Form */}
-      <ContactForm />
+      <ContactForm locale={locale} />
     </>
   );
 }
