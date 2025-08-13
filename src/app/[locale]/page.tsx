@@ -3,6 +3,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { getHomeContent, HomeContent } from '@/lib/api';
+import { getProxiedUrl } from '@/lib/utils';
+import { industriesData } from '@/data/mock/industries';
+import { solutionsData } from '@/data/mock/solutions';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
@@ -38,6 +41,45 @@ export default function HomePage({ params }: HomePageProps) {
   // Custom hooks
   const { updateSlide } = useSlider(homeData?.topSlider?.length || 4); // Dynamic number of slides
   
+  // Helper function to get industry ID from title
+  const getIndustryId = (title: string): string => {
+    const industry = Object.values(industriesData).find(industry => industry.title === title);
+    return industry?.id || 'industries';
+  };
+  
+  // Helper function to get solution ID from title
+  const getSolutionId = (title: string): string => {
+    // First try exact match
+    let solution = Object.values(solutionsData).find(solution => solution.title === title);
+    
+    // If no exact match, try partial match
+    if (!solution) {
+      solution = Object.values(solutionsData).find(solution => 
+        title.toLowerCase().includes(solution.title.toLowerCase()) ||
+        solution.title.toLowerCase().includes(title.toLowerCase())
+      );
+    }
+    
+    // If still no match, try mapping common variations
+    if (!solution) {
+      const titleLower = title.toLowerCase();
+      if (titleLower.includes('business critical network') || titleLower.includes('bcn')) {
+        solution = solutionsData['business-critical-network'];
+      } else if (titleLower.includes('forun') || titleLower.includes('fawran')) {
+        solution = solutionsData['forun'];
+      } else if (titleLower.includes('tetra')) {
+        solution = solutionsData['tetra'];
+      } else if (titleLower.includes('event management') || titleLower.includes('emp')) {
+        solution = solutionsData['event-management-platform'];
+      } else if (titleLower.includes('push to talk') || titleLower.includes('satellite')) {
+        solution = solutionsData['push-to-talk-over-satellite'];
+      }
+    }
+    
+    console.log(`Mapping solution title "${title}" to ID: ${solution?.id || 'solutions'}`);
+    return solution?.id || 'solutions';
+  };
+  
   // Swiper event handlers
   const handleSlideChange = useCallback((swiper: SwiperType) => {
     updateSlide(swiper.realIndex);
@@ -72,11 +114,52 @@ export default function HomePage({ params }: HomePageProps) {
           videoInfo: {
             title: 'Instant Response. Secure Operations. Smart Technologies.',
             description: 'At specialized by stc, we provide advanced mission-critical communication solutions powered by the latest AI and IoT technologies.',
-            video: 'https://html.nexatestwp.com/stc/assets/videos/0504.mp4',
+            video: getProxiedUrl('https://html.nexatestwp.com/stc/assets/videos/0504.mp4'),
             readMoreLink: '/about',
             readMoreText: 'Learn more'
           },
-          solutions: [],
+          solutions: [
+            {
+              title: 'Business Critical Network by STC',
+              description: 'Comprehensive Coverage. Uninterrupted Communication',
+              image: '/assets/img/solutions1.png',
+              hoverImage: '/assets/img/hover1.glb',
+              readMoreLink: '/solutions/business-critical-network',
+              readMoreText: 'Read more',
+              startServiceLink: '/solutions',
+              startServiceText: 'Start service'
+            },
+            {
+              title: 'Forun by stc',
+              description: 'Notify. Coordinate. Control.',
+              image: '/assets/img/solutions2.png',
+              hoverImage: '/assets/img/hover2.glb',
+              readMoreLink: '/solutions/forun',
+              readMoreText: 'Read more',
+              startServiceLink: '/solutions',
+              startServiceText: 'Start service'
+            },
+            {
+              title: 'Event Management Platform EMP',
+              description: 'Comprehensive Overview. Full Control',
+              image: '/assets/img/solutions3.png',
+              hoverImage: '/assets/img/hover3.glb',
+              readMoreLink: '/solutions/event-management-platform',
+              readMoreText: 'Read more',
+              startServiceLink: '/solutions',
+              startServiceText: 'Start service'
+            },
+            {
+              title: 'TETRA',
+              description: 'Transparency. Security. Precision',
+              image: '/assets/img/solutions4.png',
+              hoverImage: '/assets/img/hover4.glb',
+              readMoreLink: '/solutions/tetra',
+              readMoreText: 'Read more',
+              startServiceLink: '/solutions',
+              startServiceText: 'Start service'
+            }
+          ],
           industry: {
             title: 'Industries',
             description: 'We support every sector that requires rapid response, secure communication, and uninterrupted operations.',
@@ -191,7 +274,7 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-6" data-aos="fade-left">
               <div className="about-video">
                 <video autoPlay muted loop playsInline>
-                  {homeData?.videoInfo?.video && <source src={homeData?.videoInfo?.video} type="video/mp4" />}
+                  {homeData?.videoInfo?.video && <source src={getProxiedUrl(homeData?.videoInfo?.video)} type="video/mp4" />}
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -271,10 +354,10 @@ export default function HomePage({ params }: HomePageProps) {
                           dangerouslySetInnerHTML={{ __html: solution.description }}
                         />
                         <div className="feature-buttons">
-                          <Link href={solution.readMoreLink} className="btn-default-white">
+                          <Link href={`/${locale}/solutions/${getSolutionId(solution.title)}`} className="btn-default-white">
                             <span>{solution.readMoreText}</span>
                           </Link>
-                          <Link href={solution.startServiceLink} className="link-default">
+                          <Link href={`/${locale}/solutions`} className="link-default">
                             <span>{solution.startServiceText}</span>
                             <i className="fas fa-chevron-left"></i>
                           </Link>
@@ -304,24 +387,10 @@ export default function HomePage({ params }: HomePageProps) {
           <div className="row sectors-grid">
             {/* Left Column */}
             <div className="col-lg-3 sectors-column">
-              {homeData?.industry?.industries?.slice(0, 3).map((industry, index) => (
-                <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
-                  {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3>{industry.title}</h3>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            
-            {/* Center Column */}
-            <div className="col-lg-6 sectors-column center-column">
-              <div className="sectors-grid-center">
-                {homeData?.industry?.industries?.slice(3, 7).map((industry, index) => (
-                  <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
+              {homeData?.industry?.industries?.slice(0, 3).map((industry, index) => {
+                const aosAnimations = ['fade-down', 'fade-left', 'fade-up'];
+                return (
+                  <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
                     {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                     <div className="sector-content">
                       <button className="sector-icon">
@@ -330,7 +399,27 @@ export default function HomePage({ params }: HomePageProps) {
                       <h3>{industry.title}</h3>
                     </div>
                   </Link>
-                ))}
+                );
+              })}
+            </div>
+            
+            {/* Center Column */}
+            <div className="col-lg-6 sectors-column center-column">
+              <div className="sectors-grid-center">
+                {homeData?.industry?.industries?.slice(3, 7).map((industry, index) => {
+                  const aosAnimations = ['fade-down', 'fade-down', 'fade-up', 'fade-up'];
+                  return (
+                    <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
+                      {industry.longImage && <img src={industry.longImage} alt={industry.title} />}
+                      <div className="sector-content">
+                        <button className="sector-icon">
+                          <i className="fas fa-arrow-left"></i>
+                        </button>
+                        <h3>{industry.title}</h3>
+                      </div>
+                    </Link>
+                  );
+                })}
               </div>
               {/* Center Circle */}
               <div className="ellipse-2"></div>
@@ -347,17 +436,20 @@ export default function HomePage({ params }: HomePageProps) {
             
             {/* Right Column */}
             <div className="col-lg-3 sectors-column">
-              {homeData?.industry?.industries?.slice(7).map((industry, index) => (
-                <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
-                  {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
-                  <div className="sector-content">
-                    <button className="sector-icon">
-                      <i className="fas fa-arrow-left"></i>
-                    </button>
-                    <h3>{industry.title}</h3>
-                  </div>
-                </Link>
-              ))}
+              {homeData?.industry?.industries?.slice(7).map((industry, index) => {
+                const aosAnimations = ['fade-down', 'fade-right', 'fade-up'];
+                return (
+                  <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
+                    {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
+                    <div className="sector-content">
+                      <button className="sector-icon">
+                        <i className="fas fa-arrow-left"></i>
+                      </button>
+                      <h3>{industry.title}</h3>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -399,7 +491,7 @@ export default function HomePage({ params }: HomePageProps) {
           >
             {homeData?.industry?.industries?.map((industry, index) => (
               <SwiperSlide key={index}>
-                <Link href={industry.readMoreLink} className="mobile-sector-card">
+                <Link href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="mobile-sector-card">
                   {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                   <div className="sector-content">
                     <h3>{industry.title}</h3>

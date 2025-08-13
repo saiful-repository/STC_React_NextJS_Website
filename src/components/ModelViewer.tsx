@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { getProxiedUrl } from '@/lib/utils';
 import styles from './ModelViewer.module.css';
 
 interface ModelViewerProps {
@@ -28,6 +29,17 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
     }
   }, []);
 
+  // Transform the src URL to use proxy if it's external
+  const proxiedSrc = getProxiedUrl(src);
+
+  // Check if this is the specific GLB file that needs the special camera orbit
+  const isSpecificGLB = src.includes('32ada135-8e38-42f1-abe6-b9af834505aa.glb');
+  
+  // Use the specific camera orbit for this file, or the provided cameraOrbit prop, or default
+  const finalCameraOrbit = isSpecificGLB 
+    ? '0deg -90deg auto' 
+    : cameraOrbit || '';
+
   const defaultStyle = {
     ...style
   };
@@ -42,11 +54,11 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
           dangerouslySetInnerHTML={{
             __html: `
               <model-viewer
-                src="${src}"
+                src="${proxiedSrc}"
                 alt="${alt}"
                 auto-rotate
                 auto-rotate-delay="0"
-                ${cameraOrbit ? `camera-orbit="${cameraOrbit}"` : ''}
+                ${finalCameraOrbit ? `camera-orbit="${finalCameraOrbit}"` : ''}
                 disable-zoom
                 interaction-prompt="none"
                 style="width: 100%; height: 100%;"

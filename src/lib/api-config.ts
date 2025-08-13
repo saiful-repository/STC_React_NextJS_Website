@@ -9,6 +9,9 @@ export const API_CONFIG = {
     COUNTRIES: '/api/proxy/countries',
     CITIES: '/api/proxy/cities',
     
+    // Assets proxy for external resources (GLB files, etc.)
+    ASSETS: '/api/proxy/assets',
+    
     // Career APIs
     CAREERS: '/api/careers',
     
