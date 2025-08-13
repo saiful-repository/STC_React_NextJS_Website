@@ -21,6 +21,7 @@ export const API_CONFIG = {
   // API Headers
   HEADERS: {
     'Content-Type': 'application/json',
+    'Origin': 'https://stc.nexacmstest.com',
   },
   
   // Timeout settings
@@ -82,6 +83,7 @@ export const apiRequest = async <T>(
         headers: {
           'Accept': 'application/json',
           'Content-Type': 'application/json',
+          'Origin': 'https://stc.nexacmstest.com',
           ...options.headers,
         },
         signal: controller.signal,

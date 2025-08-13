@@ -45,11 +45,18 @@ export default function ContactForm({
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
   const [contactData, setContactData] = useState<ContactSection | null>(null);
   const [loading, setLoading] = useState(true);
+  const [componentMounted, setComponentMounted] = useState(false);
   
   const formRef = useRef<HTMLFormElement>(null);
   const accountNumberRef = useRef<HTMLInputElement>(null);
   const recaptchaRef = useRef<HTMLDivElement>(null);
+  const errorMessageRef = useRef<HTMLDivElement>(null);
   const t = getTranslations(locale);
+
+  // Set component as mounted
+  useEffect(() => {
+    setComponentMounted(true);
+  }, []);
 
   // Fetch contact section data
   useEffect(() => {
@@ -93,7 +100,7 @@ export default function ContactForm({
     return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
   };
   
-  // Load reCAPTCHA script and initialize
+  // Load reCAPTCHA script and initialize - EXACT SAME AS FreshGraduatesPage
   useEffect(() => {
     // Check if reCAPTCHA is already loaded
     if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
@@ -146,25 +153,37 @@ export default function ContactForm({
     };
   }, []);
 
-  // Render reCAPTCHA when loaded
+  // Render reCAPTCHA when loaded - EXACT SAME AS FreshGraduatesPage
   useEffect(() => {
-    if (recaptchaLoaded && recaptchaRef.current && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
-      // Clear the container first
-      recaptchaRef.current.innerHTML = '';
+    
+    if (recaptchaLoaded && componentMounted && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      // Add a small delay to ensure DOM is ready
+      const renderRecaptcha = () => {
+        
+        if (recaptchaRef.current) {
+          // Clear the container first
+          recaptchaRef.current.innerHTML = '';
+          
+          // Render reCAPTCHA
+          try {
+            window.grecaptcha.render('recaptcha-container-contact', {
+              sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
+              theme: 'light',
+              size: 'normal'
+            });
+          } catch (error) {
+            console.error('reCAPTCHA render error:', error);
+            // If render fails, we'll work without reCAPTCHA
+          }
+        } else {
+          setTimeout(renderRecaptcha, 100);
+        }
+      };
       
-      // Render reCAPTCHA
-      try {
-        window.grecaptcha.render('recaptcha-container', {
-          sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
-          theme: 'light',
-          size: 'normal'
-        });
-      } catch (error) {
-        console.error('reCAPTCHA render error:', error);
-        // If render fails, we'll work without reCAPTCHA
-      }
+      // Start the rendering process
+      renderRecaptcha();
     }
-  }, [recaptchaLoaded]);
+  }, [recaptchaLoaded, componentMounted]);
   
   const [formData, setFormData] = useState({
     fullName: '',
@@ -216,6 +235,7 @@ export default function ContactForm({
     }));
   };
 
+  // Form submission handler - EXACT SAME PATTERN AS FreshGraduatesPage
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -231,7 +251,7 @@ export default function ContactForm({
         return;
       }
 
-      // Get reCAPTCHA response
+      // Get reCAPTCHA response - EXACT SAME AS FreshGraduatesPage
       let captchaToken = 'recaptcha-not-available';
       if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
         try {
@@ -265,15 +285,13 @@ export default function ContactForm({
         captchaToken: captchaToken
       };
 
-      // Debug: Log the payload being sent
-      console.log('Contact Form Payload:', submitData);
 
       // Submit form via API
       const response = await fetch('https://stc.nexacmstest.com/api/Contact/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Origin': 'https://homes.at.world',
+          'Origin': 'https://stc.nexacmstest.com',
         },
         body: JSON.stringify(submitData)
       });
@@ -310,7 +328,7 @@ export default function ContactForm({
         setHasAccount(false);
         formRef.current?.classList.remove('was-validated');
         
-        // Reset reCAPTCHA
+        // Reset reCAPTCHA - EXACT SAME AS FreshGraduatesPage
         if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
           try {
             window.grecaptcha.reset();
@@ -551,14 +569,15 @@ export default function ContactForm({
           </div>
         </div>
       </div>
+      {/* reCAPTCHA - EXACT SAME PLACEMENT AS FreshGraduatesPage */}
       <div className="row mb-3">
         <div className="col-12">
           <div className="form-group">
             {recaptchaLoaded ? (
-              <div ref={recaptchaRef} id="recaptcha-container"></div>
+              <div ref={recaptchaRef} id="recaptcha-container-contact"></div>
             ) : (
               <div className="text-muted">
-                <small>{t.loading}</small>
+                <small>Loading security verification...</small>
               </div>
             )}
           </div>
@@ -574,7 +593,7 @@ export default function ContactForm({
       {showError && (
         <div className="row mt-3">
           <div className="col-12">
-            <div className="alert alert-danger" id="errorMessage">
+            <div className="alert alert-danger" ref={errorMessageRef} id="errorMessage">
               <i className="fas fa-exclamation-circle me-2"></i>
               <span>{errorMessage}</span>
             </div>

@@ -80,14 +80,15 @@ export interface ContactSection {
 }
 
 export interface ContactPage {
-  title: string;
-  subtitle: string;
-  description: string;
-  form_fields: Array<{
-    name: string;
-    type: string;
-    required: boolean;
-    placeholder: string;
+  contactDescription: string;
+  contactInfo: string | null;
+  image: string;
+  city: string[];
+  requiredService: string[];
+  requestType: string[];
+  staticLabels: Array<{
+    originalLabel: string;
+    displayLabel: string;
   }>;
 }
 
@@ -117,6 +118,7 @@ export async function fetchApi<T>(
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
+          'Origin': 'https://stc.nexacmstest.com',
         },
       });
 

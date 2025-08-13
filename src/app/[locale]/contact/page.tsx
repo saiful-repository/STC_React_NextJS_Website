@@ -16,6 +16,11 @@ export default function ContactPage({ params }: ContactPageProps) {
   const [contactData, setContactData] = useState<ContactPageData | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Helper function to fix image paths in HTML content
+  const fixImagePaths = (htmlContent: string): string => {
+    return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -28,18 +33,30 @@ export default function ContactPage({ params }: ContactPageProps) {
       } catch (error) {
         console.error('Error fetching contact data:', error);
         // Use mock data as fallback
-        setContactData({
-          title: 'Contact Us',
-          subtitle: 'Get in touch with our team',
-          description: 'Ready to discuss your communication needs? Contact our team of experts today.',
-          form_fields: [
-            { name: 'name', type: 'text', required: true, placeholder: 'Full Name' },
-            { name: 'email', type: 'email', required: true, placeholder: 'Email Address' },
-            { name: 'phone', type: 'tel', required: false, placeholder: 'Phone Number' },
-            { name: 'company', type: 'text', required: false, placeholder: 'Company Name' },
-            { name: 'message', type: 'textarea', required: true, placeholder: 'Your Message' }
-          ]
-        });
+        // setContactData({
+        //   contactDescription: '<h1 class="mb-4">Contact Us</h1><p class="lead">Our team is ready to respond to your inquiries and provide the support you need. Get in touch with us now.</p>',
+        //   contactInfo: null,
+        //   image: '/assets/img/contact-bg.jpg',
+        //   city: ['riyadh', 'Mecca', 'Medina', 'Eastern Province', 'Qassim', 'Asir', 'Jazan', 'Najran', 'Al Bahah', 'Hail', 'Tabuk', 'Northern Borders'],
+        //   requiredService: ['Business Critical Network by STC', 'Forun by STC', 'Event Management Platform (EMP)', 'Tetra'],
+        //   requestType: ['General Inquiry', 'Suggestions', 'Complaint', 'Other'],
+        //   staticLabels: [
+        //     { originalLabel: 'First Name', displayLabel: 'First Name' },
+        //     { originalLabel: 'Organization / Company Name', displayLabel: 'Organization / Company Name' },
+        //     { originalLabel: 'Email Address', displayLabel: 'Email Address' },
+        //     { originalLabel: 'Mobile Number', displayLabel: 'Mobile Number' },
+        //     { originalLabel: 'City', displayLabel: 'City' },
+        //     { originalLabel: 'Select City', displayLabel: 'Select City' },
+        //     { originalLabel: 'Required Service', displayLabel: 'Required Service' },
+        //     { originalLabel: 'Select Service', displayLabel: 'Select Service' },
+        //     { originalLabel: 'Request Type', displayLabel: 'Request Type' },
+        //     { originalLabel: 'Select Request Type', displayLabel: 'Select Request Type' },
+        //     { originalLabel: 'Account Number', displayLabel: 'Account Number' },
+        //     { originalLabel: 'Subject', displayLabel: 'Subject' },
+        //     { originalLabel: 'Your Message', displayLabel: 'Your Message' },
+        //     { originalLabel: 'Send', displayLabel: 'Send' }
+        //   ]
+        // });
       } finally {
         setLoading(false);
       }
@@ -62,14 +79,20 @@ export default function ContactPage({ params }: ContactPageProps) {
     <>
       <PageMetadata pageKey="contact" locale={locale} />
       {/* Contact Form and Info */}
-      <section className="contact-section" style={{backgroundImage: "url('/assets/img/contact-bg.jpg')"}}>
+      <section className="contact-section" style={{backgroundImage: `url('${contactData?.image || '/assets/img/contact-bg.jpg'}')`}}>
         <div className="container-fluid px-7">
           <div className="row">
             {/* Left Column - Text */}
             <div className="col-lg-6 d-flex align-items-center">
               <div className="contact-text text-white" data-aos="fade-left">
-                <h1 className="mb-4">Contact Us</h1>
-                <p className="lead">Our team is ready to respond to your inquiries and provide the support you need. Get in touch with us now.</p>
+                {contactData?.contactDescription ? (
+                  <div dangerouslySetInnerHTML={{ __html: fixImagePaths(contactData.contactDescription) }} />
+                ) : (
+                  <>
+                    <h1 className="mb-4">Contact Us</h1>
+                    <p className="lead">Our team is ready to respond to your inquiries and provide the support you need. Get in touch with us now.</p>
+                  </>
+                )}
               </div>
             </div>
 
