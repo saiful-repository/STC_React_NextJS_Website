@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { getContactSection, ContactSection } from '@/lib/api';
+import { getTranslations } from '@/lib/translations';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -48,6 +49,7 @@ export default function ContactForm({
   const formRef = useRef<HTMLFormElement>(null);
   const accountNumberRef = useRef<HTMLInputElement>(null);
   const recaptchaRef = useRef<HTMLDivElement>(null);
+  const t = getTranslations(locale);
 
   // Fetch contact section data
   useEffect(() => {
@@ -237,7 +239,7 @@ export default function ContactForm({
           if (response && response.length > 0) {
             captchaToken = response;
           } else {
-            setErrorMessage('Please confirm you are not a robot');
+            setErrorMessage(t.pleaseConfirmNotRobot);
             setShowError(true);
             setIsSubmitting(false);
             return;
@@ -317,7 +319,7 @@ export default function ContactForm({
         }
       } else {
         // Show error message for failed submission
-        setErrorMessage('We were unable to process your request. Please try again.');
+        setErrorMessage(t.unableToProcessRequest);
         setShowError(true);
       }
     } catch (error: unknown) {
@@ -325,12 +327,12 @@ export default function ContactForm({
       setShowError(true);
 
       // Set appropriate error message based on error type
-      let errorText = 'We were unable to process your request. Please try again.';
+      let errorText = t.unableToProcessRequest;
       if (error instanceof Error) {
         if (error.message === 'bad_request') {
-          errorText = 'Please check the entered data and try again.';
+          errorText = t.pleaseCheckDataAndTryAgain;
         } else if (error.message === 'server_error') {
-          errorText = 'An error occurred on the server. Please try again later.';
+          errorText = t.serverErrorTryAgainLater;
         }
       }
 
@@ -345,7 +347,7 @@ export default function ContactForm({
     return (
       <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
         <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
+          <span className="visually-hidden">{t.loading}</span>
         </div>
       </div>
     );
@@ -366,7 +368,7 @@ export default function ContactForm({
               onChange={handleInputChange}
               required 
             />
-            <div className="invalid-feedback">Please enter your First Name</div>
+            <div className="invalid-feedback">{t.pleaseEnterFirstName}</div>
           </div>
         </div>
         <div className="col-md-6">
@@ -381,7 +383,7 @@ export default function ContactForm({
               onChange={handleInputChange}
               required 
             />
-            <div className="invalid-feedback">Please enter your Organization / Company Name</div>
+            <div className="invalid-feedback">{t.pleaseEnterCompanyName}</div>
           </div>
         </div>
       </div>
@@ -398,7 +400,7 @@ export default function ContactForm({
               onChange={handleInputChange}
               required 
             />
-            <div className="invalid-feedback">Please enter a valid email address</div>
+            <div className="invalid-feedback">{t.pleaseEnterEmail}</div>
           </div>
         </div>
         <div className="col-md-6">
@@ -413,7 +415,7 @@ export default function ContactForm({
               onChange={handleInputChange}
               required 
             />
-            <div className="invalid-feedback">Please enter a valid mobile number (10 digits)</div>
+            <div className="invalid-feedback">{t.pleaseEnterPhone}</div>
           </div>
         </div>
       </div>
@@ -434,7 +436,7 @@ export default function ContactForm({
                 <option key={index} value={cityName}>{cityName}</option>
               ))}
             </select>
-            <div className="invalid-feedback">Please select a city</div>
+            <div className="invalid-feedback">{t.pleaseSelectCity}</div>
           </div>
         </div>
         <div className="col-md-6">
@@ -453,7 +455,7 @@ export default function ContactForm({
                 <option key={index} value={service}>{service}</option>
               ))}
             </select>
-            <div className="invalid-feedback">Please select the required service</div>
+            <div className="invalid-feedback">{t.pleaseSelectService}</div>
           </div>
         </div>
       </div>
@@ -474,7 +476,7 @@ export default function ContactForm({
                 <option key={index} value={requestType}>{requestType}</option>
               ))}
             </select>
-            <div className="invalid-feedback">Please select the request type</div>
+            <div className="invalid-feedback">{t.pleaseSelectRequestType}</div>
           </div>
         </div>
         <div className="col-md-6">
@@ -492,7 +494,7 @@ export default function ContactForm({
               inputMode="numeric"
               disabled={!hasAccount}
             />
-            <div className="invalid-feedback">Please enter a valid account number</div>
+            <div className="invalid-feedback">{t.pleaseEnterAccountNumber}</div>
           </div>
         </div>
       </div>
@@ -527,7 +529,7 @@ export default function ContactForm({
               onChange={handleInputChange}
               required 
             />
-            <div className="invalid-feedback">Please enter the subject</div>
+            <div className="invalid-feedback">{t.pleaseEnterSubject}</div>
           </div>
         </div>
       </div>
@@ -544,7 +546,7 @@ export default function ContactForm({
               rows={4} 
               required
             ></textarea>
-            <div className="invalid-feedback">Please enter your message</div>
+            <div className="invalid-feedback">{t.pleaseEnterMessage}</div>
           </div>
         </div>
       </div>
@@ -555,7 +557,7 @@ export default function ContactForm({
               <div ref={recaptchaRef} id="recaptcha-container"></div>
             ) : (
               <div className="text-muted">
-                <small>Loading security verification...</small>
+                <small>{t.loading}</small>
               </div>
             )}
           </div>
@@ -564,7 +566,7 @@ export default function ContactForm({
       <div className="row mt-5">
         <div className="col-12 d-flex justify-content-end">
           <button type="submit" className="btn-default-red" id="submitBtn" disabled={isSubmitting}>
-            <span>{isSubmitting ? 'Sending...' : getDisplayLabel('Send')}</span>
+            <span>{isSubmitting ? t.submitting : t.submit}</span>
           </button>
         </div>
       </div>
@@ -600,7 +602,7 @@ export default function ContactForm({
                     aria-label="Close"
                   ></button>
                   <i className="fas fa-check-circle text-success mb-3"></i>
-                  <p>Your message has been sent successfully. We will contact you soon.</p>
+                  <p>{t.messageSentSuccessfully}</p>
                 </div>
               </div>
             </div>

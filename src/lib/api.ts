@@ -91,6 +91,14 @@ export interface ContactPage {
   }>;
 }
 
+export interface PrivacyPolicyContent {
+  description: string;
+}
+
+export interface TermsAndConditionsContent {
+  description: string;
+}
+
 export async function fetchApi<T>(
   endpoint: string,
   locale: string = 'en'
@@ -158,4 +166,12 @@ export async function getContactSection(locale: string = 'en'): Promise<ApiRespo
 
 export async function getContactPage(locale: string = 'en'): Promise<ApiResponse<ContactPage>> {
   return fetchApi<ContactPage>('/contact/content', locale);
+}
+
+export async function getPrivacyPolicyContent(locale: string = 'en'): Promise<ApiResponse<PrivacyPolicyContent>> {
+  return fetchApi<PrivacyPolicyContent>('/privacypolicy/content', locale);
+}
+
+export async function getTermsAndConditionsContent(locale: string = 'en'): Promise<ApiResponse<TermsAndConditionsContent>> {
+  return fetchApi<TermsAndConditionsContent>('/termscondition/content', locale);
 } 

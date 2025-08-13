@@ -98,6 +98,146 @@ body {
   right: 20px !important;
 }
 
+/* Privacy Policy Content Styles */
+.privacy-policy-content {
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.privacy-policy-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+}
+
+.privacy-policy-content h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.privacy-policy-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+}
+
+.privacy-policy-content p {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.privacy-policy-content ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.privacy-policy-content li {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.privacy-policy-content a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.privacy-policy-content a:hover {
+  text-decoration: underline;
+}
+
+/* RTL Support for Privacy Policy */
+[dir="rtl"] .privacy-policy-content ul {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+/* Terms and Conditions Content Styles */
+.terms-conditions-content {
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.terms-conditions-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content p {
+  margin-bottom: 1rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.terms-conditions-content li {
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+}
+
+.terms-conditions-content a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.terms-conditions-content a:hover {
+  text-decoration: underline;
+}
+
+.terms-conditions-content table {
+  margin-bottom: 1.5rem;
+}
+
+.terms-conditions-content th {
+  background-color: var(--background);
+  color: var(--foreground);
+  border-color: var(--foreground);
+}
+
+.terms-conditions-content td {
+  border-color: var(--foreground);
+}
+
+/* RTL Support for Terms and Conditions */
+[dir="rtl"] .terms-conditions-content ul {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
 .slick-prev:before,
 .slick-next:before {
   display: none !important;

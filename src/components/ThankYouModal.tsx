@@ -1,20 +1,28 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { getTranslations } from '@/lib/translations';
 
 interface ThankYouModalProps {
   isOpen: boolean;
   onClose: () => void;
   title?: string;
   message?: string;
+  locale?: string;
 }
 
 export default function ThankYouModal({ 
   isOpen, 
   onClose, 
-  title = "Thank You!",
-  message = "Your message has been sent successfully. We will contact you soon."
+  title,
+  message,
+  locale = "en"
 }: ThankYouModalProps) {
+  const t = getTranslations(locale);
+  
+  // Use provided title/message or fallback to translations
+  const modalTitle = title || t.messageSentSuccessfully;
+  const modalMessage = message || t.messageSentSuccessfully;
   
   useEffect(() => {
     if (isOpen) {
@@ -71,15 +79,15 @@ export default function ThankYouModal({
                 <i className="fas fa-check-circle text-success" style={{ fontSize: '4rem' }}></i>
               </div>
               
-              <h4 className="mb-3 text-primary">{title}</h4>
-              <p className="mb-4 text-muted">{message}</p>
+              <h4 className="mb-3 text-primary">{modalTitle}</h4>
+              <p className="mb-4 text-muted">{modalMessage}</p>
               
               <button 
                 type="button" 
                 className="btn btn-primary px-4 py-2"
                 onClick={onClose}
               >
-                Continue
+                {t.continue}
               </button>
             </div>
           </div>

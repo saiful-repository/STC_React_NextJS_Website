@@ -1,9 +1,12 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Autoplay } from 'swiper/modules';
+import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
+
+// Import Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
 
@@ -22,7 +25,7 @@ interface BlogCarouselProps {
   posts?: BlogPost[];
 }
 
-export default function BlogCarousel({ 
+export default function BlogCarousel({
   locale,
   title = "Latest Blogs and Updates",
   subtitle = "Blogs",
@@ -57,6 +60,7 @@ export default function BlogCarousel({
     }
   ]
 }: BlogCarouselProps) {
+  const t = getTranslations(locale);
 
   return (
     <section className="last-posts-section">
@@ -109,7 +113,7 @@ export default function BlogCarousel({
                         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
                           <path d="M13 10.8V2M13 2H4.2M13 2L2 13" stroke="#FF385E" strokeWidth="3" strokeLinecap="round"/>
                         </svg>
-                        Read now
+                        {t.readNow}
                       </Link>
                     </div>
                   </div>
@@ -125,7 +129,7 @@ export default function BlogCarousel({
         </div>
         <div className="see-all mt-5 text-center" data-aos="fade-up">
           <Link href={`/${locale}/blog`} className="btn-default-red">
-            Browse more
+            {t.browseMore}
           </Link>
         </div>
       </div>
