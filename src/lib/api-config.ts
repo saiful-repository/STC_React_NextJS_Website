@@ -1,3 +1,6 @@
+import { SolutionsApiResponse } from '@/types/solutions';
+import { SolutionDetailsApiResponse } from '@/types/solution-details';
+
 // API Configuration
 export const API_CONFIG = {
   // Base URL for all APIs
@@ -14,6 +17,12 @@ export const API_CONFIG = {
     
     // Career APIs
     CAREERS: '/api/careers',
+    
+    // Solutions API
+    SOLUTIONS: '/api/proxy/solutions',
+    
+    // Solution Details API
+    SOLUTION_DETAILS: '/api/proxy/solution-details',
     
     // Add more endpoints here as needed
   },
@@ -124,6 +133,20 @@ export const api = {
     API_CONFIG.ENDPOINTS.CITIES, 
     {}, 
     { country }
+  ),
+  
+  // Get solutions data
+  getSolutions: (lang: string = 'en') => apiRequest<SolutionsApiResponse>(
+    API_CONFIG.ENDPOINTS.SOLUTIONS,
+    {},
+    { lang }
+  ),
+  
+  // Get solution details
+  getSolutionDetails: (urlTitle: string, lang: string = 'en') => apiRequest<SolutionDetailsApiResponse>(
+    API_CONFIG.ENDPOINTS.SOLUTION_DETAILS,
+    {},
+    { urlTitle, lang }
   ),
   
   // Submit career application

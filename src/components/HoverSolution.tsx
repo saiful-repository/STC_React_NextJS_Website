@@ -35,7 +35,7 @@ export default function HoverSolution({ benefits }: HoverSolutionProps) {
         >
           <div className="content-box">
             <h3>{benefit.title}</h3>
-            <p>{benefit.description}</p>
+            <div dangerouslySetInnerHTML={{ __html: benefit.description }} />
           </div>
           <div className="overlay">
             <div className="content-img">

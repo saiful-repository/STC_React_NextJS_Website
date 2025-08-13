@@ -4,8 +4,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { getHomeContent, HomeContent } from '@/lib/api';
 import { getProxiedUrl } from '@/lib/utils';
-import { industriesData } from '@/data/mock/industries';
-import { solutionsData } from '@/data/mock/solutions';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
@@ -41,50 +39,22 @@ export default function HomePage({ params }: HomePageProps) {
   // Custom hooks
   const { updateSlide } = useSlider(homeData?.topSlider?.length || 4); // Dynamic number of slides
   
-  // Helper function to get industry ID from title
-  const getIndustryId = (title: string): string => {
-    const industry = Object.values(industriesData).find(industry => industry.title === title);
-    return industry?.id || 'industries';
-  };
-  
-  // Helper function to get solution ID from title
-  const getSolutionId = (title: string): string => {
-    // First try exact match
-    let solution = Object.values(solutionsData).find(solution => solution.title === title);
-    
-    // If no exact match, try partial match
-    if (!solution) {
-      solution = Object.values(solutionsData).find(solution => 
-        title.toLowerCase().includes(solution.title.toLowerCase()) ||
-        solution.title.toLowerCase().includes(title.toLowerCase())
-      );
+  // Helper function to convert API link to Next.js link
+  const convertApiLinkToNextLink = (apiLink: string): string => {
+    // Remove the locale prefix if it exists (e.g., /en/ -> /)
+    if (apiLink.startsWith(`/${locale}/`)) {
+      return apiLink.substring(locale.length + 2); // +2 for the slashes
     }
-    
-    // If still no match, try mapping common variations
-    if (!solution) {
-      const titleLower = title.toLowerCase();
-      if (titleLower.includes('business critical network') || titleLower.includes('bcn')) {
-        solution = solutionsData['business-critical-network'];
-      } else if (titleLower.includes('forun') || titleLower.includes('fawran')) {
-        solution = solutionsData['forun'];
-      } else if (titleLower.includes('tetra')) {
-        solution = solutionsData['tetra'];
-      } else if (titleLower.includes('event management') || titleLower.includes('emp')) {
-        solution = solutionsData['event-management-platform'];
-      } else if (titleLower.includes('push to talk') || titleLower.includes('satellite')) {
-        solution = solutionsData['push-to-talk-over-satellite'];
-      }
+    // If it starts with just /en or /ar, remove it
+    if (apiLink.startsWith('/en/') || apiLink.startsWith('/ar/')) {
+      return apiLink.substring(3); // Remove /en/ or /ar/
     }
-    
-    console.log(`Mapping solution title "${title}" to ID: ${solution?.id || 'solutions'}`);
-    return solution?.id || 'solutions';
+    return apiLink;
   };
   
   // Swiper event handlers
   const handleSlideChange = useCallback((swiper: SwiperType) => {
     updateSlide(swiper.realIndex);
-    console.log('Slide changed to:', swiper.realIndex);
-    console.log('Active slide element:', swiper.slides[swiper.activeIndex]);
   }, [updateSlide]);
 
   useEffect(() => {
@@ -96,7 +66,6 @@ export default function HomePage({ params }: HomePageProps) {
         if (homeResponse.success) {
           setHomeData(homeResponse.data);
         }
-
 
       } catch (error) {
         console.error('Error fetching home data:', error);
@@ -214,7 +183,7 @@ export default function HomePage({ params }: HomePageProps) {
         <div className="slider-container container-fluid px-7" data-aos="fade-up">
           <div className="slider-wrapper">
             <Swiper
-              modules={[Pagination, Autoplay, EffectFade]}
+              modules={[Pagination, EffectFade]}
               effect="fade"
               fadeEffect={{
                 crossFade: true
@@ -222,11 +191,11 @@ export default function HomePage({ params }: HomePageProps) {
               speed={1000}
               slidesPerView={1}
               spaceBetween={0}
-              loop={true}
-              autoplay={{
-                delay: 5000,
-                disableOnInteraction: false,
-              }}
+              loop={homeData?.topSlider && homeData.topSlider.length > 1}
+              // autoplay={{
+              //   delay: 5000,
+              //   disableOnInteraction: false,
+              // }}
               pagination={{
                 clickable: true,
                 el: '.slider-dots',
@@ -236,27 +205,30 @@ export default function HomePage({ params }: HomePageProps) {
               onSlideChange={handleSlideChange}
               className="main-slider"
             >
-              {homeData?.topSlider?.map((slide, index) => (
-                <SwiperSlide key={index}>
-                  <div className="slide">
-                    <div className="slide-image">
-                      {slide.image && <img src={slide.image} alt={slide.title} />}
-                    </div>
-                    <div className="slide-overlay">
-                      <div className="slide-content">
-                        <h2 className="slide-title">{slide.title}</h2>
-                        <div 
-                          className="slide-subtitle"
-                          dangerouslySetInnerHTML={{ __html: slide.description }}
-                        />
-                        <Link href={slide.readMoreLink} className="btn-default-red">
-                          <span>{slide.readMoreText}</span>
-                        </Link>
+              {homeData?.topSlider?.map((slide, index) => {
+                const slideLink = convertApiLinkToNextLink(slide.readMoreLink);
+                return (
+                  <SwiperSlide key={`slide-${slide.title}-${index}`}>
+                    <div className="slide">
+                      <div className="slide-image">
+                        {slide.image && <img src={slide.image} alt={slide.title} />}
+                      </div>
+                      <div className="slide-overlay">
+                        <div className="slide-content">
+                          <h2 className="slide-title">{slide.title}</h2>
+                          <div 
+                            className="slide-subtitle"
+                            dangerouslySetInnerHTML={{ __html: slide.description }}
+                          />
+                          <Link href={slideLink} className="btn-default-red">
+                            <span>{slide.readMoreText}</span>
+                          </Link>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </SwiperSlide>
-              ))}
+                  </SwiperSlide>
+                );
+              })}
             </Swiper>
             <div className="slider-dots">
               {homeData?.topSlider?.map((_, index) => (
@@ -288,7 +260,7 @@ export default function HomePage({ params }: HomePageProps) {
                   className="about-subtitle"
                   dangerouslySetInnerHTML={{ __html: homeData?.videoInfo?.description || '' }}
                 />
-                <Link href={homeData?.videoInfo?.readMoreLink || '/about'} className="btn-default-red">
+                <Link href={convertApiLinkToNextLink(homeData?.videoInfo?.readMoreLink || '/about')} className="btn-default-red">
                   <span>{homeData?.videoInfo?.readMoreText || 'Learn more'}</span>
                 </Link>
               </div>
@@ -354,10 +326,10 @@ export default function HomePage({ params }: HomePageProps) {
                           dangerouslySetInnerHTML={{ __html: solution.description }}
                         />
                         <div className="feature-buttons">
-                          <Link href={`/${locale}/solutions/${getSolutionId(solution.title)}`} className="btn-default-white">
+                          <Link href={convertApiLinkToNextLink(solution.readMoreLink)} className="btn-default-white">
                             <span>{solution.readMoreText}</span>
                           </Link>
-                          <Link href={`/${locale}/solutions`} className="link-default">
+                          <Link href={convertApiLinkToNextLink(solution.startServiceLink)} className="link-default">
                             <span>{solution.startServiceText}</span>
                             <i className="fas fa-chevron-left"></i>
                           </Link>
@@ -390,7 +362,7 @@ export default function HomePage({ params }: HomePageProps) {
               {homeData?.industry?.industries?.slice(0, 3).map((industry, index) => {
                 const aosAnimations = ['fade-down', 'fade-left', 'fade-up'];
                 return (
-                  <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
+                  <Link key={index} href={convertApiLinkToNextLink(industry.readMoreLink)} className="sector-card" data-aos={aosAnimations[index]}>
                     {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                     <div className="sector-content">
                       <button className="sector-icon">
@@ -409,7 +381,7 @@ export default function HomePage({ params }: HomePageProps) {
                 {homeData?.industry?.industries?.slice(3, 7).map((industry, index) => {
                   const aosAnimations = ['fade-down', 'fade-down', 'fade-up', 'fade-up'];
                   return (
-                    <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
+                    <Link key={index} href={convertApiLinkToNextLink(industry.readMoreLink)} className="sector-card" data-aos={aosAnimations[index]}>
                       {industry.longImage && <img src={industry.longImage} alt={industry.title} />}
                       <div className="sector-content">
                         <button className="sector-icon">
@@ -428,7 +400,7 @@ export default function HomePage({ params }: HomePageProps) {
                 <div 
                   dangerouslySetInnerHTML={{ __html: homeData?.industry?.description || '' }}
                 />
-                <Link href={homeData?.industry?.readMoreLink || '/industries'} className="btn-default-red">
+                <Link href={convertApiLinkToNextLink(homeData?.industry?.readMoreLink || '/industries')} className="btn-default-red">
                   <span>{homeData?.industry?.readMoreText || 'Read More'}</span>
                 </Link>
               </div>
@@ -439,7 +411,7 @@ export default function HomePage({ params }: HomePageProps) {
               {homeData?.industry?.industries?.slice(7).map((industry, index) => {
                 const aosAnimations = ['fade-down', 'fade-right', 'fade-up'];
                 return (
-                  <Link key={index} href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="sector-card" data-aos={aosAnimations[index]}>
+                  <Link key={index} href={convertApiLinkToNextLink(industry.readMoreLink)} className="sector-card" data-aos={aosAnimations[index]}>
                     {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                     <div className="sector-content">
                       <button className="sector-icon">
@@ -491,7 +463,7 @@ export default function HomePage({ params }: HomePageProps) {
           >
             {homeData?.industry?.industries?.map((industry, index) => (
               <SwiperSlide key={index}>
-                <Link href={`/${locale}/industries/${getIndustryId(industry.title)}`} className="mobile-sector-card">
+                <Link href={convertApiLinkToNextLink(industry.readMoreLink)} className="mobile-sector-card">
                   {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                   <div className="sector-content">
                     <h3>{industry.title}</h3>
