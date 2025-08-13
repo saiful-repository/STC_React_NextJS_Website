@@ -2148,6 +2148,7 @@ header.sticky a.link-default {
   font-family: "STC Forward-ExtraBold";
   border-top: 0;
   border-bottom: 0;
+  transition: all 0.3s ease;
 }
 
 .faq-content {
@@ -2162,6 +2163,10 @@ header.sticky a.link-default {
 
 .faq-item:hover .faq-content {
   background: #4b0386;
+}
+.faq-item:hover .faq-number {
+  height: auto;
+  min-height: 150px;
 }
 
 .faq-question h3 {

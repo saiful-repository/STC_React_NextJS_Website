@@ -137,9 +137,9 @@ export default function NewsPage({ params }: NewsPageProps) {
             </Swiper>
           </div>
           <div className="see-all mt-5 text-center" data-aos="fade-up">
-            <a href="#" className="btn-default-red">
+            <Link href={`/${locale}/news`} className="btn-default-red">
               Browse more
-            </a>
+            </Link>
           </div>
         </div>
       </section>
