@@ -100,7 +100,7 @@ export default function BlogCarousel({
               <SwiperSlide key={index}>
                 <div className="post-content">
                   <Link href={`/${locale}/blog/${post.slug}`} className="img-content">
-                    <img src={post.image} className="img-fluid" alt="poster" />
+                    {post.image && <img src={post.image} className="img-fluid" alt="poster" />}
                     <div className="overlay">
                       <div className="time">{post.readTime}</div>
                       <div className="date">{post.date}</div>

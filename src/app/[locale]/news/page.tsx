@@ -113,7 +113,7 @@ export default function NewsPage({ params }: NewsPageProps) {
                 <SwiperSlide key={news.id}>
                   <div className="post-content">
                     <Link href={`/${locale}/news/${news.id}`} className="img-content">
-                      <img src={news.image} className="img-fluid" alt="poster" />
+                      {news.image && <img src={news.image} className="img-fluid" alt="poster" />}
                       <div className="overlay">
                         <div className="date">{news.date}</div>
                       </div>

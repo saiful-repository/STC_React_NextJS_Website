@@ -137,7 +137,7 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
     <>
       {/* News Banner */}
       <section className="news-banner">
-        <img src={article.image} className="img-fluid" alt="poster" />
+        {article.image && <img src={article.image} className="img-fluid" alt="poster" />}
         <h2 className="title">
           {article.title}
         </h2>
@@ -197,7 +197,7 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
                 <SwiperSlide key={index}>
                   <div className="post-content">
                     <Link href={`/${locale}/news/${news.slug}`} className="img-content">
-                      <img src={news.image} className="img-fluid" alt="poster" />
+                      {news.image && <img src={news.image} className="img-fluid" alt="poster" />}
                       <div className="overlay">
                         <div className="date">{locale === 'ar' ? '15 يونيو 2025' : '15 June 2025'}</div>
                       </div>

@@ -1036,7 +1036,7 @@ header.sticky a.link-default {
 
   .slider-dots {
     position: absolute;
-    right: 3rem;
+    right: -3rem;
     top: 50%;
     transform: translateY(-50%);
     display: flex;
@@ -1044,6 +1044,7 @@ header.sticky a.link-default {
     gap: 1rem;
     z-index: 1;
     left: auto;
+    width: auto;
   }
 
   .dot {
@@ -1080,7 +1081,7 @@ header.sticky a.link-default {
     }
 
     .slide-title {
-      font-size: 2.5rem;
+      font-size: 2.2rem!important;
     }
 
     .slide-subtitle {
@@ -2205,7 +2206,7 @@ header.sticky a.link-default {
 /* Responsive Styles */
 @media (max-width: 768px) {
   .faq-header .faq-title h2 {
-    font-size: 36px;
+    font-size: 30px;
   }
 
   .faq-number {
@@ -6669,6 +6670,7 @@ section.solutions-features-section {
     right: 0 !important;
     top: auto;
     bottom: 15px;
+    width: 100%;
   }
 
   .about-section {

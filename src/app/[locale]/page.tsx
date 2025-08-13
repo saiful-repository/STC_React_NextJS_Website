@@ -157,7 +157,7 @@ export default function HomePage({ params }: HomePageProps) {
                 <SwiperSlide key={index}>
                   <div className="slide">
                     <div className="slide-image">
-                      <img src={slide.image} alt={slide.title} />
+                      {slide.image && <img src={slide.image} alt={slide.title} />}
                     </div>
                     <div className="slide-overlay">
                       <div className="slide-content">
@@ -191,7 +191,7 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-6" data-aos="fade-left">
               <div className="about-video">
                 <video autoPlay muted loop playsInline>
-                  <source src={homeData?.videoInfo?.video} type="video/mp4" />
+                  {homeData?.videoInfo?.video && <source src={homeData?.videoInfo?.video} type="video/mp4" />}
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -252,14 +252,16 @@ export default function HomePage({ params }: HomePageProps) {
                 <SwiperSlide key={index}>
                   <div className="feature-box">
                     <div className="feature-bg">
-                      <img src={solution.image} alt={solution.title} />
+                      {solution.image && <img src={solution.image} alt={solution.title} />}
                     </div>
                     <div className="feature-overlay">
                       <div className="hover-image">
-                        <ModelViewer 
-                          src={solution.hoverImage} 
-                          alt="3D hover image"
-                        />
+                        {solution.hoverImage && (
+                          <ModelViewer 
+                            src={solution.hoverImage} 
+                            alt="3D hover image"
+                          />
+                        )}
                       </div>
                       <div className="feature-content">
                         <div className="feature-number">{(index + 1).toString().padStart(2, '0')}</div>
@@ -304,7 +306,7 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-3 sectors-column">
               {homeData?.industry?.industries?.slice(0, 3).map((industry, index) => (
                 <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
-                  <img src={industry.shortImage} alt={industry.title} />
+                  {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                   <div className="sector-content">
                     <button className="sector-icon">
                       <i className="fas fa-arrow-left"></i>
@@ -320,7 +322,7 @@ export default function HomePage({ params }: HomePageProps) {
               <div className="sectors-grid-center">
                 {homeData?.industry?.industries?.slice(3, 7).map((industry, index) => (
                   <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
-                    <img src={industry.shortImage} alt={industry.title} />
+                    {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                     <div className="sector-content">
                       <button className="sector-icon">
                         <i className="fas fa-arrow-left"></i>
@@ -347,7 +349,7 @@ export default function HomePage({ params }: HomePageProps) {
             <div className="col-lg-3 sectors-column">
               {homeData?.industry?.industries?.slice(7).map((industry, index) => (
                 <Link key={index} href={industry.readMoreLink} className="sector-card" data-aos="fade-down">
-                  <img src={industry.shortImage} alt={industry.title} />
+                  {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                   <div className="sector-content">
                     <button className="sector-icon">
                       <i className="fas fa-arrow-left"></i>
@@ -398,7 +400,7 @@ export default function HomePage({ params }: HomePageProps) {
             {homeData?.industry?.industries?.map((industry, index) => (
               <SwiperSlide key={index}>
                 <Link href={industry.readMoreLink} className="mobile-sector-card">
-                  <img src={industry.shortImage} alt={industry.title} />
+                  {industry.shortImage && <img src={industry.shortImage} alt={industry.title} />}
                   <div className="sector-content">
                     <h3>{industry.title}</h3>
                     <button className="sector-icon">

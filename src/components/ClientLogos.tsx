@@ -135,7 +135,7 @@ export default function ClientLogos({
                 <SwiperSlide key={`top-${index}`} className="logo-slide">
                   <div className="logo-item">
                     <div className="logo-circle">
-                      <img src={logo.logo} alt={logo.title} />
+                      {logo.logo && <img src={logo.logo} alt={logo.title} />}
                     </div>
                   </div>
                 </SwiperSlide>
@@ -165,7 +165,7 @@ export default function ClientLogos({
                 <SwiperSlide key={`bottom-${index}`} className="logo-slide">
                   <div className="logo-item">
                     <div className="logo-circle">
-                      <img src={logo.logo} alt={logo.title} />
+                      {logo.logo && <img src={logo.logo} alt={logo.title} />}
                     </div>
                   </div>
                 </SwiperSlide>

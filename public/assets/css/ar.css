@@ -1,9 +1,3 @@
-/* Arabic-specific styles - Only for Arabic locale */
-[lang="ar"] .slider-dots {
-  right: auto;
-  left: 3rem;
-}
-
 /* Direction and text alignment for Arabic */
 [lang="ar"] .sectors-grid-center {
   direction: ltr;

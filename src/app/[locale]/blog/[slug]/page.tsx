@@ -139,7 +139,7 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
           </div>
           <div className="post-content" data-aos="zoom-in-up">
             <div className="img-content">
-              <img src={article.image} className="img-fluid" alt="poster" />
+              {article.image && <img src={article.image} className="img-fluid" alt="poster" />}
               <div className="overlay">
                 <div className="time">{article.readTime}</div>
                 <div className="date">{article.date}</div>
@@ -229,7 +229,7 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
                 <SwiperSlide key={index}>
                   <div className="post-content">
                     <Link href={`/${locale}/blog/${blog.slug}`} className="img-content">
-                      <img src={blog.image} className="img-fluid" alt="poster" />
+                      {blog.image && <img src={blog.image} className="img-fluid" alt="poster" />}
                       <div className="overlay">
                         <div className="time">{locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read'}</div>
                         <div className="date">{locale === 'ar' ? '15 يونيو 2025' : '15 June 2025'}</div>

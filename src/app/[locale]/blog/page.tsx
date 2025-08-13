@@ -118,7 +118,7 @@ export default function BlogPage({ params }: BlogPageProps) {
                 <SwiperSlide key={blog.id}>
                   <div className="post-content">
                     <Link href={`/${locale}/blog/${blog.id}`} className="img-content">
-                      <img src={blog.image} className="img-fluid" alt="poster" />
+                      {blog.image && <img src={blog.image} className="img-fluid" alt="poster" />}
                       <div className="overlay">
                         <div className="time">{blog.readTime}</div>
                         <div className="date">{blog.date}</div>

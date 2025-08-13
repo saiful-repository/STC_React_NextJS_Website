@@ -274,6 +274,10 @@ body {
 .slider .slick-slide {
   padding: 0 15px;
 }
+[lang="ar"] .slider-dots {
+  left: auto!important;
+  right: -3rem!important;
+}
 
 /* Ensure feature boxes maintain their styling */
 .feature-box {
