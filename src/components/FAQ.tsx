@@ -31,7 +31,7 @@ export default function FAQ({ title = "FAQs", faqs }: FAQProps) {
                   <h3>{faq.question}</h3>
                 </div>
                 <div className="faq-answer">
-                  <p>{faq.answer}</p>
+                  <div dangerouslySetInnerHTML={{ __html: faq.answer }} />
                 </div>
               </div>
             </div>
