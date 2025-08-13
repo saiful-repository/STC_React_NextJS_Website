@@ -2,6 +2,7 @@ import { SolutionsApiResponse } from '@/types/solutions';
 import { SolutionDetailsApiResponse } from '@/types/solution-details';
 import { IndustryContentApiResponse } from '@/types/industry';
 import { IndustryDetailsApiResponse } from '@/types/industry-details';
+import { AboutApiResponse } from '@/types/about';
 
 // API Configuration
 export const API_CONFIG = {
@@ -31,6 +32,9 @@ export const API_CONFIG = {
     
     // Industry Details API
     INDUSTRY_DETAILS: '/api/proxy/industry-details',
+    
+    // About Content API
+    ABOUT_CONTENT: '/api/proxy/about-content',
     
     // Add more endpoints here as needed
   },
@@ -169,6 +173,13 @@ export const api = {
     API_CONFIG.ENDPOINTS.INDUSTRY_DETAILS,
     {},
     { urlTitle, lang }
+  ),
+  
+  // Get about content
+  getAboutContent: (lang: string = 'en') => apiRequest<AboutApiResponse>(
+    API_CONFIG.ENDPOINTS.ABOUT_CONTENT,
+    {},
+    { lang }
   ),
   
   // Submit career application
