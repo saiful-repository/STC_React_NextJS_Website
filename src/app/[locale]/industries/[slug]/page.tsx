@@ -2,13 +2,15 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { industriesData } from '@/data/mock/industries';
 import { notFound } from 'next/navigation';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation } from 'swiper/modules';
+import { Autoplay, Navigation, EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
+import 'swiper/css/effect-fade';
+import { useIndustryDetails } from '@/lib/hooks/useIndustryDetails';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 
 interface IndustryPageProps {
   params: Promise<{
@@ -19,14 +21,49 @@ interface IndustryPageProps {
 
 export default function IndustryPage({ params }: IndustryPageProps) {
   const { locale, slug } = React.use(params);
-  const industry = industriesData[slug];
+  const { data, loading, error } = useIndustryDetails(slug, locale);
 
-  if (!industry) {
-    notFound();
+  if (loading) {
+    return (
+      <div className="container-fluid px-5 py-5">
+        <div className="row justify-content-center">
+          <div className="col-lg-6 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !data) {
+    if (error?.includes('404') || error?.includes('not found')) {
+      notFound();
+    }
+    
+    return (
+      <div className="container-fluid px-5 py-5">
+        <div className="row justify-content-center">
+          <div className="col-lg-6 text-center">
+            <div className="alert alert-danger" role="alert">
+              {error || 'Failed to load industry details'}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
     <>
+      {/* Dynamic Metadata */}
+      <PageMetadata 
+        pageKey={`industry-${slug}`} 
+        locale={locale} 
+        dynamicData={data}
+      />
+      
       {/* Industry Banner */}
       <div className="industry-banner">
         <div className="container">
@@ -42,21 +79,16 @@ export default function IndustryPage({ params }: IndustryPageProps) {
               </Link>
               <span><i className="fa-solid fa-chevron-left"></i></span>
               <span className="current">
-                {industry.title}
+                {slug}
               </span>
             </div>
           </div>
           <div className="img-content" data-aos="fade-up">
-            <img src={industry.banner_image} className="img-fluid" alt={`${industry.title}-banner`} />
+            <img src={data.bannerImage} className="img-fluid" alt={`${slug}-banner`} />
             <div className="content">
-              <span className="theme-text">
-                {locale === 'ar' ? `في قطاع ${industry.title}` : `In the ${industry.title} sector.`}
-              </span>
-              <h1>
-                {industry.subtitle}
-              </h1>
-              <Link href={`/${locale}/contact`} className="btn-default-red">
-                <span>{locale === 'ar' ? 'تواصل معنا' : 'Contact Us'}</span>
+              <div dangerouslySetInnerHTML={{ __html: data.description }} />
+              <Link href={data.contactUsLink} className="btn-default-red">
+                <span>{data.contactUsText}</span>
               </Link>
             </div>
           </div>
@@ -69,18 +101,11 @@ export default function IndustryPage({ params }: IndustryPageProps) {
           <div className="row">
             <div className="col-md-6" data-aos="fade-left">
               <div className="title-industry">
-                <span>
-                  {locale === 'ar' ? `حول قطاع ${industry.title}` : `About the ${industry.title} sector`}
-                </span>
-                <h2>
-                  {industry.about_title || `${industry.title} solutions for enhanced operations`}
-                </h2>
+                <div dangerouslySetInnerHTML={{ __html: data.aboutSectorFirstDescription }} />
               </div>
             </div>
             <div className="col-md-6" data-aos="fade-right">
-              <p>
-                {industry.about}
-              </p>
+              <div dangerouslySetInnerHTML={{ __html: data.aboutSectorSecondDescription }} />
             </div>
           </div>
         </div>
@@ -91,8 +116,12 @@ export default function IndustryPage({ params }: IndustryPageProps) {
         <div className="container-fluid px-7">
           <div className="slider" data-aos="fade-up">
             <Swiper
-              modules={[Autoplay, Navigation]}
+              modules={[Autoplay, Navigation, EffectFade]}
               loop={true}
+              effect="fade"
+              fadeEffect={{
+                crossFade: true
+              }}
               navigation={{
                 nextEl: '.industry-swiper-button-next',
                 prevEl: '.industry-swiper-button-prev',
@@ -102,46 +131,36 @@ export default function IndustryPage({ params }: IndustryPageProps) {
                 disableOnInteraction: false,
               }}
               speed={1000}
-              spaceBetween={30}
               slidesPerView={1}
             >
-              {industry.solutions.map((solution) => (
-                <SwiperSlide key={solution.id}>
+              {data.whatDoWeFace.data.map((item, index) => (
+                <SwiperSlide key={index}>
                   <div className="item">
                     <div className="row">
                       <div className="col-lg-5 col-md-6">
                         <div className="content">
                           <div className="title-industry">
-                            <span>
-                              {locale === 'ar' ? 'ما الذي نواجهه؟ وكيف نعالجه؟' : 'What do we face? And how do we address it?'}
-                            </span>
-                            <h2>
-                              {locale === 'ar' ? 'لكل تحدٍ... نقدم الحل الأنسب.' : 'For every challenge... we provide the most suitable solution.'}
-                            </h2>
+                            <div dangerouslySetInnerHTML={{ __html: data.whatDoWeFace.description }} />
                           </div>
                           <ul className="list-unstyled">
                             <li>
                               <div className="box">
-                                {locale === 'ar' ? 'المشكلة' : 'The problem'}
+                                {item.problemTitle}
                               </div>
-                              <p>
-                                {solution.problem}
-                              </p>
+                              <div dangerouslySetInnerHTML={{ __html: item.problemDescription }} />
                             </li>
                             <li>
                               <div className="box">
-                                {locale === 'ar' ? 'الحل' : 'The solution'}
+                                {item.solutionTitle}
                               </div>
-                              <p>
-                                {solution.description}
-                              </p>
+                              <div dangerouslySetInnerHTML={{ __html: item.solutionDescription }} />
                             </li>
                           </ul>
                         </div>
                       </div>
                       <div className="col-lg-7 col-md-6">
                         <div className="img-content">
-                          <img src={solution.image} className="img-fluid" alt={`${industry.title}-slider`} />
+                          <img src={item.image} className="img-fluid" alt={`${slug}-slider`} />
                         </div>
                       </div>
                     </div>
@@ -164,23 +183,18 @@ export default function IndustryPage({ params }: IndustryPageProps) {
           <div className="row justify-content-center align-items-center text-center" data-aos="fade-up">
             <div className="col-lg-6">
               <div className="title-industry">
-                <h2>
-                  {locale === 'ar' ? 'حالات الاستخدام الحقيقية' : 'Real-world use cases'}
-                </h2>
-                <p>
-                  {industry.use_cases_description || `${industry.title} solutions that enhance operational efficiency and security across all environments.`}
-                </p>
+                <div dangerouslySetInnerHTML={{ __html: data.realWorldUseCase.description }} />
               </div>
             </div>
           </div>
           <div className="fact-content d-flex gap-3 align-items-center" data-aos="fade-up">
-            {industry.facts.map((fact) => (
-              <div key={fact.id} className="box">
+            {data.realWorldUseCase.data.map((item, index) => (
+              <div key={index} className="box">
                 <div className="img-content">
-                  <img src={fact.icon} className="img-fluid" alt={`${industry.title}-fact`} />
+                  <img src={item.icon} className="img-fluid" alt={`${slug}-fact`} />
                 </div>
                 <h3>
-                  {fact.title}
+                  {item.title}
                 </h3>
               </div>
             ))}

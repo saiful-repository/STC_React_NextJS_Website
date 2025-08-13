@@ -6,11 +6,29 @@ import { getPageMetadata } from '@/lib/metadata';
 interface PageMetadataProps {
   pageKey: string;
   locale: string;
+  dynamicData?: any;
 }
 
-export default function PageMetadata({ pageKey, locale }: PageMetadataProps) {
+export default function PageMetadata({ pageKey, locale, dynamicData }: PageMetadataProps) {
   useEffect(() => {
-    const metadata = getPageMetadata(pageKey, locale);
+    let metadata = getPageMetadata(pageKey, locale);
+    
+    // If we have dynamic data, create custom metadata
+    if (dynamicData) {
+      metadata = {
+        title: `${dynamicData.title || pageKey} - Specialized by STC`,
+        description: dynamicData.description ? 
+          dynamicData.description.replace(/<[^>]*>/g, '').substring(0, 160) : 
+          `Explore ${dynamicData.title || pageKey} solutions and services from STC.`,
+        keywords: `${dynamicData.title || pageKey}, STC, communication solutions, specialized communications`,
+        ogTitle: `${dynamicData.title || pageKey} - Specialized by STC`,
+        ogDescription: dynamicData.description ? 
+          dynamicData.description.replace(/<[^>]*>/g, '').substring(0, 160) : 
+          `Explore ${dynamicData.title || pageKey} solutions and services from STC.`,
+        ogImage: dynamicData.bannerImage || "/assets/img/Logo-light.png",
+        canonical: `/${locale}/industries/${pageKey.replace('industry-', '')}`
+      };
+    }
     
     // Update document title
     document.title = metadata.title;
@@ -83,7 +101,7 @@ export default function PageMetadata({ pageKey, locale }: PageMetadataProps) {
       canonicalLink.setAttribute('href', metadata.canonical);
     }
     
-  }, [pageKey, locale]);
+  }, [pageKey, locale, dynamicData]);
   
   return null; // This component doesn't render anything
 } 

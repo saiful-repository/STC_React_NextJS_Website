@@ -1,5 +1,7 @@
 import { SolutionsApiResponse } from '@/types/solutions';
 import { SolutionDetailsApiResponse } from '@/types/solution-details';
+import { IndustryContentApiResponse } from '@/types/industry';
+import { IndustryDetailsApiResponse } from '@/types/industry-details';
 
 // API Configuration
 export const API_CONFIG = {
@@ -23,6 +25,12 @@ export const API_CONFIG = {
     
     // Solution Details API
     SOLUTION_DETAILS: '/api/proxy/solution-details',
+    
+    // Industry Content API
+    INDUSTRY_CONTENT: '/api/proxy/industry-content',
+    
+    // Industry Details API
+    INDUSTRY_DETAILS: '/api/proxy/industry-details',
     
     // Add more endpoints here as needed
   },
@@ -145,6 +153,20 @@ export const api = {
   // Get solution details
   getSolutionDetails: (urlTitle: string, lang: string = 'en') => apiRequest<SolutionDetailsApiResponse>(
     API_CONFIG.ENDPOINTS.SOLUTION_DETAILS,
+    {},
+    { urlTitle, lang }
+  ),
+  
+  // Get industry content
+  getIndustryContent: (lang: string = 'en') => apiRequest<IndustryContentApiResponse>(
+    API_CONFIG.ENDPOINTS.INDUSTRY_CONTENT,
+    {},
+    { lang }
+  ),
+  
+  // Get industry details
+  getIndustryDetails: (urlTitle: string, lang: string = 'en') => apiRequest<IndustryDetailsApiResponse>(
+    API_CONFIG.ENDPOINTS.INDUSTRY_DETAILS,
     {},
     { urlTitle, lang }
   ),

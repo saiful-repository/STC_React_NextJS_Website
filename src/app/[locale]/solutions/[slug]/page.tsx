@@ -12,6 +12,7 @@ import ContactForm from '@/components/ContactForm';
 import HoverSolution from '@/components/HoverSolution';
 import TabNavigation from '@/components/TabNavigation';
 import { useSolutionDetails } from '@/lib/hooks/useSolutionDetails';
+import PageMetadata from '@/components/PageMetadata';
 
 interface SolutionPageProps {
   params: Promise<{
@@ -79,6 +80,13 @@ export default function SolutionPage({ params }: SolutionPageProps) {
 
   return (
     <>
+      {/* Dynamic Metadata */}
+      <PageMetadata 
+        pageKey={`solution-${slug}`} 
+        locale={locale} 
+        dynamicData={solutionDetails}
+      />
+      
       {/* Inner Banner */}
       <section className="solution-banner">
         <div className="container-fluid px-7">
