@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
   generateEtags: false,
   compress: true,
   reactStrictMode: true,
-  swcMinify: true,
   images: {
     domains: ['localhost', 'stc.nexacmstest.com', 'html.nexatestwp.com'],
     unoptimized: false,
