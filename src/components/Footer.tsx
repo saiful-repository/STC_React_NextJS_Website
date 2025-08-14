@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useFooterContent } from '@/lib/hooks/useFooterContent';
 
 interface FooterProps {
   locale: string;
@@ -9,6 +10,7 @@ interface FooterProps {
 
 export default function Footer({ locale }: FooterProps) {
   const [isClient, setIsClient] = useState(false);
+  const { footerData, loading, error } = useFooterContent(locale);
 
   useEffect(() => {
     setIsClient(true);
@@ -50,6 +52,106 @@ export default function Footer({ locale }: FooterProps) {
     }
   }, []);
 
+  // Show loading state or fallback to static content if data is not available
+  if (loading && !footerData) {
+    return (
+      <footer>
+        <div className="top-footer">
+          <div className="container-fluid px-5">
+            <div className="row">
+              <div className="col-12 text-center">
+                <p>Loading footer content...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    );
+  }
+
+  // Use API data if available, otherwise fallback to static content
+  const data = footerData || {
+    pages: {
+      heading: "Pages",
+      data: [
+        { title: "Home", link: `/${locale}` },
+        { title: "Our Solutions", link: `/${locale}/solutions` },
+        { title: "Industries", link: `/${locale}/industries` },
+        { title: "STC Group website", link: "https://www.stc.com/content/stcgroupwebsite/sa/ar/who-we-are.html" }
+      ]
+    },
+    aboutUs: {
+      heading: "About Us",
+      data: [
+        { title: "About Specialized", link: `/${locale}/about` },
+        { title: "Careers", link: `/${locale}/careers` }
+      ]
+    },
+    ourSolutions: {
+      heading: "Our Solutions",
+      data: [
+        { title: "Forun by stc", link: `/${locale}/solutions/forun` },
+        { title: "TETRA", link: `/${locale}/solutions/tetra` },
+        { title: "Event Management Platform", link: `/${locale}/solutions/event-management-platform` },
+        { title: "Business Critical Network by STC", link: `/${locale}/solutions/business-critical-network` },
+        { title: "Push-to-Talk over Satellite", link: `/${locale}/solutions/push-to-talk-over-satellite` }
+      ]
+    },
+    industries: {
+      heading: "Industries",
+      data: [
+        { title: "Public Sector", link: `/${locale}/industries/public-sector` },
+        { title: "Oil and Gas", link: `/${locale}/industries/oil-and-gas` },
+        { title: "Event Management", link: `/${locale}/industries/event-management` },
+        { title: "Public Services", link: `/${locale}/industries/public-services` },
+        { title: "Retail", link: `/${locale}/industries/retail` },
+        { title: "Financial and Banking Services", link: `/${locale}/industries/financial-and-banking-services` },
+        { title: "Tourism", link: `/${locale}/industries/tourism` },
+        { title: "Real Estate", link: `/${locale}/industries/real-estate` },
+        { title: "Defense", link: `/${locale}/industries/defense` },
+        { title: "Hajj", link: `/${locale}/industries/hajj` },
+        { title: "Healthcare", link: `/${locale}/industries/healthcare` },
+        { title: "Transportation", link: `/${locale}/industries/transportation-and-logistics` },
+        { title: "Public Safety", link: `/${locale}/industries/public-safety` },
+        { title: "Entertainment", link: `/${locale}/industries/entertainment` },
+        { title: "The industrial", link: `/${locale}/industries/industrial` }
+      ]
+    },
+    mediaCenter: {
+      heading: "Media Center",
+      data: [
+        { title: "Blogs", link: `/${locale}/blogs` },
+        { title: "News", link: `/${locale}/news` }
+      ]
+    },
+    legal: {
+      heading: "Legal",
+      data: [
+        { title: "Terms and Conditions", link: `/${locale}/terms-and-conditions` },
+        { title: "Privacy Policy", link: `/${locale}/privacy-policy` }
+      ]
+    },
+    contactInfo: {
+      title: "Ready to take your next step?",
+      ourPlatform: {
+        heading: "Our Platforms",
+        data: [
+          { title: "X", icon: "/assets/img/x.png", link: "https://x.com/specialized_stc?s=11&t=JbkBJNQC0oT24DWywnAaFQ" },
+          { title: "LinkedIn", icon: "/assets/img/linkedin.png", link: "https://www.linkedin.com/company/specialized-by-stc/" },
+          { title: "Youtube", icon: "/assets/img/youtube.png", link: "https://www.youtube.com/c/specialized_bystc" }
+        ]
+      },
+      contactUs: {
+        heading: "Contact Us",
+        data: [
+          { title: "Unified number 909", icon: "/assets/img/call.png" },
+          { title: "info@stcsc.sa", icon: "/assets/img/email.png" },
+          { title: "King Abdulaziz Telecom Complex, stc Building No. 1", icon: "/assets/img/build.png" }
+        ]
+      }
+    }
+  };
+
   return (
     <footer>
       <div className="top-footer">
@@ -59,117 +161,104 @@ export default function Footer({ locale }: FooterProps) {
               <div className="footer-nav">
                 <div className="row">
                   <div className={`col col-xs-12 ${isClient ? 'expanded' : ''}`}>
-                    <h3>Pages</h3>
+                    <h3>{data.pages.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}`}>Home</Link></li>
-                      <li><Link href={`/${locale}/solutions`}>Our Solutions</Link></li>
-                      <li><Link href={`/${locale}/industries`}>Industries</Link></li>
-                      <li><a href="https://www.stc.com/content/stcgroupwebsite/sa/ar/who-we-are.html" target="_blank">STC Group website</a></li>
+                      {data.pages.data.map((item, index) => (
+                        <li key={index}>
+                          {item.link.startsWith('http') ? (
+                            <a href={item.link} target="_blank" rel="noopener noreferrer">{item.title}</a>
+                          ) : (
+                            <Link href={item.link}>{item.title}</Link>
+                          )}
+                        </li>
+                      ))}
                     </ul>
                   </div>
                   <div className="col col-xs-12">
-                    <h3>About Us</h3>
+                    <h3>{data.aboutUs.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}/about`}>About Specialized</Link></li>
-                      <li><Link href={`/${locale}/careers`}>Careers</Link></li>
+                      {data.aboutUs.data.map((item, index) => (
+                        <li key={index}>
+                          <Link href={item.link}>{item.title}</Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                   <div className="col col-xs-12">
-                    <h3>Our Solutions</h3>
+                    <h3>{data.ourSolutions.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}/solutions/forun`}>Forun by stc</Link></li>
-                      <li><Link href={`/${locale}/solutions/tetra`}>TETRA</Link></li>
-                      <li><Link href={`/${locale}/solutions/event-management-platform`}>Event Management Platform</Link></li>
-                      <li><Link href={`/${locale}/solutions/business-critical-network`}>Business Critical Network by STC</Link></li>
-                      <li><Link href={`/${locale}/solutions/push-to-talk-over-satellite`}>Push-to-Talk over Satellite</Link></li>
+                      {data.ourSolutions.data.map((item, index) => (
+                        <li key={index}>
+                          <Link href={item.link}>{item.title}</Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                   <div className="col col-xs-12">
-                    <h3>Industries</h3>
+                    <h3>{data.industries.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}/industries/public-sector`}>Public Sector</Link></li>
-                      <li><Link href={`/${locale}/industries/oil-and-gas`}>Oil and Gas</Link></li>
-                      <li><Link href={`/${locale}/industries/event-management`}>Event Management</Link></li>
-                      <li><Link href={`/${locale}/industries/public-services`}>Public Services</Link></li>
-                      <li><Link href={`/${locale}/industries/retail`}>Retail</Link></li>
-                      <li><Link href={`/${locale}/industries/financial-and-banking-services`}>Financial and Banking Services.</Link></li>
-                      <li><Link href={`/${locale}/industries/tourism`}>Tourism</Link></li>
-                      <li><Link href={`/${locale}/industries/real-estate`}>Real Estate</Link></li>
-                      <li><Link href={`/${locale}/industries/defense`}>Defense</Link></li>
-                      <li><Link href={`/${locale}/industries/hajj`}>Hajj</Link></li>
-                      <li><Link href={`/${locale}/industries/healthcare`}>Healthcare</Link></li>
-                      <li><Link href={`/${locale}/industries/transportation-and-logistics`}>Transportation</Link></li>
-                      <li><Link href={`/${locale}/industries/public-safety`}>Public Safety</Link></li>
-                      <li><Link href={`/${locale}/industries/entertainment`}>Entertainment</Link></li>
-                      <li><Link href={`/${locale}/industries/industrial`}>The industrial</Link></li>
+                      {data.industries.data.map((item, index) => (
+                        <li key={index}>
+                          <Link href={item.link}>{item.title}</Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                   <div className="col col-xs-12">
-                    <h3>Media Center</h3>
+                    <h3>{data.mediaCenter.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}/blog`}>Blogs</Link></li>
-                      <li><Link href={`/${locale}/news`}>News</Link></li>
+                      {data.mediaCenter.data.map((item, index) => (
+                        <li key={index}>
+                          <Link href={item.link}>{item.title}</Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                   <div className="col col-xs-12">
-                    <h3>Legal</h3>
+                    <h3>{data.legal.heading}</h3>
                     <ul className="list-unstyled d-flex gap-3">
-                      <li><Link href={`/${locale}/terms-and-conditions`}>Terms and Conditions</Link></li>
-                      <li><Link href={`/${locale}/privacy-policy`}>Privacy Policy</Link></li>
+                      {data.legal.data.map((item, index) => (
+                        <li key={index}>
+                          <Link href={item.link}>{item.title}</Link>
+                        </li>
+                      ))}
                     </ul>
                   </div>
                 </div>
               </div>
             </div>
             <div className="col-lg-3 d-flex gap-5 last-col">
-              <h2>Ready to take your next step?</h2>
+              <h2>{data.contactInfo.title}</h2>
               <div className="footer-social">
-                <h3>Our Platforms</h3>
+                <h3>{data.contactInfo.ourPlatform.heading}</h3>
                 <ul className="list-unstyled d-flex gap-4">
-                  <li>
-                    <a href="https://x.com/specialized_stc?s=11&t=JbkBJNQC0oT24DWywnAaFQ" target="_blank" className="icon">
-                      <img src="/assets/img/x.png" alt="X" />
-                      <span>X</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.linkedin.com/company/specialized-by-stc/" target="_blank" className="icon">
-                      <img src="/assets/img/linkedin.png" alt="linkedin" />
-                      <span>LinkedIn</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="https://www.youtube.com/c/specialized_bystc" target="_blank" className="icon">
-                      <img src="/assets/img/youtube.png" alt="youtube" />
-                      <span>Youtube</span>
-                    </a>
-                  </li>
+                  {data.contactInfo.ourPlatform.data.map((platform, index) => (
+                    <li key={index}>
+                      <a href={platform.link} target="_blank" rel="noopener noreferrer" className="icon">
+                        <img src={platform.icon} alt={platform.title} />
+                        <span>{platform.title}</span>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="contact-info">
-                <h3>Contact Us</h3>
+                <h3>{data.contactInfo.contactUs.heading}</h3>
                 <ul className="list-unstyled d-flex flex-column gap-2">
-                  <li className="d-flex align-items-center gap-2">
-                    <div className="icon icon-phone">
-                      <img src="/assets/img/call.png" alt="phone" />
-                    </div>
-                    <a href="#">Unified number 909</a>
-                  </li>
-                  <li className="d-flex align-items-center gap-3">
-                    <div className="icon icon-email">
-                      <img src="/assets/img/email.png" alt="email" />
-                    </div>
-                    <a href="mailto:info@stcsc.sa">info@stcsc.sa</a>
-                  </li>
-                  <li className="d-flex align-items-center gap-3">
-                    <div className="icon icon-location">
-                      <img src="/assets/img/build.png" alt="location" />
-                    </div>
-                    <p>
-                      King Abdulaziz Telecom Complex,<br />
-                      stc Building No. 1
-                    </p>
-                  </li>
+                  {data.contactInfo.contactUs.data.map((contact, index) => (
+                    <li key={index} className="d-flex align-items-center gap-2">
+                      <div className="icon">
+                        <img src={contact.icon} alt={contact.title} />
+                      </div>
+                      {contact.title.includes('@') ? (
+                        <a href={`mailto:${contact.title}`}>{contact.title}</a>
+                      ) : contact.title.includes('909') ? (
+                        <a href="#">{contact.title}</a>
+                      ) : (
+                        <p>{contact.title}</p>
+                      )}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>

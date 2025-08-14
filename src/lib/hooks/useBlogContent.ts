@@ -1,0 +1,36 @@
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib/api-config';
+import { BlogApiResponse } from '@/types/blog';
+
+interface UseBlogContentReturn {
+  data: BlogApiResponse | null;
+  loading: boolean;
+  error: string | null;
+}
+
+export const useBlogContent = (locale: string): UseBlogContentReturn => {
+  const {
+    data,
+    isLoading: loading,
+    error,
+  } = useQuery({
+    queryKey: ['blogContent', locale],
+    queryFn: async (): Promise<BlogApiResponse> => {
+      if (!locale) {
+        throw new Error('Locale is required');
+      }
+      return api.getBlogContent(locale);
+    },
+    enabled: !!locale, // Only run query if locale exists
+    staleTime: 5 * 60 * 1000, // Data is fresh for 5 minutes
+    gcTime: 10 * 60 * 1000, // Keep in cache for 10 minutes
+    retry: 3, // Retry failed requests 3 times
+    retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 30000), // Exponential backoff
+  });
+
+  return {
+    data: data || null,
+    loading,
+    error: error ? (error instanceof Error ? error.message : 'Failed to fetch blog content') : null,
+  };
+}; 

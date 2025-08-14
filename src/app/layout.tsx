@@ -3,6 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import AOSInitializer from "@/components/AOSInitializer";
 import { generatePageMetadata } from "@/lib/metadata";
+import QueryProvider from "@/lib/providers/QueryProvider";
 
 export const metadata: Metadata = generatePageMetadata('home', 'en');
 
@@ -27,10 +28,12 @@ export default function RootLayout({
         <Script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js" strategy="beforeInteractive" />
       </head>
       <body className="antialiased">
-        <div className="page-wrapper">
-          {children}
-        </div>
-        <AOSInitializer />
+        <QueryProvider>
+          <div className="page-wrapper">
+            {children}
+          </div>
+          <AOSInitializer />
+        </QueryProvider>
 
         {/* Scripts */}
         <Script src="https://code.jquery.com/jquery-3.7.1.min.js" strategy="beforeInteractive" />

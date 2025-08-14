@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
+import { useNewsContent } from '@/lib/hooks/useNewsContent';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -19,34 +20,34 @@ interface NewsPageProps {
 
 export default function NewsPage({ params }: NewsPageProps) {
   const { locale } = React.use(params);
+  const { data: newsData, loading, error } = useNewsContent(locale);
 
-  // News data
-  const newsData = [
-    {
-      id: 'specialized-by-stc-showcases-readiness-during-hajj-season',
-      title: 'As part of its ongoing efforts to support vital sectors in the Kingdom, Specialized by stc showcases its technical readiness during the Hajj season.',
-      image: '/assets/img/news-2.png',
-      date: '15 June 2025'
-    },
-    {
-      id: 'specialized-by-stc-supports-hajj-season-with-advanced-readiness',
-      title: 'As part of its ongoing efforts to support vital sectors in the Kingdom, Specialized by stc showcases its technical readiness during the Hajj season.',
-      image: '/assets/img/news-1.png',
-      date: '15 June 2025'
-    },
-    {
-      id: 'integrated-future-critical-communications-leap-2025',
-      title: 'Toward an integrated future for critical communications… Our participation in LEAP 2025',
-      image: '/assets/img/news-3.png',
-      date: '15 June 2025'
-    },
-    {
-      id: 'stc-specialized-launches-bcn-for-vital-sector-continuity',
-      title: 'STC Specialized launches the Business Critical Network (BCN) to support operational continuity in vital sectors.',
-      image: '/assets/img/news-4.png',
-      date: '15 June 2025'
-    }
-  ];
+
+
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="container-fluid px-7 py-5">
+        <div className="text-center">
+          <div className="spinner-border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state
+  if (error || !newsData) {
+    return (
+      <div className="container-fluid px-7 py-5">
+        <div className="text-center">
+          <h3>Error loading news content</h3>
+          <p>{error || 'Failed to load news data'}</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -55,19 +56,19 @@ export default function NewsPage({ params }: NewsPageProps) {
           <div className="row">
             <div className="col-md-6">
               <div className="last-post-added" data-aos="fade-up">
-                <div className="date">15 June 2025</div>
+                <div className="date">{newsData.publishedDate}</div>
                 <div className="status">Latest News</div>
                 <h2 className="title">
-                  We support the Hajj season with advanced communication readiness and operational expertise
+                  {newsData.title}
                 </h2>
-                <Link href={`/${locale}/news/specialized-by-stc-showcases-readiness-during-hajj-season`} className="btn-default-red">
-                  <span>Read now</span>
+                <Link href={newsData.readNowLink} className="btn-default-red">
+                  <span>{newsData.readNowText}</span>
                 </Link>
               </div>          
             </div>
             <div className="col-md-6">
               <div className="post-content" data-aos="fade-down">
-                <img src="/assets/img/new-image2.png" className="img-fluid" alt="poster" />
+                <img src={newsData.image} className="img-fluid" alt="poster" />
               </div>
             </div>
           </div>
@@ -77,12 +78,7 @@ export default function NewsPage({ params }: NewsPageProps) {
       {/* Last Posts Section */}
       <section className="last-posts-section">
         <div className="container-fluid px-7">
-          <div className="title" data-aos="fade-left">
-            <span>News</span>
-            <h2>
-              Latest News and Updates
-            </h2>
-          </div>
+          <div className="title" data-aos="fade-left" dangerouslySetInnerHTML={{ __html: newsData.latest.heading }} />
           <div className="slider" data-aos="fade-up">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}
@@ -109,36 +105,46 @@ export default function NewsPage({ params }: NewsPageProps) {
                 }
               }}
             >
-              {newsData.map((news) => (
-                <SwiperSlide key={news.id}>
+              {newsData.latest.data && newsData.latest.data.length > 0 ? (
+                newsData.latest.data.map((news, index) => (
+                  <SwiperSlide key={index}>
+                    <div className="post-content">
+                      <Link href={news.readNowLink} className="img-content">
+                        {news.image && <img src={news.image} className="img-fluid" alt="poster" />}
+                        <div className="overlay">
+                          <div className="date">{news.publishedDate}</div>
+                        </div>
+                      </Link>
+                      <div className="title-post">
+                        <h3>
+                          {news.title}
+                        </h3>
+                        <div className="d-flex justify-content-end">
+                          <Link href={news.readNowLink}>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
+                              <path d="M13 10.8V2M13 2H4.2M13 2L2 13" stroke="#FF385E" strokeWidth="3" strokeLinecap="round"/>
+                            </svg>
+                            {news.readNowText}
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  </SwiperSlide>
+                ))
+              ) : (
+                <SwiperSlide>
                   <div className="post-content">
-                    <Link href={`/${locale}/news/${news.id}`} className="img-content">
-                      {news.image && <img src={news.image} className="img-fluid" alt="poster" />}
-                      <div className="overlay">
-                        <div className="date">{news.date}</div>
-                      </div>
-                    </Link>
-                    <div className="title-post">
-                      <h3>
-                        {news.title}
-                      </h3>
-                      <div className="d-flex justify-content-end">
-                        <Link href={`/${locale}/news/${news.id}`}>
-                          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
-                            <path d="M13 10.8V2M13 2H4.2M13 2L2 13" stroke="#FF385E" strokeWidth="3" strokeLinecap="round"/>
-                          </svg>
-                          Read now
-                        </Link>
-                      </div>
+                    <div className="text-center py-5">
+                      <p>{locale === 'ar' ? 'لا توجد أخبار متاحة حالياً' : 'No news available at the moment'}</p>
                     </div>
                   </div>
                 </SwiperSlide>
-              ))}
+              )}
             </Swiper>
           </div>
           <div className="see-all mt-5 text-center" data-aos="fade-up">
             <Link href={`/${locale}/news`} className="btn-default-red">
-              Browse more
+              {locale === 'ar' ? 'تصفح المزيد' : 'Browse more'}
             </Link>
           </div>
         </div>

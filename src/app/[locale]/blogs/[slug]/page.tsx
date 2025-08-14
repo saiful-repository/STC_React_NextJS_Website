@@ -8,6 +8,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
+import { useBlogDetails } from '@/lib/hooks/useBlogDetails';
 
 interface BlogArticlePageProps {
   params: Promise<{
@@ -18,113 +19,38 @@ interface BlogArticlePageProps {
 
 export default function BlogArticlePage({ params }: BlogArticlePageProps) {
   const { locale, slug } = React.use(params);
+  const { data: blogData, loading, error } = useBlogDetails(slug, locale);
 
-  // Mock blog articles data
-  const blogArticles = {
-    'future-of-stc-fora-service': {
-      title: locale === 'ar' ? 'مستقبل خدمة STC Fora  الابتكارات والتقدمات القادمة.' : 'The Future of Fawran by stc  Innovations and Upcoming Advancements.',
-      image: '/assets/img/blog1.png',
-      readTime: locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read',
-      date: locale === 'ar' ? '15 يونيو 2025' : '15 June 2025',
-      content: `
-        <p>
-          ${locale === 'ar' 
-            ? 'في عالم سريع التطور، تبقى الحاجة إلى حلول اتصالات آمنة وفورية أمرًا حيويًا - خاصة للقطاعات التي تعتمد على السرعة والدقة في اتخاذ القرار، مثل الأمن والبنية التحتية الحرجة والعمليات الصناعية والخدمات الميدانية.'
-            : 'In a rapidly evolving world, the need for secure and instant communication solutions remains vital—especially for sectors that rely on speed and accuracy in decision-making, such as security, critical infrastructure, industrial operations, and field services.'
-          }
-        </p>
-        <p>
-          ${locale === 'ar'
-            ? 'هنا يبرز "فوران" من stc كحل رائد، يجمع بين السرعة والأمان والتكامل لتوفير نظام بيئي للاتصالات في الوقت الفعلي يدعم البيئات الحرجة للمهام بغض النظر عن التحدي.'
-            : 'This is where Fawran by stc emerges as a leading solution, combining speed, security, and integration to provide a real-time communication ecosystem that supports mission-critical environments regardless of the challenge.'
-          }
-        </p>
-        <h3>${locale === 'ar' ? 'ما الجديد في فوران؟ ابتكارات تغير قواعد اللعبة' : 'What\'s New in Fawran? Game-Changing Innovations'}</h3>
-        <h4>${locale === 'ar' ? 'تكامل شبكة 5G' : '5G Network Integration'}</h4>
-        <p>
-          ${locale === 'ar'
-            ? 'قريبًا، سيكون فوران متوافقًا بالكامل مع شبكات 5G، مما يجلب:'
-            : 'Soon, Fawran will be fully compatible with 5G networks, bringing:'
-          }
-        </p>
-        <ul>
-          <li>${locale === 'ar' ? 'اتصال فائق السرعة واستجابة في الوقت الفعلي.' : 'Ultra-fast connectivity and real-time responsiveness.'}</li>
-          <li>${locale === 'ar' ? 'بث مباشر عالي الجودة من الميدان.' : 'High-quality live streaming from the field.'}</li>
-          <li>${locale === 'ar' ? 'كفاءة متزايدة في نقل البيانات في الوقت الفعلي بين الأجهزة الذكية.' : 'Increased efficiency in real-time data transmission between smart devices.'}</li>
-        </ul>
-      `
-    },
-    'critical-alerts-enhance-transport-safety': {
-      title: locale === 'ar' ? 'شبكة BCN من stc: العمود الفقري للاتصالات من أجل تنقل أذكى وأكثر أمانًا.' : 'BCN by stc: The Communication Backbone for Smarter, Safer Mobility.',
-      image: '/assets/img/blog3.png',
-      readTime: locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read',
-      date: locale === 'ar' ? '15 يونيو 2025' : '15 June 2025',
-      content: `
-        <p>
-          ${locale === 'ar'
-            ? 'كيف تقوم أنظمة التنبيه الفوري بثورة في سلامة النقل وبروتوكولات الاستجابة للطوارئ.'
-            : 'How instant alert systems are revolutionizing transportation safety and emergency response protocols.'
-          }
-        </p>
-      `
-    },
-    'importance-of-instant-alerts-in-emergency-response': {
-      title: locale === 'ar' ? 'شبكة BCN من stc: بنية تحتية ذكية للاتصالات من أجل الاستعداد والاستجابة السريعة.' : 'BCN Network by stc: A Smart Communications Infrastructure for Readiness and Rapid Response.',
-      image: '/assets/img/blog2.png',
-      readTime: locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read',
-      date: locale === 'ar' ? '15 يونيو 2025' : '15 June 2025',
-      content: `
-        <p>
-          ${locale === 'ar'
-            ? 'فهم الدور الحاسم للاتصال في الوقت الفعلي في حالات الطوارئ وإدارة الأزمات.'
-            : 'Understanding the critical role of real-time communication in emergency situations and crisis management.'
-          }
-        </p>
-      `
-    },
-    'seamless-integration-critical-business-network-stc': {
-      title: locale === 'ar' ? 'التكامل السلس: كيف تجمع شبكة الأعمال الحرجة من stc بين أنظمة الاتصالات المتنوعة؟' : 'Seamless Integration: How stc\'s Business Critical Network Brings Together Diverse Communication Systems?',
-      image: '/assets/img/blog4.png',
-      readTime: locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read',
-      date: locale === 'ar' ? '15 يونيو 2025' : '15 June 2025',
-      content: `
-        <p>
-          ${locale === 'ar'
-            ? 'استكشاف كيفية دمج أنظمة الاتصالات المختلفة في شبكة موحدة للأعمال الحرجة.'
-            : 'Exploring how different communication systems are integrated into a unified critical business network.'
-          }
-        </p>
-      `
-    }
-  };
+  // Show loading state
+  if (loading) {
+    return (
+      <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">Loading blog content...</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
-  const relatedBlogs = [
-    {
-      slug: 'importance-of-instant-alerts-in-emergency-response',
-      title: locale === 'ar' ? 'شبكة BCN من stc: بنية تحتية ذكية للاتصالات من أجل الاستعداد والاستجابة السريعة.' : 'BCN Network by stc: A Smart Communications Infrastructure for Readiness and Rapid Response.',
-      image: '/assets/img/blog2.png'
-    },
-    {
-      slug: 'seamless-integration-critical-business-network-stc',
-      title: locale === 'ar' ? 'التكامل السلس: كيف تجمع شبكة الأعمال الحرجة من stc بين أنظمة الاتصالات المتنوعة؟' : 'Seamless Integration: How stc\'s Business Critical Network Brings Together Diverse Communication Systems?',
-      image: '/assets/img/blog4.png'
-    },
-    {
-      slug: 'critical-alerts-enhance-transport-safety',
-      title: locale === 'ar' ? 'شبكة BCN من stc: العمود الفقري للاتصالات من أجل تنقل أذكى وأكثر أمانًا.' : 'BCN by stc: The Communication Backbone for Smarter, Safer Mobility.',
-      image: '/assets/img/blog3.png'
-    },
-    {
-      slug: 'future-of-stc-fora-service',
-      title: locale === 'ar' ? 'مستقبل فوران من stc  الابتكارات والتقدمات القادمة.' : 'The Future of Fawran by stc  Innovations and Upcoming Advancements.',
-      image: '/assets/img/blog1.png'
-    }
-  ];
-
-  const article = blogArticles[slug as keyof typeof blogArticles];
-
-  if (!article) {
-    notFound();
+  // Show error state
+  if (error || !blogData) {
+    return (
+      <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="alert alert-danger" role="alert">
+              <h4>Error Loading Content</h4>
+              <p>{error || 'Failed to load blog content. Please try again later.'}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -134,15 +60,15 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
         <div className="container">
           <div className="last-post-added" data-aos="fade-up">
             <h2 className="title">
-              {article.title}
+              {blogData.title}
             </h2>
           </div>
           <div className="post-content" data-aos="zoom-in-up">
             <div className="img-content">
-              {article.image && <img src={article.image} className="img-fluid" alt="poster" />}
+              {blogData.image && <img src={blogData.image} className="img-fluid" alt="poster" />}
               <div className="overlay">
-                <div className="time">{article.readTime}</div>
-                <div className="date">{article.date}</div>
+                <div className="time">{blogData.readingTime}</div>
+                <div className="date">{blogData.publishedDate}</div>
               </div>
             </div>
             <div className="social-share-content">
@@ -179,7 +105,7 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
         
         <div className="blog-content-text" data-aos="fade-up">
           <div className="container-fluid px-7">
-            <div className="blog-content" dangerouslySetInnerHTML={{ __html: article.content }} />
+            <div className="blog-content" dangerouslySetInnerHTML={{ __html: blogData.description }} />
           </div>
         </div>
       </section>
@@ -189,9 +115,9 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
         <div className="container-fluid px-7">
           <div className="title d-flex" data-aos="fade-up">
             <h2>
-              {locale === 'ar' ? 'عرض المزيد من المدونات' : 'View more blogs'}
+              {blogData.otherBlog.heading}
             </h2>
-            <Link href={`/${locale}/blog`} className="btn-default-red">
+            <Link href={`/${locale}/blogs`} className="btn-default-red">
               {locale === 'ar' ? 'تصفح المزيد' : 'Browse more'}
             </Link>
           </div>
@@ -225,14 +151,14 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
                 },
               }}
             >
-              {relatedBlogs.map((blog, index) => (
+              {blogData.otherBlog.data.map((blog, index) => (
                 <SwiperSlide key={index}>
                   <div className="post-content">
-                    <Link href={`/${locale}/blog/${blog.slug}`} className="img-content">
+                    <Link href={blog.readNowLink} className="img-content">
                       {blog.image && <img src={blog.image} className="img-fluid" alt="poster" />}
                       <div className="overlay">
-                        <div className="time">{locale === 'ar' ? 'قراءة 5 دقائق' : '5-minute read'}</div>
-                        <div className="date">{locale === 'ar' ? '15 يونيو 2025' : '15 June 2025'}</div>
+                        <div className="time">{blog.readingTime}</div>
+                        <div className="date">{blog.publishedDate}</div>
                       </div>
                     </Link>
                     <div className="title-post">
@@ -240,11 +166,11 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
                         {blog.title}
                       </h3>
                       <div className="d-flex justify-content-end">
-                        <Link href={`/${locale}/blog/${blog.slug}`}>
+                        <Link href={blog.readNowLink}>
                           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
                             <path d="M13 10.8V2M13 2H4.2M13 2L2 13" stroke="#FF385E" strokeWidth="3" strokeLinecap="round"/>
                           </svg>
-                          {locale === 'ar' ? 'اقرأ الآن' : 'Read now'}
+                          {blog.readNowText}
                         </Link>
                       </div>
                     </div>

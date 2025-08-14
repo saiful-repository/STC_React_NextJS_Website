@@ -138,7 +138,7 @@ export default function AboutPage({ params }: AboutPageProps) {
       <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
-            <div className="spinner-border" role="status">
+            <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
             <p className="mt-3">Loading about content...</p>

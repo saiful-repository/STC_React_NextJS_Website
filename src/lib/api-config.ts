@@ -4,6 +4,12 @@ import { IndustryContentApiResponse } from '@/types/industry';
 import { IndustryDetailsApiResponse } from '@/types/industry-details';
 import { AboutApiResponse } from '@/types/about';
 import { CareersApiResponse } from '@/types/careers';
+import { BlogApiResponse, BlogLatestApiResponse } from '@/types/blog';
+import { BlogDetailsApiResponse } from '@/types/blog-details';
+import { NewsApiResponse } from '@/types/news';
+import { NewsDetailsApiResponse } from '@/types/news-details';
+import { HeaderApiResponse } from '@/types/header';
+import { FooterApiResponse } from '@/types/footer';
 
 // API Configuration
 export const API_CONFIG = {
@@ -36,6 +42,18 @@ export const API_CONFIG = {
     
     // About Content API
     ABOUT_CONTENT: '/api/proxy/about-content',
+    
+    // News API
+    NEWS_CONTENT: '/api/proxy/news-content',
+    NEWS_DETAILS: '/api/proxy/news-details',
+    
+    // Header API
+    HEADER_CONTENT: '/api/proxy/header-content',
+    
+    // Footer API
+    FOOTER_CONTENT: '/api/proxy/footer-content',
+    
+    // Blog APIs are called directly to external API
     
     // Add more endpoints here as needed
   },
@@ -183,6 +201,80 @@ export const api = {
     { lang }
   ),
   
+  // Get news content
+  getNewsContent: (lang: string = 'en') => apiRequest<NewsApiResponse>(
+    API_CONFIG.ENDPOINTS.NEWS_CONTENT,
+    {},
+    { lang }
+  ),
+  
+  // Get news details
+  getNewsDetails: (urlTitle: string, lang: string = 'en') => apiRequest<NewsDetailsApiResponse>(
+    API_CONFIG.ENDPOINTS.NEWS_DETAILS,
+    {},
+    { urlTitle, lang }
+  ),
+  
+  // Get blog content
+  getBlogContent: async (lang: string = 'en'): Promise<BlogApiResponse> => {
+    const url = `${API_CONFIG.BASE_URL}/api/blog/content?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+  
+  // Get blog details
+  getBlogDetails: async (urlTitle: string, lang: string = 'en'): Promise<BlogDetailsApiResponse> => {
+    const url = `${API_CONFIG.BASE_URL}/api/blog/details?urlTitle=${encodeURIComponent(urlTitle)}&lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+  
+  // Get latest blogs
+  getLatestBlogs: async (lang: string = 'en'): Promise<BlogLatestApiResponse> => {
+    const url = `${API_CONFIG.BASE_URL}/api/blog/latest?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+  
   // Submit career application
   submitCareerApplication: (formData: FormData) => 
     fetch(`${API_CONFIG.BASE_URL}/api/career/submit`, {
@@ -269,4 +361,18 @@ export const api = {
     
     return response.json();
   },
+
+  // Get header content
+  getHeaderContent: (lang: string = 'en') => apiRequest<HeaderApiResponse>(
+    API_CONFIG.ENDPOINTS.HEADER_CONTENT,
+    {},
+    { lang }
+  ),
+  
+  // Get footer content
+  getFooterContent: (lang: string = 'en') => apiRequest<FooterApiResponse>(
+    API_CONFIG.ENDPOINTS.FOOTER_CONTENT,
+    {},
+    { lang }
+  ),
 }; 

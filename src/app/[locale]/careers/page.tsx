@@ -22,7 +22,7 @@ export default function CareersPage({ params }: CareersPageProps) {
         <PageMetadata pageKey="careers" locale={locale} />
         <div className="container mt-5">
           <div className="text-center">
-            <div className="spinner-border" role="status">
+            <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
           </div>
