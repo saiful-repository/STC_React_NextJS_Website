@@ -3,6 +3,7 @@ import { SolutionDetailsApiResponse } from '@/types/solution-details';
 import { IndustryContentApiResponse } from '@/types/industry';
 import { IndustryDetailsApiResponse } from '@/types/industry-details';
 import { AboutApiResponse } from '@/types/about';
+import { CareersApiResponse } from '@/types/careers';
 
 // API Configuration
 export const API_CONFIG = {
@@ -188,4 +189,24 @@ export const api = {
       method: 'POST',
       body: formData,
     }),
+    
+  // Get careers content
+  getCareersContent: async (lang: string = 'en'): Promise<CareersApiResponse> => {
+    const url = `${API_CONFIG.BASE_URL}/api/career/content?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
 }; 
