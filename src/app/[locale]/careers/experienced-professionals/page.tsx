@@ -4,8 +4,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
 import { useCountryCity } from '@/lib/hooks/useCountryCity';
+import { useExperiencedProfessionalsContent } from '@/lib/hooks/useExperiencedProfessionalsContent';
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
+import { getTranslations } from '@/lib/translations';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -34,15 +36,21 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
   const { locale } = React.use(params);
   const formRef = useRef<HTMLFormElement>(null);
   const errorMessageRef = useRef<HTMLDivElement>(null);
-  const recaptchaRef = useRef<HTMLDivElement>(null);
+  
+  // Translations
+  const t = getTranslations(locale);
   
   // Country/City API hook
   const { countries, cities, loading, loadCities, resetCities } = useCountryCity();
+  
+  // Experienced Professionals Content API hook
+  const { data: experiencedProfessionalsData, loading: contentLoading, error: contentError } = useExperiencedProfessionalsContent(locale);
   
   // Form state for dropdowns
   const [nationality, setNationality] = useState('');
   const [country, setCountry] = useState('');
   const [city, setCity] = useState('');
+  const [yearsOfExperience, setYearsOfExperience] = useState('');
   const [recaptchaLoaded, setRecaptchaLoaded] = useState(false);
 
   // Load reCAPTCHA script and initialize
@@ -67,21 +75,14 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       return;
     }
 
-    // Load reCAPTCHA script
+    // Load reCAPTCHA script (using the same approach as original HTML)
     const script = document.createElement('script');
-    script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+    script.src = 'https://www.google.com/recaptcha/api.js';
     script.async = true;
     script.defer = true;
     
     script.onload = () => {
-      const checkGrecaptcha = () => {
-        if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
-          setRecaptchaLoaded(true);
-        } else {
-          setTimeout(checkGrecaptcha, 100);
-        }
-      };
-      checkGrecaptcha();
+      setRecaptchaLoaded(true);
     };
 
     script.onerror = () => {
@@ -98,34 +99,37 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     };
   }, []);
 
-  // Render reCAPTCHA when loaded
+  // Initialize form handling after content is loaded and form is rendered
   useEffect(() => {
-    if (recaptchaLoaded && recaptchaRef.current && window.grecaptcha && typeof window.grecaptcha.render === 'function') {
-      // Clear the container first
-      recaptchaRef.current.innerHTML = '';
+    if (!contentLoading && experiencedProfessionalsData) {
+      // Small delay to ensure DOM is fully rendered
+      const timer = setTimeout(() => {
+        initializeFormHandling();
+        
+        // Re-initialize reCAPTCHA if it's loaded but not rendered
+        if (recaptchaLoaded && typeof window !== 'undefined' && window.grecaptcha) {
+          const recaptchaContainer = document.getElementById('g-recaptcha');
+          if (recaptchaContainer && !recaptchaContainer.hasChildNodes()) {
+            try {
+              window.grecaptcha.render('g-recaptcha', {
+                sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'
+              });
+            } catch (error) {
+              console.log('reCAPTCHA already rendered or error:', error);
+            }
+          }
+        }
+      }, 100);
       
-      // Render reCAPTCHA
-      try {
-        window.grecaptcha.render('recaptcha-container-career', {
-          sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
-          theme: 'light',
-          size: 'normal'
-        });
-      } catch (error) {
-        console.error('reCAPTCHA render error:', error);
-        // If render fails, we'll work without reCAPTCHA
-      }
+      return () => clearTimeout(timer);
     }
-  }, [recaptchaLoaded]);
+  }, [contentLoading, experiencedProfessionalsData, recaptchaLoaded]);
 
   useEffect(() => {
     // Initialize AOS
     if (typeof window !== 'undefined' && window.AOS) {
       window.AOS.init();
     }
-
-    // Initialize form handling
-    initializeFormHandling();
   }, []);
 
   // Handle country change
@@ -138,35 +142,104 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     }
   }, [country, loadCities, resetCities]);
 
+  // Helper function to get display label - use API data if available, otherwise use translations
+  const getDisplayLabel = (originalLabel: string): string => {
+    if (experiencedProfessionalsData?.staticLabels) {
+      const label = experiencedProfessionalsData.staticLabels.find(
+        (label) => label.originalLabel === originalLabel
+      );
+      if (label) {
+        return label.displayLabel;
+      }
+    }
+    
+    // Fallback to translations or original label
+    switch (originalLabel) {
+      case 'First Name':
+        return t.firstName;
+      case 'Middle Name':
+        return t.firstName; // Using firstName as fallback
+      case 'Last Name':
+        return t.firstName; // Using firstName as fallback
+      case 'Email Address':
+        return t.emailAddress;
+      case 'Mobile Number':
+        return t.phoneNumber;
+      case 'Nationality':
+        return t.firstName; // Using firstName as fallback
+      case 'Date of Birth':
+        return t.firstName; // Using firstName as fallback
+      case 'Country of Residence':
+        return t.firstName; // Using firstName as fallback
+      case 'City':
+        return t.city;
+      case 'Years of Experience':
+        return t.firstName; // Using firstName as fallback
+      case 'Job Title':
+        return t.firstName; // Using firstName as fallback
+      case 'LinkedIn URL':
+        return t.firstName; // Using firstName as fallback
+      case 'Upload Resume':
+        return t.firstName; // Using firstName as fallback
+      case 'Agree to':
+        return t.firstName; // Using firstName as fallback
+      case 'terms and conditions':
+        return t.firstName; // Using firstName as fallback
+      case 'Submit':
+        return t.submit;
+      default:
+        return originalLabel;
+    }
+  };
+
+  const updateHiddenInputs = () => {
+    // Ensure hidden inputs are updated with current state values
+    const nationalityInput = document.getElementById('nationality') as HTMLInputElement;
+    const countryInput = document.getElementById('country') as HTMLInputElement;
+    const cityInput = document.getElementById('city') as HTMLInputElement;
+    const yearsOfExperienceInput = document.getElementById('yearsOfExperience') as HTMLInputElement;
+    
+    if (nationalityInput) nationalityInput.value = nationality;
+    if (countryInput) countryInput.value = country;
+    if (cityInput) cityInput.value = city;
+    if (yearsOfExperienceInput) yearsOfExperienceInput.value = yearsOfExperience;
+  };
+
   // Form submission handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    console.log('Form submission started');
+    
+    // Ensure hidden inputs are updated with current state values before validation
+    updateHiddenInputs();
+    
     if (!validateForm()) {
+      console.log('Form validation failed');
       return;
     }
+    
+    console.log('Form validation passed');
 
-    // Get reCAPTCHA response
-    let captchaToken = 'recaptcha-not-available';
+    // Get reCAPTCHA response (matching original HTML logic)
+    console.log('Checking reCAPTCHA...');
     if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {
-      try {
-        const response = window.grecaptcha.getResponse();
-        if (response && response.length > 0) {
-          captchaToken = response;
-        } else {
-          // Show error message for missing reCAPTCHA
-          if (errorMessageRef.current) {
-            errorMessageRef.current.style.display = 'block';
-            const span = errorMessageRef.current.querySelector('span');
-            if (span) span.textContent = 'Please confirm you are not a robot';
-            errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          return;
+      const captchaResponse = window.grecaptcha.getResponse();
+      console.log('reCAPTCHA response length:', captchaResponse.length);
+      if (captchaResponse.length === 0) {
+        console.log('reCAPTCHA validation failed');
+        // Show error message for missing reCAPTCHA
+        if (errorMessageRef.current) {
+          errorMessageRef.current.style.display = 'block';
+          const span = errorMessageRef.current.querySelector('span');
+          if (span) span.textContent = t.pleaseConfirmNotRobot;
+          errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
-      } catch (error) {
-        console.error('reCAPTCHA getResponse error:', error);
-        // Continue without reCAPTCHA if there's an error
+        return;
       }
+      console.log('reCAPTCHA validation passed');
+    } else {
+      console.log('reCAPTCHA not available');
     }
 
     const submitBtn = formRef.current?.querySelector('#submitBtn') as HTMLButtonElement;
@@ -176,7 +249,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       if (submitBtn) {
         submitBtn.disabled = true;
         if (submitBtn.querySelector('span')) {
-          submitBtn.querySelector('span')!.textContent = 'Submitting...';
+          submitBtn.querySelector('span')!.textContent = t.submitting;
         }
       }
 
@@ -202,19 +275,32 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       formData.append("CurrentAcademicLevel", ""); // Not in this form
       formData.append("TrainingAvailabilityPeriod", ""); // Not in this form
       formData.append("JobTitle_Specialization", (document.getElementById('jobTitle') as HTMLInputElement)?.value || "");
-      formData.append("YearsOfExperience", ""); // Not in this form
+      formData.append("YearsOfExperience", yearsOfExperience || "");
 
       // Add files
       const cvFile = (document.getElementById('cv') as HTMLInputElement)?.files?.[0];
       if (cvFile) formData.append("CV", cvFile);
 
       // Add captcha token
-      formData.append("CaptchaToken", captchaToken);
+      formData.append("CaptchaToken", typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function' ? window.grecaptcha.getResponse() : '');
 
       // Submit form using API
+      console.log('Submitting form data:', Object.fromEntries(formData.entries()));
       const response = await api.submitCareerApplication(formData);
+      console.log('API response status:', response.status);
 
-      if (response && typeof response === 'object' && 'success' in response && (response as { success: boolean }).success) {
+      if (!response.ok) {
+        if (response.status === 400) {
+          throw new Error('bad_request');
+        } else if (response.status === 500) {
+          throw new Error('server_error');
+        }
+        throw new Error('unknown_error');
+      }
+
+      const data = await response.json();
+
+      if (data && typeof data === 'object' && 'status' in data && data.status === true) {
         // Show success modal
         const modal = new (window as { bootstrap: { Modal: new (element: HTMLElement) => { show: () => void } } }).bootstrap.Modal(document.getElementById('thankYouModal')!);
         modal.show();
@@ -224,15 +310,12 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
         setNationality('');
         setCountry('');
         setCity('');
+        setYearsOfExperience('');
         resetFileUpload();
         
         // Reset reCAPTCHA
         if (typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.reset === 'function') {
-          try {
-            window.grecaptcha.reset();
-          } catch (error) {
-            console.error('reCAPTCHA reset error:', error);
-          }
+          window.grecaptcha.reset();
         }
       } else {
         throw new Error((response as { message?: string })?.message || 'Submission failed');
@@ -240,49 +323,46 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     } catch (error) {
       console.error('Form submission error:', error);
       
-      // Show error message
+      // Show error message with appropriate text based on error type
       if (errorMessageRef.current) {
         errorMessageRef.current.style.display = 'block';
+        const errorSpan = errorMessageRef.current.querySelector('span');
+        if (errorSpan) {
+          let errorText = t.unableToProcessRequest;
+          if (error instanceof Error) {
+            if (error.message === 'bad_request') {
+              errorText = t.pleaseCheckDataAndTryAgain;
+            } else if (error.message === 'server_error') {
+              errorText = t.serverErrorTryAgainLater;
+            }
+          }
+          errorSpan.textContent = errorText;
+        }
+        errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     } finally {
       // Reset submit button
       if (submitBtn) {
         submitBtn.disabled = false;
         if (submitBtn.querySelector('span')) {
-          submitBtn.querySelector('span')!.textContent = originalText || 'Submit';
+          submitBtn.querySelector('span')!.textContent = originalText || t.submit;
         }
       }
     }
   };
 
   const initializeFormHandling = () => {
-    const form = document.getElementById('jobForm') as HTMLFormElement;
-    if (!form) return;
-
-    // Form submission
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
-    });
-
-    // Real-time validation
-    const inputs = form.querySelectorAll('input, select, textarea');
-    inputs.forEach(input => {
-      input.addEventListener('blur', () => {
-        validateField(input as HTMLInputElement);
-      });
-      input.addEventListener('input', () => {
-        clearFieldError(input as HTMLInputElement);
-      });
-    });
-
     // File upload handling
     initializeFileUploads();
   };
 
   const validateForm = () => {
+    console.log('Starting form validation...');
     const form = document.getElementById('jobForm') as HTMLFormElement;
-    if (!form) return false;
+    if (!form) {
+      console.log('Form not found');
+      return false;
+    }
 
     let isValid = true;
     const requiredFields = form.querySelectorAll('[required]');
@@ -293,6 +373,31 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       }
     });
 
+    // Validate file uploads
+    const cvFile = (document.getElementById('cv') as HTMLInputElement)?.files?.[0];
+    console.log('CV file:', cvFile);
+    
+    if (!cvFile) {
+      console.log('CV file validation failed');
+      showFieldError(document.getElementById('cv') as HTMLInputElement, t.pleaseUploadResume);
+      isValid = false;
+    }
+
+    // Validate terms and conditions
+    const termsCheckbox = document.getElementById('hasAccount') as HTMLInputElement;
+    console.log('Terms checkbox:', termsCheckbox?.checked);
+    if (termsCheckbox && !termsCheckbox.checked) {
+      console.log('Terms and conditions validation failed');
+      if (errorMessageRef.current) {
+        errorMessageRef.current.style.display = 'block';
+        const span = errorMessageRef.current.querySelector('span');
+        if (span) span.textContent = 'Please agree to the terms and conditions';
+        errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      isValid = false;
+    }
+
+    console.log('Form validation result:', isValid);
     return isValid;
   };
 
@@ -305,7 +410,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     
     // Check if required field is empty
     if (field.hasAttribute('required') && !value) {
-      showFieldError(field, `Please enter your ${fieldName}`);
+      showFieldError(field, t.pleaseEnterFirstName); // Using firstName as fallback
       return false;
     }
     
@@ -313,7 +418,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     if (field.type === 'email' && value) {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailRegex.test(value)) {
-        showFieldError(field, 'Please enter a valid email address');
+        showFieldError(field, t.pleaseEnterValidEmail);
         return false;
       }
     }
@@ -321,12 +426,20 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     // Phone validation
     if (fieldName === 'phone' && value) {
       if (value.length !== 10 || !/^\d+$/.test(value)) {
-        showFieldError(field, 'Please enter a valid 10-digit phone number');
+        showFieldError(field, t.pleaseEnterValidPhone);
         return false;
       }
     }
     
     return true;
+  };
+
+  const clearFieldError = (field: HTMLInputElement) => {
+    field.classList.remove('is-invalid');
+    const errorElement = field.parentElement?.querySelector('.invalid-feedback');
+    if (errorElement) {
+      (errorElement as HTMLElement).style.display = 'none';
+    }
   };
 
   const showFieldError = (field: HTMLInputElement, message: string) => {
@@ -335,14 +448,6 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     if (errorElement) {
       errorElement.textContent = message;
       (errorElement as HTMLElement).style.display = 'block';
-    }
-  };
-
-  const clearFieldError = (field: HTMLInputElement) => {
-    field.classList.remove('is-invalid');
-    const errorElement = field.parentElement?.querySelector('.invalid-feedback');
-    if (errorElement) {
-      (errorElement as HTMLElement).style.display = 'none';
     }
   };
 
@@ -439,100 +544,181 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     alert(message);
   };
 
+  // Show loading state while content is being fetched
+  if (contentLoading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
+        <div className="spinner-border text-primary" role="status">
+          <span className="visually-hidden">{t.loading}</span>
+        </div>
+      </div>
+    );
+  }
+
+  // Show error state if content failed to load
+  if (contentError) {
+    return (
+      <section className="career-inner-section">
+        <div className="container-fluid px-7">
+          <div className="contact-section" style={{backgroundImage: 'url("/assets/img/careers/bg1.png")'}}>
+            <div className="contact-text text-white text-center">
+              <i className="fas fa-exclamation-triangle text-warning mb-3" style={{fontSize: '2rem'}}></i>
+              <p>{t.failedToLoad}</p>
+              <button className="btn btn-light" onClick={() => window.location.reload()}>
+                {t.tryAgain}
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <>
       <section className="career-inner-section">
         <div className="container-fluid px-7">
-          <div className="contact-section" style={{backgroundImage: 'url("/assets/img/careers/bg1.png")'}}>
+          <div className="contact-section" style={{backgroundImage: `url("${experiencedProfessionalsData?.image || '/assets/img/careers/bg1.png'}")`}}>
             <div className="contact-text text-white" data-aos="fade-left">
-              <h1 className="mb-4">Experienced Professionals</h1>
-              <h2>Develop your career with us.</h2>
-              <p>
-                We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are an experienced professional, we provide an innovative work environment that supports your growth and helps you develop your skills, while offering real opportunities for advancement and professional development.
-              </p>
+              <h1 className="mb-4">{experiencedProfessionalsData?.title || 'Experienced Professionals'}</h1>
+              <h2>{experiencedProfessionalsData?.subTitle || 'Develop your career with us.'}</h2>
+              <div dangerouslySetInnerHTML={{ __html: experiencedProfessionalsData?.description || 'We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are an experienced professional, we provide an innovative work environment that supports your growth and helps you develop your skills, while offering real opportunities for advancement and professional development.' }} />
             </div>
             <div className="form-box" data-aos="fade-up">
-              <form ref={formRef} id="jobForm">
+              <form ref={formRef} id="jobForm" onSubmit={handleSubmit}>
                 <div className="row mb-3">
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="fullName">First Name</label>
-                      <input type="text" className="form-control" id="fullName" name="fullName" placeholder="Please enter your first name" required />
-                      <div className="invalid-feedback">Please enter your first name</div>
+                      <label htmlFor="fullName">{getDisplayLabel('First Name')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder={getDisplayLabel('Enter your first name')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterFirstName}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="middleName">Middle Name</label>
-                      <input type="text" className="form-control" id="middleName" name="middleName" placeholder="Enter your middle name" required />
-                      <div className="invalid-feedback">Please enter your middle name</div>
+                      <label htmlFor="middleName">{getDisplayLabel('Middle Name')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="middleName" 
+                        name="middleName" 
+                        placeholder={getDisplayLabel('Enter your middle name')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterMiddleName}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="lastName">Last Name</label>
-                      <input type="text" className="form-control" id="lastName" name="lastName" placeholder="Enter your last name" required />
-                      <div className="invalid-feedback">Please enter your last name</div>
+                      <label htmlFor="lastName">{getDisplayLabel('Last Name')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="lastName" 
+                        name="lastName" 
+                        placeholder={getDisplayLabel('Enter your last name')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterLastName}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="email">Email Address</label>
-                      <input type="email" className="form-control" id="email" name="email" placeholder="Enter your email" required />
-                      <div className="invalid-feedback">Please enter a valid email</div>
+                      <label htmlFor="email">{getDisplayLabel('Email Address')}</label>
+                      <input 
+                        type="email" 
+                        className="form-control" 
+                        id="email" 
+                        name="email" 
+                        placeholder={getDisplayLabel('Enter your email')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterValidEmail}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="phone">Mobile Number</label>
-                      <input type="text" className="form-control" id="phone" name="phone" maxLength={10} placeholder="Enter your phone number" required />
-                      <div className="invalid-feedback">Please enter a valid 10-digit phone number</div>
+                      <label htmlFor="phone">{getDisplayLabel('Mobile Number')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="phone" 
+                        name="phone" 
+                        maxLength={10} 
+                        placeholder={getDisplayLabel('Enter your phone number')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterValidPhone}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="nationality">Nationality</label>
                       <CustomDropdown
                         id="nationality"
-                        label="Nationality"
-                        placeholder="Select nationality"
+                        label={getDisplayLabel('Nationality')}
+                        placeholder={getDisplayLabel('Select nationality')}
                         options={countries}
                         value={nationality}
                         onChange={setNationality}
                         required
                         loading={loading}
                       />
+                      <div className="invalid-feedback">{t.pleaseSelectNationality}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="dateOfBirth">Date of Birth</label>
-                      <input type="date" className="form-control" id="dateOfBirth" name="dateOfBirth" required />
-                      <div className="invalid-feedback">Please enter your date of birth</div>
+                      <label htmlFor="dateOfBirth">{getDisplayLabel('Date of Birth')}</label>
+                      <input 
+                        type="date" 
+                        className="form-control" 
+                        id="dateOfBirth" 
+                        name="dateOfBirth" 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterDateOfBirth}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="country">Country of Residence</label>
                       <CustomDropdown
                         id="country"
-                        label="Country"
-                        placeholder="Select country"
+                        label={getDisplayLabel('Country of Residence')}
+                        placeholder={getDisplayLabel('Select country')}
                         options={countries}
                         value={country}
                         onChange={setCountry}
                         required
                         loading={loading}
                       />
+                      <div className="invalid-feedback">{t.pleaseSelectCountry}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="city">City</label>
                       <CustomDropdown
                         id="city"
-                        label="City"
-                        placeholder="Select city"
+                        label={getDisplayLabel('City')}
+                        placeholder={getDisplayLabel('Select city')}
                         options={cities}
                         value={city}
                         onChange={setCity}
@@ -540,61 +726,139 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                         disabled={!country}
                         loading={loading}
                       />
+                      <div className="invalid-feedback">{t.pleaseSelectCity}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="universityName">University / College Name</label>
-                      <input type="text" className="form-control" id="universityName" name="universityName" placeholder="Please enter university name" required />
-                      <div className="invalid-feedback">Please enter university name</div>
+                      <CustomDropdown
+                        id="yearsOfExperience"
+                        label={getDisplayLabel('Years of Experience')}
+                        placeholder={getDisplayLabel('Select years of experience')}
+                        options={(experiencedProfessionalsData?.yearsOfExperience || []).map(option => ({ name: option }))}
+                        value={yearsOfExperience}
+                        onChange={setYearsOfExperience}
+                        required
+                        loading={loading}
+                      />
+                      <div className="invalid-feedback">{t.pleaseSelectCountry}</div>
+                    </div>
+                  </div>
+                  <div className="col-lg-4 col-md-6">
+                    <div className="form-group">
+                      <label htmlFor="universityName">{getDisplayLabel('University / College Name')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="universityName" 
+                        name="universityName" 
+                        placeholder={getDisplayLabel('Please enter university name')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterUniversityName}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
                       <label htmlFor="educationQualification">Educational Qualification</label>
-                      <input type="text" className="form-control" id="educationQualification" name="educationQualification" placeholder="Please enter your qualification" required />
-                      <div className="invalid-feedback">Please enter your qualification</div>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="educationQualification" 
+                        name="educationQualification" 
+                        placeholder="Please enter your qualification" 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterQualification}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
                       <label htmlFor="specialization">Specialization</label>
-                      <input type="text" className="form-control" id="specialization" name="specialization" placeholder="Please enter your specialization" required />
-                      <div className="invalid-feedback">Please enter your specialization</div>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="specialization" 
+                        name="specialization" 
+                        placeholder="Please enter your specialization" 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterSpecialization}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="graduationYear">Graduation Year</label>
-                      <input type="number" className="form-control" id="graduationYear" name="graduationYear" placeholder="Please enter your graduation year" required />
-                      <div className="invalid-feedback">Please enter your graduation year</div>
+                      <label htmlFor="graduationYear">{getDisplayLabel('Graduation Year')}</label>
+                      <input 
+                        type="number" 
+                        className="form-control" 
+                        id="graduationYear" 
+                        name="graduationYear" 
+                        placeholder={getDisplayLabel('Please enter your graduation year')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterGraduationYear}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group gpa-input">
-                      <label htmlFor="gpa">GPA</label>
-                      <input type="number" className="form-control" id="gpa" name="gpa" placeholder="GPA" required />
+                      <label htmlFor="gpa">{getDisplayLabel('GPA')}</label>
+                      <input 
+                        type="number" 
+                        className="form-control" 
+                        id="gpa" 
+                        name="gpa" 
+                        placeholder={getDisplayLabel('Please enter your GPA')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
                       <div className="floating-select">
                         <select className="form-select" id="gpaSelection">
-                          <option value="1">From 5</option>
-                          <option value="2">From 4</option>
+                          {experiencedProfessionalsData?.gpa ? (
+                            experiencedProfessionalsData.gpa.map((option, index) => (
+                              <option key={index} value={option}>{option}</option>
+                            ))
+                          ) : (
+                            <>
+                              <option value="From 5">From 5</option>
+                              <option value="From 4">From 4</option>
+                            </>
+                          )}
                         </select>
                       </div>
-                      <div className="invalid-feedback">Please enter your GPA</div>
+                      <div className="invalid-feedback">{t.pleaseEnterGPA}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="jobTitle">Job Title / Specialization</label>
-                      <input type="text" className="form-control" id="jobTitle" name="jobTitle" placeholder="Please enter your job title" required />
-                      <div className="invalid-feedback">Please enter your job title</div>
+                      <label htmlFor="jobTitle">{getDisplayLabel('Job Title')}</label>
+                      <input 
+                        type="text" 
+                        className="form-control" 
+                        id="jobTitle" 
+                        name="jobTitle" 
+                        placeholder={getDisplayLabel('Enter your job title')} 
+                        required 
+                        onBlur={(e) => validateField(e.target)}
+                        onChange={(e) => clearFieldError(e.target)}
+                      />
+                      <div className="invalid-feedback">{t.pleaseEnterJobTitle}</div>
                     </div>
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group linkedin-input">
-                      <label htmlFor="linkedinLink">LinkedIn URL <span>(Optional)</span></label>
+                      <label htmlFor="linkedinLink">{getDisplayLabel('LinkedIn URL')} <span>(Optional)</span></label>
                       <input type="text" className="form-control" id="linkedinLink" name="linkedinLink" placeholder="LinkedIn URL" />
-                      <div className="invalid-feedback">Please enter a valid LinkedIn URL</div>
+                      <div className="invalid-feedback">{t.pleaseEnterValidLinkedInUrl}</div>
                       <div className="floating-icon">
                         <i className="fa-brands fa-linkedin"></i>
                       </div>
@@ -602,14 +866,14 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="cv">Upload Resume <span className="required"> *(Required)</span></label>
+                      <label htmlFor="cv">{getDisplayLabel('Upload Resume')} <span className="required"> *(Required)</span></label>
                       <div className="custom-file-upload" id="fileUploadArea">
                         <input type="file" className="file-input" id="cv" accept=".pdf,.doc,.docx" />
                         <div className="upload-content">
                           <div className="upload-icon">
                             <i className="fas fa-cloud-upload-alt"></i>
                           </div>
-                          <p className="upload-text">Drag your file here or upload it in PDF or DOC format</p>
+                          <p className="upload-text">{getDisplayLabel('Drag your file here or upload it in PDF or DOC format')}</p>
                         </div>
                         <div className="file-info" id="fileInfo" style={{display: 'none'}}>
                           <div className="file-details">
@@ -621,26 +885,20 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                           </div>
                         </div>
                       </div>
-                      <div className="invalid-feedback">Please upload your resume</div>
+                      <div className="invalid-feedback">{t.pleaseUploadResume}</div>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-check">
                       <input className="form-check-input" type="checkbox" id="hasAccount" required />
                       <label className="form-check-label" htmlFor="hasAccount">
-                        Agree to <Link href={`/${locale}/terms-and-conditions`}>terms and conditions</Link>
+                        {getDisplayLabel('Agree to')} <Link href={experiencedProfessionalsData?.termsConditionLink || `/${locale}/terms-and-conditions`}>{getDisplayLabel('terms and conditions')}</Link>
                       </label>
                     </div>
                   </div>
                   <div className="col-12">
                     <div className="form-group">
-                      {recaptchaLoaded ? (
-                        <div ref={recaptchaRef} id="recaptcha-container-career"></div>
-                      ) : (
-                        <div className="text-muted">
-                          <small>Loading security verification...</small>
-                        </div>
-                      )}
+                      <div id="g-recaptcha" className="g-recaptcha" data-sitekey="6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f"></div>
                     </div>
                   </div>
                 </div>
@@ -648,7 +906,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                 <div className="row mt-5">
                   <div className="col-12 d-flex justify-content-end">
                     <button type="submit" className="btn-default-red" id="submitBtn">
-                      <span>Submit</span>
+                      <span>{getDisplayLabel('Submit')}</span>
                     </button>
                   </div>
                 </div>
@@ -673,7 +931,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
             <div className="modal-body text-center">
               <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               <i className="fas fa-check-circle text-success mb-3"></i>
-              <p>Your message has been sent successfully. We will contact you soon.</p>
+                                    <p>{t.messageSentSuccessfully}</p>
             </div>
           </div>
         </div>

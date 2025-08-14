@@ -1,0 +1,15 @@
+export interface StaticLabel {
+  originalLabel: string;
+  displayLabel: string;
+}
+
+export interface FreshGraduatesApiResponse {
+  title: string;
+  subTitle: string;
+  description: string;
+  image: string;
+  termsConditionLink: string;
+  staticLabels: StaticLabel[];
+  gpa: string[];
+  yearsOfExperience: string[] | null;
+} 

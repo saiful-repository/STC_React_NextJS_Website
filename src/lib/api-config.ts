@@ -209,4 +209,64 @@ export const api = {
     
     return response.json();
   },
+  
+  // Get cooperative training content
+  getCooperativeTrainingContent: async (lang: string = 'en'): Promise<any> => {
+    const url = `${API_CONFIG.BASE_URL}/api/career/cooperativetraining?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+
+  // Get fresh graduates content
+  getFreshGraduatesContent: async (lang: string = 'en'): Promise<any> => {
+    const url = `${API_CONFIG.BASE_URL}/api/career/freshgraduates?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+
+  // Get experienced professionals content
+  getExperiencedProfessionalsContent: async (lang: string = 'en'): Promise<any> => {
+    const url = `${API_CONFIG.BASE_URL}/api/career/experiencedprofessionals?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
 }; 

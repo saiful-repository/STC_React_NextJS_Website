@@ -55,6 +55,47 @@ export interface Translations {
   eventManagementPlatform: string;
   tetra: string;
   pushToTalkOverSatellite: string;
+  // Career Form Validation Messages
+  pleaseEnterMiddleName: string;
+  pleaseEnterLastName: string;
+  pleaseEnterValidEmail: string;
+  pleaseEnterValidPhone: string;
+  pleaseSelectNationality: string;
+  pleaseEnterDateOfBirth: string;
+  pleaseSelectCountry: string;
+  pleaseEnterUniversityName: string;
+  pleaseEnterQualification: string;
+  pleaseEnterSpecialization: string;
+  pleaseEnterEducationLevel: string;
+  pleaseEnterGPA: string;
+  pleaseUploadResume: string;
+  pleaseUploadTrainingLetter: string;
+  pleaseEnterValidLinkedInUrl: string;
+  pleaseEnterGraduationYear: string;
+  pleaseEnterJobTitle: string;
+  pleaseEnterTrainingStartDate: string;
+  pleaseEnterTrainingEndDate: string;
+  pleaseSelectValidFileType: string;
+  // Career Form Labels
+  middleName: string;
+  lastName: string;
+  mobileNumber: string;
+  nationality: string;
+  dateOfBirth: string;
+  countryOfResidence: string;
+  universityCollegeName: string;
+  educationalQualification: string;
+  specialization: string;
+  currentEducationLevel: string;
+  gpa: string;
+  trainingPeriod: string;
+  uploadResume: string;
+  universityLetter: string;
+  linkedinUrl: string;
+  agreeTo: string;
+  termsAndConditions: string;
+  required: string;
+  optional: string;
 }
 
 export const translations: Record<string, Translations> = {
@@ -115,6 +156,47 @@ export const translations: Record<string, Translations> = {
     eventManagementPlatform: 'Event Management Platform (EMP)',
     tetra: 'Tetra',
     pushToTalkOverSatellite: 'Push-to-Talk over Satellite',
+    // Career Form Validation Messages
+    pleaseEnterMiddleName: 'Please enter your middle name',
+    pleaseEnterLastName: 'Please enter your last name',
+    pleaseEnterValidEmail: 'Please enter a valid email',
+    pleaseEnterValidPhone: 'Please enter a valid 10-digit phone number',
+    pleaseSelectNationality: 'Please select your nationality',
+    pleaseEnterDateOfBirth: 'Please enter your date of birth',
+    pleaseSelectCountry: 'Please select your country',
+    pleaseEnterUniversityName: 'Please enter university name',
+    pleaseEnterQualification: 'Please enter your qualification',
+    pleaseEnterSpecialization: 'Please enter your specialization',
+    pleaseEnterEducationLevel: 'Please enter your education level',
+    pleaseEnterGPA: 'Please enter your GPA',
+    pleaseUploadResume: 'Please upload your resume',
+    pleaseUploadTrainingLetter: 'Please upload your training letter',
+    pleaseEnterValidLinkedInUrl: 'Please enter a valid LinkedIn URL',
+    pleaseEnterGraduationYear: 'Please enter your graduation year',
+    pleaseEnterJobTitle: 'Please enter your job title',
+    pleaseEnterTrainingStartDate: 'Please enter training start date',
+    pleaseEnterTrainingEndDate: 'Please enter training end date',
+    pleaseSelectValidFileType: 'Please select a valid file type (PDF, DOC, or DOCX)',
+    // Career Form Labels
+    middleName: 'Middle Name',
+    lastName: 'Last Name',
+    mobileNumber: 'Mobile Number',
+    nationality: 'Nationality',
+    dateOfBirth: 'Date of Birth',
+    countryOfResidence: 'Country of Residence',
+    universityCollegeName: 'University / College Name',
+    educationalQualification: 'Educational Qualification',
+    specialization: 'Specialization',
+    currentEducationLevel: 'Current Education Level',
+    gpa: 'GPA',
+    trainingPeriod: 'Training Period',
+    uploadResume: 'Upload Resume',
+    universityLetter: 'University Letter (Training Letter)',
+    linkedinUrl: 'LinkedIn URL',
+    agreeTo: 'Agree to',
+    termsAndConditions: 'terms and conditions',
+    required: '(Required)',
+    optional: '(Optional)',
   },
   ar: {
     loading: 'جاري التحميل...',
@@ -173,6 +255,47 @@ export const translations: Record<string, Translations> = {
     eventManagementPlatform: 'منصة إدارة الأحداث (EMP)',
     tetra: 'تترا',
     pushToTalkOverSatellite: 'الضغط للتحدث عبر الأقمار الصناعية',
+    // Career Form Validation Messages
+    pleaseEnterMiddleName: 'يرجى إدخال اسمك الأوسط',
+    pleaseEnterLastName: 'يرجى إدخال اسمك الأخير',
+    pleaseEnterValidEmail: 'يرجى إدخال بريد إلكتروني صحيح',
+    pleaseEnterValidPhone: 'يرجى إدخال رقم هاتف صحيح مكون من 10 أرقام',
+    pleaseSelectNationality: 'يرجى اختيار جنسيتك',
+    pleaseEnterDateOfBirth: 'يرجى إدخال تاريخ ميلادك',
+    pleaseSelectCountry: 'يرجى اختيار بلدك',
+    pleaseEnterUniversityName: 'يرجى إدخال اسم الجامعة',
+    pleaseEnterQualification: 'يرجى إدخال مؤهلك العلمي',
+    pleaseEnterSpecialization: 'يرجى إدخال تخصصك',
+    pleaseEnterEducationLevel: 'يرجى إدخال مستواك التعليمي',
+    pleaseEnterGPA: 'يرجى إدخال معدلك التراكمي',
+    pleaseUploadResume: 'يرجى رفع سيرتك الذاتية',
+    pleaseUploadTrainingLetter: 'يرجى رفع خطاب التدريب',
+    pleaseEnterValidLinkedInUrl: 'يرجى إدخال رابط LinkedIn صحيح',
+    pleaseEnterGraduationYear: 'يرجى إدخال سنة التخرج',
+    pleaseEnterJobTitle: 'يرجى إدخال المسمى الوظيفي',
+    pleaseEnterTrainingStartDate: 'يرجى إدخال تاريخ بداية التدريب',
+    pleaseEnterTrainingEndDate: 'يرجى إدخال تاريخ نهاية التدريب',
+    pleaseSelectValidFileType: 'يرجى اختيار نوع ملف صحيح (PDF أو DOC أو DOCX)',
+    // Career Form Labels
+    middleName: 'الاسم الأوسط',
+    lastName: 'اسم العائلة',
+    mobileNumber: 'رقم الجوال',
+    nationality: 'الجنسية',
+    dateOfBirth: 'تاريخ الميلاد',
+    countryOfResidence: 'بلد الإقامة',
+    universityCollegeName: 'اسم الجامعة / الكلية',
+    educationalQualification: 'المؤهل العلمي',
+    specialization: 'التخصص',
+    currentEducationLevel: 'المستوى التعليمي الحالي',
+    gpa: 'المعدل التراكمي',
+    trainingPeriod: 'فترة التدريب',
+    uploadResume: 'رفع السيرة الذاتية',
+    universityLetter: 'خطاب الجامعة (خطاب التدريب)',
+    linkedinUrl: 'رابط LinkedIn',
+    agreeTo: 'أوافق على',
+    termsAndConditions: 'الشروط والأحكام',
+    required: '(مطلوب)',
+    optional: '(اختياري)',
   },
 };
 

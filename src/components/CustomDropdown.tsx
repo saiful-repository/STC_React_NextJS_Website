@@ -34,11 +34,19 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   const [isMounted, setIsMounted] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const hiddenInputRef = useRef<HTMLInputElement>(null);
 
   // Prevent hydration mismatch
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  // Update hidden input value whenever the value prop changes
+  useEffect(() => {
+    if (isMounted && hiddenInputRef.current) {
+      hiddenInputRef.current.value = value;
+    }
+  }, [value, isMounted]);
 
   // Close dropdown when clicking outside
   const handleClickOutside = useCallback((event: MouseEvent) => {
@@ -100,7 +108,13 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
             <span className="selected-text">{placeholder}</span>
             <i className="fas fa-chevron-down"></i>
           </div>
-          <input type="hidden" id={id} value={value} required={required} />
+          <input 
+            type="hidden" 
+            id={id} 
+            ref={hiddenInputRef}
+            value={value} 
+            required={required} 
+          />
         </div>
         <div className="invalid-feedback">Please select your {label.toLowerCase()}</div>
       </div>
@@ -264,7 +278,13 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
           </div>
         )}
         
-        <input type="hidden" id={id} value={value} required={required} />
+        <input 
+          type="hidden" 
+          id={id} 
+          ref={hiddenInputRef}
+          value={value} 
+          required={required} 
+        />
       </div>
       <div className="invalid-feedback">Please select your {label.toLowerCase()}</div>
     </div>

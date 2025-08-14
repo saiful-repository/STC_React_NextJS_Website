@@ -96,7 +96,10 @@ export default function ContactForm({
   };
 
   // Helper function to fix image paths in HTML content
-  const fixImagePaths = (htmlContent: string): string => {
+  const fixImagePaths = (htmlContent: string | null | undefined): string => {
+    if (!htmlContent || typeof htmlContent !== 'string') {
+      return '';
+    }
     return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
   };
   

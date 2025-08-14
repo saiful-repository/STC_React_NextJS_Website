@@ -1930,6 +1930,8 @@ header.sticky a.link-default {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 25px;
+  overflow: hidden;
 }
 
 .mobile-sector-card .sector-content {
@@ -4575,6 +4577,9 @@ input:-ms-input-placeholder {
   font-size: 14px;
     height: auto;
     padding: 5px 20px 5px 35px;
+}
+.ar-locale .career-inner-section .contact-section .form-box .gpa-input .floating-select .form-select {
+  padding: 5px 35px 5px 20px;
 }
 
 .career-inner-section .contact-section .form-box .range-date {
