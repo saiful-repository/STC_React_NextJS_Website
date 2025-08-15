@@ -193,6 +193,94 @@ export const pageMetadata: Record<string, LocaleMetadata> = {
     }
   },
 
+  // Blogs page (plural)
+  blogs: {
+    en: {
+      title: "Blogs - Specialized by STC",
+      description: "Explore insights and expertise from STC's communication specialists. Read about industry trends, technology innovations, and best practices in critical communications.",
+      keywords: "STC blogs, communication insights, technology blog, critical communications blog, STC expertise",
+      ogTitle: "Blogs - Specialized by STC",
+      ogDescription: "Insights and expertise from STC's communication specialists.",
+      ogImage: "/assets/img/blog1.png",
+      canonical: "/en/blogs"
+    },
+    ar: {
+      title: "المدونات - متخصصون من stc",
+      description: "استكشف الرؤى والخبرة من متخصصي الاتصالات في stc. اقرأ عن اتجاهات الصناعة وابتكارات التقنية وأفضل الممارسات في الاتصالات الحرجة.",
+      keywords: "مدونات stc, رؤى الاتصالات, مدونة التقنية, مدونة الاتصالات الحرجة, خبرة stc",
+      ogTitle: "المدونات - متخصصون من stc",
+      ogDescription: "رؤى وخبرة من متخصصي الاتصالات في stc.",
+      ogImage: "/assets/img/blog1.png",
+      canonical: "/ar/blogs"
+    }
+  },
+
+  // Fresh Graduates page
+  'fresh-graduates': {
+    en: {
+      title: "Fresh Graduates - Careers at STC",
+      description: "Start your career journey with STC's specialized communication team. Join our fresh graduates program and develop your skills in critical communications and technology innovation.",
+      keywords: "STC fresh graduates, graduate jobs, entry level positions, communication careers, STC employment",
+      ogTitle: "Fresh Graduates - Careers at STC",
+      ogDescription: "Start your career with STC's specialized communication team.",
+      ogImage: "/assets/img/careers/bg3.png",
+      canonical: "/en/careers/fresh-graduates"
+    },
+    ar: {
+      title: "الخريجون الجدد - الوظائف في stc",
+      description: "ابدأ رحلتك المهنية مع فريق الاتصالات المتخصص من stc. انضم إلى برنامج الخريجين الجدد وطور مهاراتك في الاتصالات الحرجة والابتكار التقني.",
+      keywords: "خريجون جدد stc, وظائف الخريجين, مناصب المبتدئين, وظائف الاتصالات, توظيف stc",
+      ogTitle: "الخريجون الجدد - الوظائف في stc",
+      ogDescription: "ابدأ مسيرتك المهنية مع فريق الاتصالات المتخصص من stc.",
+      ogImage: "/assets/img/careers/bg3.png",
+      canonical: "/ar/careers/fresh-graduates"
+    }
+  },
+
+  // Experienced Professionals page
+  'experienced-professionals': {
+    en: {
+      title: "Experienced Professionals - Careers at STC",
+      description: "Join STC's specialized communication team as an experienced professional. Leverage your expertise in critical communications, technology innovation, and defense solutions.",
+      keywords: "STC experienced professionals, senior positions, communication careers, technology jobs, STC employment",
+      ogTitle: "Experienced Professionals - Careers at STC",
+      ogDescription: "Join STC's team as an experienced professional in critical communications.",
+      ogImage: "/assets/img/careers/bg1.png",
+      canonical: "/en/careers/experienced-professionals"
+    },
+    ar: {
+      title: "المهنيون ذوو الخبرة - الوظائف في stc",
+      description: "انضم إلى فريق الاتصالات المتخصص من stc كمتخصص ذو خبرة. استفد من خبرتك في الاتصالات الحرجة والابتكار التقني وحلول الدفاع.",
+      keywords: "متخصصون ذوو خبرة stc, مناصب عليا, وظائف الاتصالات, وظائف التقنية, توظيف stc",
+      ogTitle: "المهنيون ذوو الخبرة - الوظائف في stc",
+      ogDescription: "انضم إلى فريق stc كمتخصص ذو خبرة في الاتصالات الحرجة.",
+      ogImage: "/assets/img/careers/bg1.png",
+      canonical: "/ar/careers/experienced-professionals"
+    }
+  },
+
+  // Cooperative Training page
+  'cooperative-training': {
+    en: {
+      title: "Cooperative Training - Careers at STC",
+      description: "Gain real-world experience through STC's cooperative training program. Bridge academic knowledge with practical application in specialized communications.",
+      keywords: "STC cooperative training, internship, student training, communication training, STC education",
+      ogTitle: "Cooperative Training - Careers at STC",
+      ogDescription: "Gain real-world experience through STC's cooperative training program.",
+      ogImage: "/assets/img/careers/bg2.png",
+      canonical: "/en/careers/cooperative-training"
+    },
+    ar: {
+      title: "التدريب التعاوني - الوظائف في stc",
+      description: "احصل على خبرة عملية من خلال برنامج التدريب التعاوني من stc. اربط المعرفة الأكاديمية بالتطبيق العملي في الاتصالات المتخصصة.",
+      keywords: "التدريب التعاوني stc, التدريب العملي, تدريب الطلاب, تدريب الاتصالات, تعليم stc",
+      ogTitle: "التدريب التعاوني - الوظائف في stc",
+      ogDescription: "احصل على خبرة عملية من خلال برنامج التدريب التعاوني من stc.",
+      ogImage: "/assets/img/careers/bg2.png",
+      canonical: "/ar/careers/cooperative-training"
+    }
+  },
+
   // Privacy Policy page
   privacy: {
     en: {

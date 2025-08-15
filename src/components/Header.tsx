@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { getLocaleFromPath, isArabic, getDirection, getLanguageSwitchUrl } from '@/lib/utils';
+import { getTranslations } from '@/lib/translations';
 import { useDropdown } from '@/lib/hooks/useDropdown';
 import { useHeaderContent } from '@/lib/hooks/useHeaderContent';
 
@@ -26,6 +27,7 @@ export default function Header({ locale }: HeaderProps) {
   const pathname = usePathname();
   const isRTL = isArabic(locale);
   const { handleMenuItemHover, handleDropdownMouseLeave, setDropdownRef } = useDropdown();
+  const t = getTranslations(locale);
   
   // Fetch header content from API
   const { data: headerData, loading: headerLoading, error: headerError } = useHeaderContent(locale);

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
 import { useCareersContent } from '@/lib/hooks/useCareersContent';
 
@@ -14,19 +15,23 @@ interface CareersPageProps {
 export default function CareersPage({ params }: CareersPageProps) {
   const { locale } = React.use(params);
   const { data, loading, error } = useCareersContent(locale);
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
       <>
         <PageMetadata pageKey="careers" locale={locale} />
-        <div className="container mt-5">
-          <div className="text-center">
+        <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
+            <p className="mt-3">{t.loadingCareersContent}</p>
           </div>
         </div>
+      </div>
       </>
     );
   }
@@ -38,7 +43,7 @@ export default function CareersPage({ params }: CareersPageProps) {
         <PageMetadata pageKey="careers" locale={locale} />
         <div className="container mt-5">
           <div className="alert alert-danger" role="alert">
-            {error || 'Failed to load careers content'}
+            {error || t.failedToLoadCareersContent}
           </div>
         </div>
       </>

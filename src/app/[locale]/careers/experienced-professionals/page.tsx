@@ -8,6 +8,7 @@ import { useExperiencedProfessionalsContent } from '@/lib/hooks/useExperiencedPr
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
+import PageMetadata from '@/components/PageMetadata';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -86,7 +87,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     };
 
     script.onerror = () => {
-      console.error('Failed to load reCAPTCHA script');
+              console.error(t.failedToLoad);
       // Continue without reCAPTCHA
     };
 
@@ -239,7 +240,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       }
       console.log('reCAPTCHA validation passed');
     } else {
-      console.log('reCAPTCHA not available');
+              console.log(t.failedToLoad);
     }
 
     const submitBtn = formRef.current?.querySelector('#submitBtn') as HTMLButtonElement;
@@ -547,35 +548,47 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
   // Show loading state while content is being fetched
   if (contentLoading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">{t.loading}</span>
+      <>
+        <PageMetadata pageKey="experienced-professionals" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingExperiencedProfessionalsContent}</p>
+          </div>
         </div>
       </div>
+      </>
     );
   }
 
   // Show error state if content failed to load
   if (contentError) {
     return (
-      <section className="career-inner-section">
-        <div className="container-fluid px-7">
-          <div className="contact-section" style={{backgroundImage: 'url("/assets/img/careers/bg1.png")'}}>
-            <div className="contact-text text-white text-center">
-              <i className="fas fa-exclamation-triangle text-warning mb-3" style={{fontSize: '2rem'}}></i>
-              <p>{t.failedToLoad}</p>
-              <button className="btn btn-light" onClick={() => window.location.reload()}>
-                {t.tryAgain}
-              </button>
+      <>
+        <PageMetadata pageKey="experienced-professionals" locale={locale} />
+        <section className="career-inner-section">
+          <div className="container-fluid px-7">
+            <div className="contact-section" style={{backgroundImage: 'url("/assets/img/careers/bg1.png")'}}>
+              <div className="contact-text text-white text-center">
+                <i className="fas fa-exclamation-triangle text-warning mb-3" style={{fontSize: '2rem'}}></i>
+                <p>{t.failedToLoad}</p>
+                <button className="btn btn-light" onClick={() => window.location.reload()}>
+                  {t.tryAgain}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
   return (
     <>
+      <PageMetadata pageKey="experienced-professionals" locale={locale} />
       <section className="career-inner-section">
         <div className="container-fluid px-7">
           <div className="contact-section" style={{backgroundImage: `url("${experiencedProfessionalsData?.image || '/assets/img/careers/bg1.png'}")`}}>

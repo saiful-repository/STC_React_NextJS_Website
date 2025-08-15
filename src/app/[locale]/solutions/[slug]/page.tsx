@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation } from 'swiper/modules';
@@ -24,18 +25,20 @@ interface SolutionPageProps {
 export default function SolutionPage({ params }: SolutionPageProps) {
   const { locale, slug } = React.use(params);
   const { data: solutionDetails, loading, error } = useSolutionDetails(slug, locale);
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
-      <div className="loading-container" style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
-        minHeight: '50vh',
-        fontSize: '1.2rem'
-      }}>
-        Loading solution details...
+      <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingSolutionDetails}</p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -51,7 +54,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
         fontSize: '1.2rem',
         color: 'red'
       }}>
-        {error || 'Failed to load solution details'}
+        {error || t.failedToLoadSolutionDetails}
       </div>
     );
   }

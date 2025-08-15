@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { getTranslations } from '@/lib/translations';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
 import { getContactPage, ContactPage as ContactPageData } from '@/lib/api';
@@ -15,6 +16,7 @@ export default function ContactPage({ params }: ContactPageProps) {
   const { locale } = React.use(params);
   const [contactData, setContactData] = useState<ContactPageData | null>(null);
   const [loading, setLoading] = useState(true);
+  const t = getTranslations(locale);
 
   // Helper function to fix image paths in HTML content
   const fixImagePaths = (htmlContent: string): string => {
@@ -67,9 +69,14 @@ export default function ContactPage({ params }: ContactPageProps) {
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
+      <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingContactContent}</p>
+          </div>
         </div>
       </div>
     );

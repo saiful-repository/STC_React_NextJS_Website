@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getPrivacyPolicyContent, PrivacyPolicyContent } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
+import PageMetadata from '@/components/PageMetadata';
 
 interface PrivacyPolicyPageProps {
   params: Promise<{
@@ -41,84 +42,96 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
 
   if (loading) {
     return (
-      <section className="terms-section-content">
-        <div className="container-fluid px-7">
-          <div className="row">
-            <div className="col-12">
-              <div className="terms-content">
-                <div className="text-center py-5">
-                  <div className="spinner-border text-primary" role="status">
-                    <span className="visually-hidden">{t.loading}</span>
+      <>
+        <PageMetadata pageKey="privacy" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <div className="spinner-border text-primary" role="status">
+                      <span className="visually-hidden">{t.loading}</span>
+                    </div>
+                    <p className="mt-3">{t.loadingPrivacyPolicy}</p>
                   </div>
-                  <p className="mt-3">{t.loadingPrivacyPolicy}</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
   if (error) {
     return (
-      <section className="terms-section-content">
-        <div className="container-fluid px-7">
-          <div className="row">
-            <div className="col-12">
-              <div className="terms-content">
-                <div className="text-center py-5">
-                  <div className="alert alert-danger" role="alert">
-                    <h4>{t.error}</h4>
-                    <p>{error}</p>
-                    <button 
-                      className="btn btn-primary" 
-                      onClick={() => window.location.reload()}
-                    >
-                      {t.tryAgain}
-                    </button>
+      <>
+        <PageMetadata pageKey="privacy" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <div className="alert alert-danger" role="alert">
+                      <h4>{t.error}</h4>
+                      <p>{error}</p>
+                      <button 
+                        className="btn btn-primary" 
+                        onClick={() => window.location.reload()}
+                      >
+                        {t.tryAgain}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
   if (!content) {
     return (
+      <>
+        <PageMetadata pageKey="privacy" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <p>{t.noPrivacyPolicyContent}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageMetadata pageKey="privacy" locale={locale} />
       <section className="terms-section-content">
         <div className="container-fluid px-7">
           <div className="row">
             <div className="col-12">
               <div className="terms-content">
-                <div className="text-center py-5">
-                  <p>{t.noPrivacyPolicyContent}</p>
-                </div>
+                <div 
+                  dangerouslySetInnerHTML={{ __html: content.description }}
+                  className="privacy-policy-content"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
-    );
-  }
-
-  return (
-    <section className="terms-section-content">
-      <div className="container-fluid px-7">
-        <div className="row">
-          <div className="col-12">
-            <div className="terms-content">
-              <div 
-                dangerouslySetInnerHTML={{ __html: content.description }}
-                className="privacy-policy-content"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </>
   );
 } 

@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 import { useBlogDetails } from '@/lib/hooks/useBlogDetails';
 
 interface BlogArticlePageProps {
@@ -19,41 +21,53 @@ interface BlogArticlePageProps {
 export default function BlogArticlePage({ params }: BlogArticlePageProps) {
   const { locale, slug } = React.use(params);
   const { data: blogData, loading, error } = useBlogDetails(slug, locale);
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="row justify-content-center">
-          <div className="col-12 text-center">
-            <div className="spinner-border text-primary" role="status">
-              <span className="visually-hidden">Loading...</span>
+      <>
+        <PageMetadata pageKey="blogs" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="row justify-content-center">
+            <div className="col-12 text-center">
+              <div className="spinner-border text-primary" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-3">{t.loadingBlogContent}</p>
             </div>
-            <p className="mt-3">Loading blog content...</p>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   // Show error state
   if (error || !blogData) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="row justify-content-center">
-          <div className="col-12 text-center">
-            <div className="alert alert-danger" role="alert">
-              <h4>Error Loading Content</h4>
-              <p>{error || 'Failed to load blog content. Please try again later.'}</p>
+      <>
+        <PageMetadata pageKey="blogs" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="row justify-content-center">
+            <div className="col-12 text-center">
+              <div className="alert alert-danger" role="alert">
+                <h4>{t.errorLoadingBlogContent}</h4>
+                <p>{error || t.failedToLoadBlogContent}</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <PageMetadata 
+        pageKey="blogs" 
+        locale={locale} 
+        dynamicData={blogData}
+      />
       {/* Blog Single Section */}
       <section className="blog-section blog-single-section">
         <div className="container">

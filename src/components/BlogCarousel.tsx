@@ -31,9 +31,9 @@ export default function BlogCarousel({ locale }: BlogCarouselProps) {
           <div className="slider" data-aos="fade-up">
             <div className="text-center py-5">
               <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
+                <span className="visually-hidden">{t.loading}</span>
               </div>
-              <p className="mt-3">Loading latest blogs...</p>
+              <p className="mt-3">{t.loadingLatestBlogs}</p>
             </div>
           </div>
         </div>
@@ -53,8 +53,8 @@ export default function BlogCarousel({ locale }: BlogCarouselProps) {
           <div className="slider" data-aos="fade-up">
             <div className="text-center py-5">
               <div className="alert alert-danger" role="alert">
-                <h4>Error Loading Content</h4>
-                <p>{error || 'Failed to load latest blogs. Please try again later.'}</p>
+                <h4>{t.errorLoadingLatestBlogs}</h4>
+                <p>{error || t.failedToLoadLatestBlogs}</p>
               </div>
             </div>
           </div>

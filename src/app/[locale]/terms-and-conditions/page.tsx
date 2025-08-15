@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getTermsAndConditionsContent, TermsAndConditionsContent } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
+import PageMetadata from '@/components/PageMetadata';
 
 interface TermsAndConditionsPageProps {
   params: Promise<{
@@ -41,84 +42,96 @@ export default function TermsAndConditionsPage({ params }: TermsAndConditionsPag
 
   if (loading) {
     return (
-      <section className="terms-section-content">
-        <div className="container-fluid px-7">
-          <div className="row">
-            <div className="col-12">
-              <div className="terms-content">
-                <div className="text-center py-5">
-                  <div className="spinner-border text-primary" role="status">
-                    <span className="visually-hidden">{t.loading}</span>
+      <>
+        <PageMetadata pageKey="terms" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <div className="spinner-border text-primary" role="status">
+                      <span className="visually-hidden">{t.loading}</span>
+                    </div>
+                    <p className="mt-3">{t.loadingTermsAndConditions}</p>
                   </div>
-                  <p className="mt-3">{t.loadingTermsAndConditions}</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
   if (error) {
     return (
-      <section className="terms-section-content">
-        <div className="container-fluid px-7">
-          <div className="row">
-            <div className="col-12">
-              <div className="terms-content">
-                <div className="text-center py-5">
-                  <div className="alert alert-danger" role="alert">
-                    <h4>{t.error}</h4>
-                    <p>{error}</p>
-                    <button 
-                      className="btn btn-primary" 
-                      onClick={() => window.location.reload()}
-                    >
-                      {t.tryAgain}
-                    </button>
+      <>
+        <PageMetadata pageKey="terms" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <div className="alert alert-danger" role="alert">
+                      <h4>{t.error}</h4>
+                      <p>{error}</p>
+                      <button 
+                        className="btn btn-primary" 
+                        onClick={() => window.location.reload()}
+                      >
+                        {t.tryAgain}
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
   if (!content) {
     return (
+      <>
+        <PageMetadata pageKey="terms" locale={locale} />
+        <section className="terms-section-content">
+          <div className="container-fluid px-7">
+            <div className="row">
+              <div className="col-12">
+                <div className="terms-content">
+                  <div className="text-center py-5">
+                    <p>{t.noTermsAndConditionsContent}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <PageMetadata pageKey="terms" locale={locale} />
       <section className="terms-section-content">
         <div className="container-fluid px-7">
           <div className="row">
             <div className="col-12">
               <div className="terms-content">
-                <div className="text-center py-5">
-                  <p>{t.noTermsAndConditionsContent}</p>
-                </div>
+                <div 
+                  dangerouslySetInnerHTML={{ __html: content.description }}
+                  className="terms-conditions-content"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
-    );
-  }
-
-  return (
-    <section className="terms-section-content">
-      <div className="container-fluid px-7">
-        <div className="row">
-          <div className="col-12">
-            <div className="terms-content">
-              <div 
-                dangerouslySetInnerHTML={{ __html: content.description }}
-                className="terms-conditions-content"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </>
   );
 } 

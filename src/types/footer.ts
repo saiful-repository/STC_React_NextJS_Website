@@ -39,4 +39,7 @@ export interface FooterApiResponse {
   mediaCenter: FooterSection;
   legal: FooterSection;
   contactInfo: FooterContactInfo;
+  lightLogo: string;
+  darkLogo: string;
+  copyRightText: string;
 } 

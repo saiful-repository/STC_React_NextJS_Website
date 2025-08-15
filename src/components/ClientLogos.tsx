@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import { getPartnerContent } from '@/lib/api';
@@ -33,6 +34,7 @@ export default function ClientLogos({
   const [partnerData, setPartnerData] = useState<PartnerData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const t = getTranslations(locale);
 
   useEffect(() => {
     const fetchPartnerData = async () => {
@@ -48,7 +50,7 @@ export default function ClientLogos({
         }
       } catch (err) {
         console.error('Error fetching partner data:', err);
-        setError('Failed to load partner logos');
+        setError(t.failedToLoadPartnerLogos);
       } finally {
         setLoading(false);
       }
@@ -64,11 +66,11 @@ export default function ClientLogos({
         <div className="container-fluid">
           <div className="section-header text-center" data-aos="fade-up">
             <h2 className="section-title">{title}</h2>
-            <p className="section-subtitle">Loading...</p>
+            <p className="section-subtitle">{t.loading}</p>
           </div>
           <div className="logos-container" data-aos="fade-up">
             <div className="text-center">
-              <p>Loading partner logos...</p>
+              <p>{t.loadingPartnerLogos}</p>
             </div>
           </div>
         </div>
@@ -87,7 +89,7 @@ export default function ClientLogos({
           </div>
           <div className="logos-container" data-aos="fade-up">
             <div className="text-center">
-              <p>Unable to load partner logos. Please try again later.</p>
+              <p>{t.errorLoadingPartnerLogos}</p>
             </div>
           </div>
         </div>

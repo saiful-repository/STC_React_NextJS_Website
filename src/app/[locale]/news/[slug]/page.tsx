@@ -2,11 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 import { useNewsDetails } from '@/lib/hooks/useNewsDetails';
 
 interface NewsArticlePageProps {
@@ -19,34 +21,46 @@ interface NewsArticlePageProps {
 export default function NewsArticlePage({ params }: NewsArticlePageProps) {
   const { locale, slug } = React.use(params);
   const { data: newsDetails, loading, error } = useNewsDetails(slug, locale);
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="text-center">
-          <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">Loading...</span>
+      <>
+        <PageMetadata pageKey="news" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   // Show error state
   if (error || !newsDetails) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="text-center">
-          <h3>Error loading news details</h3>
-          <p>{error || 'Failed to load news details'}</p>
+      <>
+        <PageMetadata pageKey="news" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="text-center">
+            <h3>{t.errorLoadingNewsDetails}</h3>
+            <p>{error || t.failedToLoadNewsDetails}</p>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <PageMetadata 
+        pageKey="news" 
+        locale={locale} 
+        dynamicData={newsDetails}
+      />
       {/* News Banner */}
       <section className="news-banner">
         {newsDetails.image && <img src={newsDetails.image} className="img-fluid" alt="poster" />}
@@ -135,7 +149,7 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
                 <SwiperSlide>
                   <div className="post-content">
                     <div className="text-center py-5">
-                      <p>{locale === 'ar' ? 'لا توجد أخبار أخرى متاحة' : 'No other news available'}</p>
+                      <p>{t.noOtherNewsAvailable}</p>
                     </div>
                   </div>
                 </SwiperSlide>

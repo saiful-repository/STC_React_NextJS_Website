@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { getHomeContent, HomeContent } from '@/lib/api';
 import { getProxiedUrl } from '@/lib/utils';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, Pagination, Autoplay, EffectFade } from 'swiper/modules';
@@ -35,6 +36,7 @@ export default function HomePage({ params }: HomePageProps) {
   const { locale } = React.use(params);
   const [homeData, setHomeData] = useState<HomeContent | null>(null);
   const [loading, setLoading] = useState(true);
+  const t = getTranslations(locale);
 
   // Custom hooks
   const { updateSlide } = useSlider(homeData?.topSlider?.length || 4); // Dynamic number of slides
@@ -166,9 +168,14 @@ export default function HomePage({ params }: HomePageProps) {
 
   if (loading) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">Loading...</span>
+      <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingHomeContent}</p>
+          </div>
         </div>
       </div>
     );

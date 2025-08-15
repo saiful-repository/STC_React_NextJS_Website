@@ -10,6 +10,63 @@ export interface Translations {
   loadingTermsAndConditions: string;
   noPrivacyPolicyContent: string;
   noTermsAndConditionsContent: string;
+  // Loading Messages
+  loadingHomeContent: string;
+  loadingAboutContent: string;
+  loadingNewsContent: string;
+  loadingNewsDetails: string;
+  loadingBlogsContent: string;
+  loadingBlogContent: string;
+  loadingCareersContent: string;
+  loadingSolutionsContent: string;
+  loadingSolutionsData: string;
+  loadingSolutionDetails: string;
+  loadingIndustriesContent: string;
+  loadingIndustryDetails: string;
+  loadingContactContent: string;
+  loadingFreshGraduatesContent: string;
+  loadingExperiencedProfessionalsContent: string;
+  loadingCooperativeTrainingContent: string;
+  loadingPartnerLogos: string;
+  loadingLatestBlogs: string;
+  // Error Messages
+  errorLoadingContent: string;
+  errorLoadingNewsContent: string;
+  errorLoadingNewsDetails: string;
+  errorLoadingBlogContent: string;
+  errorLoadingAboutContent: string;
+  errorLoadingCareersContent: string;
+  errorLoadingSolutionsData: string;
+  errorLoadingSolutionDetails: string;
+  errorLoadingIndustryContent: string;
+  errorLoadingIndustryDetails: string;
+  errorLoadingContactContent: string;
+  errorLoadingFreshGraduatesContent: string;
+  errorLoadingExperiencedProfessionalsContent: string;
+  errorLoadingCooperativeTrainingContent: string;
+  errorLoadingPartnerLogos: string;
+  errorLoadingLatestBlogs: string;
+  // Failed to Load Messages
+  failedToLoadNewsData: string;
+  failedToLoadNewsDetails: string;
+  failedToLoadBlogContent: string;
+  failedToLoadAboutContent: string;
+  failedToLoadCareersContent: string;
+  failedToLoadSolutionsData: string;
+  failedToLoadSolutionDetails: string;
+  failedToLoadIndustryContent: string;
+  failedToLoadIndustryDetails: string;
+  failedToLoadContactContent: string;
+  failedToLoadFreshGraduatesContent: string;
+  failedToLoadExperiencedProfessionalsContent: string;
+  failedToLoadCooperativeTrainingContent: string;
+  failedToLoadPartnerLogos: string;
+  failedToLoadLatestBlogs: string;
+  // No Content Available Messages
+  noNewsAvailable: string;
+  noOtherNewsAvailable: string;
+  noBlogsAvailable: string;
+  noOtherBlogsAvailable: string;
   // Contact Form Messages
   pleaseConfirmNotRobot: string;
   unableToProcessRequest: string;
@@ -96,6 +153,60 @@ export interface Translations {
   termsAndConditions: string;
   required: string;
   optional: string;
+  // Additional Static Content
+  faqs: string;
+  close: string;
+  readMore: string;
+  learnMore: string;
+  startService: string;
+  readMoreText: string;
+  learnMoreText: string;
+  startServiceText: string;
+  visuallyHiddenLoading: string;
+  ariaLabelClose: string;
+  // Navigation and UI
+  home: string;
+  about: string;
+  contact: string;
+  services: string;
+  solutions: string;
+  industries: string;
+  news: string;
+  blogs: string;
+  careers: string;
+  // Theme related
+  darkTheme: string;
+  lightTheme: string;
+  theme: string;
+  // Modal and Dialog
+  modalClose: string;
+  modalBackdrop: string;
+  // File upload
+  fileTypeError: string;
+  cvRequired: string;
+  letterRequired: string;
+  // Validation messages
+  validationError: string;
+  termsRequired: string;
+  // Experience and education
+  pleaseSelectExperience: string;
+  experience: string;
+  graduationYear: string;
+  yearsOfExperience: string;
+  // Fallback content
+  businessCriticalNetworkTitle: string;
+  businessCriticalNetworkDescription: string;
+  forunByStcTitle: string;
+  forunByStcDescription: string;
+  eventManagementPlatformTitle: string;
+  eventManagementPlatformDescription: string;
+  tetraTitle: string;
+  tetraDescription: string;
+  industriesTitle: string;
+  industriesDescription: string;
+  faqDescription: string;
+  instantResponseTitle: string;
+  instantResponseDescription: string;
 }
 
 export const translations: Record<string, Translations> = {
@@ -111,6 +222,63 @@ export const translations: Record<string, Translations> = {
     loadingTermsAndConditions: 'Loading terms and conditions...',
     noPrivacyPolicyContent: 'No privacy policy content available.',
     noTermsAndConditionsContent: 'No terms and conditions content available.',
+    // Loading Messages
+    loadingHomeContent: 'Loading home content...',
+    loadingAboutContent: 'Loading about content...',
+    loadingNewsContent: 'Loading news content...',
+    loadingNewsDetails: 'Loading news details...',
+    loadingBlogsContent: 'Loading blogs content...',
+    loadingBlogContent: 'Loading blog content...',
+    loadingCareersContent: 'Loading careers content...',
+    loadingSolutionsContent: 'Loading solutions content...',
+    loadingSolutionsData: 'Loading solutions data...',
+    loadingSolutionDetails: 'Loading solution details...',
+    loadingIndustriesContent: 'Loading industries content...',
+    loadingIndustryDetails: 'Loading industry details...',
+    loadingContactContent: 'Loading contact content...',
+    loadingFreshGraduatesContent: 'Loading fresh graduates content...',
+    loadingExperiencedProfessionalsContent: 'Loading experienced professionals content...',
+    loadingCooperativeTrainingContent: 'Loading cooperative training content...',
+    loadingPartnerLogos: 'Loading partner logos...',
+    loadingLatestBlogs: 'Loading latest blogs...',
+    // Error Messages
+    errorLoadingContent: 'Error loading content',
+    errorLoadingNewsContent: 'Error loading news content',
+    errorLoadingNewsDetails: 'Error loading news details',
+    errorLoadingBlogContent: 'Error loading blog content',
+    errorLoadingAboutContent: 'Error loading about content',
+    errorLoadingCareersContent: 'Error loading careers content',
+    errorLoadingSolutionsData: 'Error loading solutions data',
+    errorLoadingSolutionDetails: 'Error loading solution details',
+    errorLoadingIndustryContent: 'Error loading industry content',
+    errorLoadingIndustryDetails: 'Error loading industry details',
+    errorLoadingContactContent: 'Error loading contact content',
+    errorLoadingFreshGraduatesContent: 'Error loading fresh graduates content',
+    errorLoadingExperiencedProfessionalsContent: 'Error loading experienced professionals content',
+    errorLoadingCooperativeTrainingContent: 'Error loading cooperative training content',
+    errorLoadingPartnerLogos: 'Error loading partner logos',
+    errorLoadingLatestBlogs: 'Error loading latest blogs',
+    // Failed to Load Messages
+    failedToLoadNewsData: 'Failed to load news data',
+    failedToLoadNewsDetails: 'Failed to load news details',
+    failedToLoadBlogContent: 'Failed to load blog content',
+    failedToLoadAboutContent: 'Failed to load about content',
+    failedToLoadCareersContent: 'Failed to load careers content',
+    failedToLoadSolutionsData: 'Failed to load solutions data',
+    failedToLoadSolutionDetails: 'Failed to load solution details',
+    failedToLoadIndustryContent: 'Failed to load industry content',
+    failedToLoadIndustryDetails: 'Failed to load industry details',
+    failedToLoadContactContent: 'Failed to load contact content',
+    failedToLoadFreshGraduatesContent: 'Failed to load fresh graduates content',
+    failedToLoadExperiencedProfessionalsContent: 'Failed to load experienced professionals content',
+    failedToLoadCooperativeTrainingContent: 'Failed to load cooperative training content',
+    failedToLoadPartnerLogos: 'Failed to load partner logos',
+    failedToLoadLatestBlogs: 'Failed to load latest blogs',
+    // No Content Available Messages
+    noNewsAvailable: 'No news available.',
+    noOtherNewsAvailable: 'No other news available.',
+    noBlogsAvailable: 'No blogs available.',
+    noOtherBlogsAvailable: 'No other blogs available.',
     // Contact Form Messages
     pleaseConfirmNotRobot: 'Please confirm you are not a robot',
     unableToProcessRequest: 'We were unable to process your request. Please try again.',
@@ -197,6 +365,60 @@ export const translations: Record<string, Translations> = {
     termsAndConditions: 'terms and conditions',
     required: '(Required)',
     optional: '(Optional)',
+    // Additional Static Content
+    faqs: 'FAQs',
+    close: 'Close',
+    readMore: 'Read More',
+    learnMore: 'Learn More',
+    startService: 'Start Service',
+    readMoreText: 'Read More',
+    learnMoreText: 'Learn More',
+    startServiceText: 'Start Service',
+    visuallyHiddenLoading: 'Loading...',
+    ariaLabelClose: 'Close',
+    // Navigation and UI
+    home: 'Home',
+    about: 'About',
+    contact: 'Contact',
+    services: 'Services',
+    solutions: 'Solutions',
+    industries: 'Industries',
+    news: 'News',
+    blogs: 'Blogs',
+    careers: 'Careers',
+    // Theme related
+    darkTheme: 'Dark Theme',
+    lightTheme: 'Light Theme',
+    theme: 'Theme',
+    // Modal and Dialog
+    modalClose: 'Close',
+    modalBackdrop: 'Backdrop',
+    // File upload
+    fileTypeError: 'File type not allowed',
+    cvRequired: 'CV is required',
+    letterRequired: 'Training letter is required',
+    // Validation messages
+    validationError: 'Validation error',
+    termsRequired: 'Terms and conditions are required',
+    // Experience and education
+    pleaseSelectExperience: 'Please select your experience',
+    experience: 'Experience',
+    graduationYear: 'Graduation Year',
+    yearsOfExperience: 'Years of Experience',
+    // Fallback content
+    businessCriticalNetworkTitle: 'Business Critical Network by stc',
+    businessCriticalNetworkDescription: 'The next generation of communications for vital sectors starts here.',
+    forunByStcTitle: 'Forun by stc',
+    forunByStcDescription: 'Notify. Coordinate. Control.',
+    eventManagementPlatformTitle: 'Event Management Platform EMP',
+    eventManagementPlatformDescription: 'Comprehensive Overview. Full Control',
+    tetraTitle: 'TETRA',
+    tetraDescription: 'Transparency. Security. Precision',
+    industriesTitle: 'Industries',
+    industriesDescription: 'We support every sector that requires rapid response, secure communication, and uninterrupted operations.',
+    faqDescription: 'Your Questions Answered Here.',
+    instantResponseTitle: 'Instant Response. Secure Operations. Smart Technologies.',
+    instantResponseDescription: 'At specialized by stc, we provide advanced mission-critical communication solutions powered by the latest AI and IoT technologies.',
   },
   ar: {
     loading: 'جاري التحميل...',
@@ -210,6 +432,63 @@ export const translations: Record<string, Translations> = {
     loadingTermsAndConditions: 'جاري تحميل الشروط والأحكام...',
     noPrivacyPolicyContent: 'لا يوجد محتوى لسياسة الخصوصية متاح.',
     noTermsAndConditionsContent: 'لا يوجد محتوى للشروط والأحكام متاح.',
+    // Loading Messages
+    loadingHomeContent: 'جاري تحميل محتوى الصفحة الرئيسية...',
+    loadingAboutContent: 'جاري تحميل محتوى الصفحة حولنا...',
+    loadingNewsContent: 'جاري تحميل محتوى الأخبار...',
+    loadingNewsDetails: 'جاري تحميل تفاصيل الخبر...',
+    loadingBlogsContent: 'جاري تحميل محتوى المدونات...',
+    loadingBlogContent: 'جاري تحميل محتوى المدونة...',
+    loadingCareersContent: 'جاري تحميل محتوى الوظائف...',
+    loadingSolutionsContent: 'جاري تحميل محتوى الحلول...',
+    loadingSolutionsData: 'جاري تحميل بيانات الحلول...',
+    loadingSolutionDetails: 'جاري تحميل تفاصيل الحل...',
+    loadingIndustriesContent: 'جاري تحميل محتوى الصناعات...',
+    loadingIndustryDetails: 'جاري تحميل تفاصيل الصناعة...',
+    loadingContactContent: 'جاري تحميل محتوى الاتصال...',
+    loadingFreshGraduatesContent: 'جاري تحميل محتوى الخريجين الجدد...',
+    loadingExperiencedProfessionalsContent: 'جاري تحميل محتوى المتخصصين المتجربين...',
+    loadingCooperativeTrainingContent: 'جاري تحميل محتوى التدريب المشترك...',
+    loadingPartnerLogos: 'جاري تحميل شعارات الشركاء...',
+    loadingLatestBlogs: 'جاري تحميل المدونات الأحدث...',
+    // Error Messages
+    errorLoadingContent: 'خطأ في تحميل المحتوى',
+    errorLoadingNewsContent: 'خطأ في تحميل الأخبار',
+    errorLoadingNewsDetails: 'خطأ في تحميل تفاصيل الخبر',
+    errorLoadingBlogContent: 'خطأ في تحميل محتوى المدونة',
+    errorLoadingAboutContent: 'خطأ في تحميل محتوى حولنا',
+    errorLoadingCareersContent: 'خطأ في تحميل محتوى الوظائف',
+    errorLoadingSolutionsData: 'خطأ في تحميل بيانات الحلول',
+    errorLoadingSolutionDetails: 'خطأ في تحميل تفاصيل الحل',
+    errorLoadingIndustryContent: 'خطأ في تحميل محتوى الصناعة',
+    errorLoadingIndustryDetails: 'خطأ في تحميل تفاصيل الصناعة',
+    errorLoadingContactContent: 'خطأ في تحميل محتوى الاتصال',
+    errorLoadingFreshGraduatesContent: 'خطأ في تحميل محتوى الخريجين الجدد',
+    errorLoadingExperiencedProfessionalsContent: 'خطأ في تحميل محتوى المتخصصين المتجربين',
+    errorLoadingCooperativeTrainingContent: 'خطأ في تحميل محتوى التدريب المشترك',
+    errorLoadingPartnerLogos: 'خطأ في تحميل شعارات الشركاء',
+    errorLoadingLatestBlogs: 'خطأ في تحميل المدونات الأحدث',
+    // Failed to Load Messages
+    failedToLoadNewsData: 'فشل في تحميل بيانات الأخبار',
+    failedToLoadNewsDetails: 'فشل في تحميل تفاصيل الخبر',
+    failedToLoadBlogContent: 'فشل في تحميل محتوى المدونة',
+    failedToLoadAboutContent: 'فشل في تحميل محتوى حولنا',
+    failedToLoadCareersContent: 'فشل في تحميل محتوى الوظائف',
+    failedToLoadSolutionsData: 'فشل في تحميل بيانات الحلول',
+    failedToLoadSolutionDetails: 'فشل في تحميل تفاصيل الحل',
+    failedToLoadIndustryContent: 'فشل في تحميل محتوى الصناعة',
+    failedToLoadIndustryDetails: 'فشل في تحميل تفاصيل الصناعة',
+    failedToLoadContactContent: 'فشل في تحميل محتوى الاتصال',
+    failedToLoadFreshGraduatesContent: 'فشل في تحميل محتوى الخريجين الجدد',
+    failedToLoadExperiencedProfessionalsContent: 'فشل في تحميل محتوى المتخصصين المتجربين',
+    failedToLoadCooperativeTrainingContent: 'فشل في تحميل محتوى التدريب المشترك',
+    failedToLoadPartnerLogos: 'فشل في تحميل شعارات الشركاء',
+    failedToLoadLatestBlogs: 'فشل في تحميل المدونات الأحدث',
+    // No Content Available Messages
+    noNewsAvailable: 'لا توجد أخبار متاحة.',
+    noOtherNewsAvailable: 'لا توجد خبر آخر متاح.',
+    noBlogsAvailable: 'لا توجد مدونات متاحة.',
+    noOtherBlogsAvailable: 'لا توجد مدونة أخرى متاحة.',
     // Contact Form Messages
     pleaseConfirmNotRobot: 'يرجى التأكد من أنك لست روبوت',
     unableToProcessRequest: 'لم نتمكن من معالجة طلبك. يرجى المحاولة مرة أخرى.',
@@ -296,6 +575,60 @@ export const translations: Record<string, Translations> = {
     termsAndConditions: 'الشروط والأحكام',
     required: '(مطلوب)',
     optional: '(اختياري)',
+    // Additional Static Content
+    faqs: 'الأسئلة الشائعة',
+    close: 'إغلاق',
+    readMore: 'اقرأ المزيد',
+    learnMore: 'تعلم المزيد',
+    startService: 'ابدأ الخدمة',
+    readMoreText: 'اقرأ المزيد',
+    learnMoreText: 'تعلم المزيد',
+    startServiceText: 'ابدأ الخدمة',
+    visuallyHiddenLoading: 'جاري التحميل...',
+    ariaLabelClose: 'إغلاق',
+    // Navigation and UI
+    home: 'الرئيسية',
+    about: 'حولنا',
+    contact: 'اتصل بنا',
+    services: 'الخدمات',
+    solutions: 'الحلول',
+    industries: 'الصناعات',
+    news: 'الأخبار',
+    blogs: 'المدونات',
+    careers: 'الوظائف',
+    // Theme related
+    darkTheme: 'الوضع الداكن',
+    lightTheme: 'الوضع الفاتح',
+    theme: 'الوضع',
+    // Modal and Dialog
+    modalClose: 'إغلاق',
+    modalBackdrop: 'خلفية',
+    // File upload
+    fileTypeError: 'نوع الملف غير مسموح به',
+    cvRequired: 'السيرة الذاتية مطلوبة',
+    letterRequired: 'خطاب التدريب مطلوب',
+    // Validation messages
+    validationError: 'خطأ في التحقق',
+    termsRequired: 'الشروط والأحكام مطلوبة',
+    // Experience and education
+    pleaseSelectExperience: 'يرجى اختيار الخبرة',
+    experience: 'الخبرة',
+    graduationYear: 'سنة التخرج',
+    yearsOfExperience: 'سنوات الخبرة',
+    // Fallback content
+    businessCriticalNetworkTitle: 'شبكة الأعمال الحرجة من stc',
+    businessCriticalNetworkDescription: 'يبدأ هنا الجيل القادم من الاتصالات للقطاعات الحيوية.',
+    forunByStcTitle: 'فورن من stc',
+    forunByStcDescription: 'إشعار. تنسيق. تحكم.',
+    eventManagementPlatformTitle: 'منصة إدارة الأحداث EMP',
+    eventManagementPlatformDescription: 'نظرة شاملة. تحكم كامل.',
+    tetraTitle: 'تترا',
+    tetraDescription: 'شفافية. أمان. دقة.',
+    industriesTitle: 'الصناعات',
+    industriesDescription: 'ندعم كل قطاع يحتاج إلى استجابة سريعة، واتصال آمن، وعمليات متواصلة.',
+    faqDescription: 'إجابات أسئلتك هنا.',
+    instantResponseTitle: 'استجابة فورية. عمليات آمنة. تقنيات ذكية.',
+    instantResponseDescription: 'في المتخصص من stc، نقدم حلول اتصالات متقدمة للعمليات الحرجة مدعومة بأحدث تقنيات الذكاء الاصطناعي وإنترنت الأشياء.',
   },
 };
 

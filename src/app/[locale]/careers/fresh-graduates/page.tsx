@@ -7,6 +7,7 @@ import { useFreshGraduatesContent } from '@/lib/hooks/useFreshGraduatesContent';
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
+import PageMetadata from '@/components/PageMetadata';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -87,7 +88,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
     };
 
     script.onerror = () => {
-      console.error('Failed to load reCAPTCHA script');
+              console.error(t.failedToLoad);
       // Continue without reCAPTCHA
     };
 
@@ -614,11 +615,19 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
   // Show loading state while content is being fetched
   if (contentLoading || !freshGraduatesData) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '50vh' }}>
-        <div className="spinner-border text-primary" role="status">
-          <span className="visually-hidden">{t.loading}</span>
+      <>
+        <PageMetadata pageKey="fresh-graduates" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingFreshGraduatesContent}</p>
+          </div>
         </div>
       </div>
+      </>
     );
   }
 
@@ -626,6 +635,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
 
   return (
     <>
+      <PageMetadata pageKey="fresh-graduates" locale={locale} />
       {/* Inner Banner */}
       <section className="career-inner-section">
         <div className="container-fluid px-7">

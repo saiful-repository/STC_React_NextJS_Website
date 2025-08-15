@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { useFooterContent } from '@/lib/hooks/useFooterContent';
 
 interface FooterProps {
@@ -11,6 +12,7 @@ interface FooterProps {
 export default function Footer({ locale }: FooterProps) {
   const [isClient, setIsClient] = useState(false);
   const { footerData, loading, error } = useFooterContent(locale);
+  const t = getTranslations(locale);
 
   useEffect(() => {
     setIsClient(true);
@@ -52,15 +54,17 @@ export default function Footer({ locale }: FooterProps) {
     }
   }, []);
 
-  // Show loading state or fallback to static content if data is not available
-  if (loading && !footerData) {
+  // Show loading state if data is not available
+  if (loading || !footerData) {
     return (
       <footer>
         <div className="top-footer">
           <div className="container-fluid px-5">
             <div className="row">
               <div className="col-12 text-center">
-                <p>Loading footer content...</p>
+                <div className="spinner-border text-primary" role="status">
+                  <span className="visually-hidden">{t.loading}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -69,88 +73,8 @@ export default function Footer({ locale }: FooterProps) {
     );
   }
 
-  // Use API data if available, otherwise fallback to static content
-  const data = footerData || {
-    pages: {
-      heading: "Pages",
-      data: [
-        { title: "Home", link: `/${locale}` },
-        { title: "Our Solutions", link: `/${locale}/solutions` },
-        { title: "Industries", link: `/${locale}/industries` },
-        { title: "STC Group website", link: "https://www.stc.com/content/stcgroupwebsite/sa/ar/who-we-are.html" }
-      ]
-    },
-    aboutUs: {
-      heading: "About Us",
-      data: [
-        { title: "About Specialized", link: `/${locale}/about` },
-        { title: "Careers", link: `/${locale}/careers` }
-      ]
-    },
-    ourSolutions: {
-      heading: "Our Solutions",
-      data: [
-        { title: "Forun by stc", link: `/${locale}/solutions/forun` },
-        { title: "TETRA", link: `/${locale}/solutions/tetra` },
-        { title: "Event Management Platform", link: `/${locale}/solutions/event-management-platform` },
-        { title: "Business Critical Network by STC", link: `/${locale}/solutions/business-critical-network` },
-        { title: "Push-to-Talk over Satellite", link: `/${locale}/solutions/push-to-talk-over-satellite` }
-      ]
-    },
-    industries: {
-      heading: "Industries",
-      data: [
-        { title: "Public Sector", link: `/${locale}/industries/public-sector` },
-        { title: "Oil and Gas", link: `/${locale}/industries/oil-and-gas` },
-        { title: "Event Management", link: `/${locale}/industries/event-management` },
-        { title: "Public Services", link: `/${locale}/industries/public-services` },
-        { title: "Retail", link: `/${locale}/industries/retail` },
-        { title: "Financial and Banking Services", link: `/${locale}/industries/financial-and-banking-services` },
-        { title: "Tourism", link: `/${locale}/industries/tourism` },
-        { title: "Real Estate", link: `/${locale}/industries/real-estate` },
-        { title: "Defense", link: `/${locale}/industries/defense` },
-        { title: "Hajj", link: `/${locale}/industries/hajj` },
-        { title: "Healthcare", link: `/${locale}/industries/healthcare` },
-        { title: "Transportation", link: `/${locale}/industries/transportation-and-logistics` },
-        { title: "Public Safety", link: `/${locale}/industries/public-safety` },
-        { title: "Entertainment", link: `/${locale}/industries/entertainment` },
-        { title: "The industrial", link: `/${locale}/industries/industrial` }
-      ]
-    },
-    mediaCenter: {
-      heading: "Media Center",
-      data: [
-        { title: "Blogs", link: `/${locale}/blogs` },
-        { title: "News", link: `/${locale}/news` }
-      ]
-    },
-    legal: {
-      heading: "Legal",
-      data: [
-        { title: "Terms and Conditions", link: `/${locale}/terms-and-conditions` },
-        { title: "Privacy Policy", link: `/${locale}/privacy-policy` }
-      ]
-    },
-    contactInfo: {
-      title: "Ready to take your next step?",
-      ourPlatform: {
-        heading: "Our Platforms",
-        data: [
-          { title: "X", icon: "/assets/img/x.png", link: "https://x.com/specialized_stc?s=11&t=JbkBJNQC0oT24DWywnAaFQ" },
-          { title: "LinkedIn", icon: "/assets/img/linkedin.png", link: "https://www.linkedin.com/company/specialized-by-stc/" },
-          { title: "Youtube", icon: "/assets/img/youtube.png", link: "https://www.youtube.com/c/specialized_bystc" }
-        ]
-      },
-      contactUs: {
-        heading: "Contact Us",
-        data: [
-          { title: "Unified number 909", icon: "/assets/img/call.png" },
-          { title: "info@stcsc.sa", icon: "/assets/img/email.png" },
-          { title: "King Abdulaziz Telecom Complex, stc Building No. 1", icon: "/assets/img/build.png" }
-        ]
-      }
-    }
-  };
+  // Use API data
+  const data = footerData;
 
   return (
     <footer>
@@ -270,12 +194,14 @@ export default function Footer({ locale }: FooterProps) {
           <div className="row align-items-center">
             <div className="col-md-6">
               <div className="copyright">
-                <p>© All rights reserved to Specialized by stc 2025</p>
+                <p>{data.copyRightText}</p>
               </div>
             </div>
             <div className="col-md-6">
               <div className="logo-footer">
-                <img src="/assets/img/Logo-light.png" className="img-fluid" alt="Logo" />
+                {data.lightLogo && (
+                  <img src={data.lightLogo} className="img-fluid" alt="Logo" />
+                )}
               </div>
             </div>
           </div>

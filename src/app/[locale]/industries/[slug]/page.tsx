@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay, Navigation, EffectFade } from 'swiper/modules';
 import 'swiper/css';
@@ -22,15 +23,17 @@ interface IndustryPageProps {
 export default function IndustryPage({ params }: IndustryPageProps) {
   const { locale, slug } = React.use(params);
   const { data, loading, error } = useIndustryDetails(slug, locale);
+  const t = getTranslations(locale);
 
   if (loading) {
     return (
-      <div className="container-fluid px-5 py-5">
+      <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
-          <div className="col-lg-6 text-center">
+          <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
+            <p className="mt-3">{t.loadingIndustryDetails}</p>
           </div>
         </div>
       </div>
@@ -47,7 +50,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
         <div className="row justify-content-center">
           <div className="col-lg-6 text-center">
             <div className="alert alert-danger" role="alert">
-              {error || 'Failed to load industry details'}
+              {error || t.failedToLoadIndustryDetails}
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import AOSInitializer from '@/components/AOSInitializer';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
@@ -18,6 +19,7 @@ interface AboutPageProps {
 export default function AboutPage({ params }: AboutPageProps) {
   const { locale } = React.use(params);
   const { data: aboutData, loading, error } = useAboutContent(locale);
+  const t = getTranslations(locale);
 
   useEffect(() => {
     // Read More Functionality for Leader Description
@@ -141,7 +143,7 @@ export default function AboutPage({ params }: AboutPageProps) {
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
-            <p className="mt-3">Loading about content...</p>
+            <p className="mt-3">{t.loadingAboutContent}</p>
           </div>
         </div>
       </div>
@@ -155,8 +157,8 @@ export default function AboutPage({ params }: AboutPageProps) {
         <div className="row justify-content-center">
           <div className="col-12 text-center">
             <div className="alert alert-danger" role="alert">
-              <h4>Error Loading Content</h4>
-              <p>{error || 'Failed to load about content. Please try again later.'}</p>
+              <h4>{t.errorLoadingAboutContent}</h4>
+              <p>{error || t.failedToLoadAboutContent}</p>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { getTranslations } from '@/lib/translations';
 
 interface Option {
   name: string;
@@ -16,6 +17,7 @@ interface CustomDropdownProps {
   required?: boolean;
   disabled?: boolean;
   loading?: boolean;
+  locale?: string;
 }
 
 export const CustomDropdown: React.FC<CustomDropdownProps> = ({
@@ -28,7 +30,9 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   required = false,
   disabled = false,
   loading = false,
+  locale = 'en'
 }) => {
+  const t = getTranslations(locale);
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [isMounted, setIsMounted] = useState(false);
@@ -236,7 +240,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
                     className="fas fa-spinner fa-spin"
                     style={{ marginRight: '8px' }}
                   ></i>
-                  Loading...
+                  {t.loading}
                 </div>
               ) : filteredOptions.length > 0 ? (
                 filteredOptions.map((option, index) => (
@@ -271,7 +275,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
                     fontStyle: 'italic',
                   }}
                 >
-                  No results found
+                  {t.noContentAvailable}
                 </div>
               )}
             </div>
@@ -286,7 +290,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
           required={required} 
         />
       </div>
-      <div className="invalid-feedback">Please select your {label.toLowerCase()}</div>
+      <div className="invalid-feedback">{t.pleaseSelectCity}</div>
     </div>
   );
 }; 

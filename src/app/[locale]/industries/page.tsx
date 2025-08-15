@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { useIndustryContent } from '@/lib/hooks/useIndustryContent';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
@@ -17,15 +18,17 @@ interface IndustriesPageProps {
 export default function IndustriesPage({ params }: IndustriesPageProps) {
   const { locale } = React.use(params);
   const { data, loading, error } = useIndustryContent(locale);
+  const t = getTranslations(locale);
 
   if (loading) {
     return (
-      <div className="container-fluid px-5 py-5">
+      <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
-          <div className="col-lg-6 text-center">
+          <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
+            <p className="mt-3">{t.loadingIndustriesContent}</p>
           </div>
         </div>
       </div>
@@ -38,7 +41,7 @@ export default function IndustriesPage({ params }: IndustriesPageProps) {
         <div className="row justify-content-center">
           <div className="col-lg-6 text-center">
             <div className="alert alert-danger" role="alert">
-              {error || 'Failed to load industry content'}
+              {error || t.failedToLoadIndustryContent}
             </div>
           </div>
         </div>

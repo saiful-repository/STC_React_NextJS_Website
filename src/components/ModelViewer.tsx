@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { getTranslations } from '@/lib/translations';
 import { getProxiedUrl } from '@/lib/utils';
 import styles from './ModelViewer.module.css';
 
@@ -10,6 +11,7 @@ interface ModelViewerProps {
   className?: string;
   style?: React.CSSProperties;
   cameraOrbit?: string;
+  locale?: string;
 }
 
 const ModelViewer: React.FC<ModelViewerProps> = ({ 
@@ -17,10 +19,12 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
   alt, 
   className = '', 
   style = {},
-  cameraOrbit
+  cameraOrbit,
+  locale = 'en'
 }) => {
   const modelViewerRef = useRef<HTMLDivElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const t = getTranslations(locale);
 
   useEffect(() => {
     // Check if model-viewer is already defined
@@ -71,7 +75,7 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
           className={`${styles.modelViewerPlaceholder} ${className}`}
           style={defaultStyle}
         >
-          Loading 3D Model...
+          {t.loading}
         </div>
       )}
     </>

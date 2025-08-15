@@ -61,6 +61,9 @@ export interface FooterApiResponse {
   mediaCenter: FooterSection;
   legal: FooterSection;
   contactInfo: FooterContactInfo;
+  lightLogo: string;
+  darkLogo: string;
+  copyRightText: string;
 }
 ```
 
@@ -162,10 +165,10 @@ The footer component now:
 
 - Uses the `useFooterContent` hook to fetch dynamic data
 - Displays a loading state while fetching data
-- Falls back to static content if API fails
-- Renders dynamic content from the API response
+- Renders dynamic content from the API response (no static fallbacks)
 - Handles both internal and external links appropriately
 - Supports both English and Arabic languages
+- Uses dynamic logo and copyright text from API
 
 ## Features
 
@@ -181,15 +184,19 @@ The footer component now:
 - **Social Platforms**: X, LinkedIn, YouTube with dynamic icons and links
 - **Contact Details**: Phone, Email, Address with proper formatting
 
+### Bottom Footer
+- **Copyright Text**: Dynamic copyright text from API
+- **Logo**: Dynamic light logo from API (dark logo available for future use)
+
 ### Language Support
 - Supports both English (`en`) and Arabic (`ar`) locales
 - Automatically fetches content based on the current locale
 - Maintains proper link structure for each language
 
 ### Error Handling
-- Graceful fallback to static content if API fails
 - Loading state while fetching data
 - Error logging for debugging
+- No static fallbacks - relies entirely on API data
 
 ### Link Handling
 - Internal links use Next.js `Link` component

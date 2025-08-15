@@ -2,9 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 import { useBlogContent } from '@/lib/hooks/useBlogContent';
 
 // Import Swiper styles
@@ -21,41 +23,49 @@ interface BlogPageProps {
 export default function BlogPage({ params }: BlogPageProps) {
   const { locale } = React.use(params);
   const { data: blogData, loading, error } = useBlogContent(locale);
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
-      <div className="container-fluid px-7 py-5">
+      <>
+        <PageMetadata pageKey="blogs" locale={locale} />
+        <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
               <span className="visually-hidden">Loading...</span>
             </div>
-            <p className="mt-3">Loading blog content...</p>
+            <p className="mt-3">{t.loadingBlogsContent}</p>
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   // Show error state
   if (error || !blogData) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="row justify-content-center">
-          <div className="col-12 text-center">
-            <div className="alert alert-danger" role="alert">
-              <h4>Error Loading Content</h4>
-              <p>{error || 'Failed to load blog content. Please try again later.'}</p>
+      <>
+        <PageMetadata pageKey="blogs" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="row justify-content-center">
+            <div className="col-12 text-center">
+              <div className="alert alert-danger" role="alert">
+                <h4>{t.errorLoadingBlogContent}</h4>
+                <p>{error || t.failedToLoadBlogContent}</p>
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <PageMetadata pageKey="blogs" locale={locale} />
       <section className="blog-section">
         <div className="container">
           <div className="last-post-added" data-aos="fade-up">

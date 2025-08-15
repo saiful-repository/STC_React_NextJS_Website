@@ -143,7 +143,7 @@ export default function ContactForm({
     };
 
     script.onerror = () => {
-      console.error('Failed to load reCAPTCHA script');
+              console.error(t.failedToLoad);
       // Continue without reCAPTCHA
     };
 
@@ -580,7 +580,7 @@ export default function ContactForm({
               <div ref={recaptchaRef} id="recaptcha-container-contact"></div>
             ) : (
               <div className="text-muted">
-                <small>Loading security verification...</small>
+                <small>{t.loading}</small>
               </div>
             )}
           </div>

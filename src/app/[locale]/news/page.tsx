@@ -2,9 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
+import PageMetadata from '@/components/PageMetadata';
 import { useNewsContent } from '@/lib/hooks/useNewsContent';
 
 // Import Swiper styles
@@ -21,36 +23,45 @@ interface NewsPageProps {
 export default function NewsPage({ params }: NewsPageProps) {
   const { locale } = React.use(params);
   const { data: newsData, loading, error } = useNewsContent(locale);
-
-
+  const t = getTranslations(locale);
 
   // Show loading state
   if (loading) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="text-center">
-          <div className="spinner-border" role="status">
-            <span className="visually-hidden">Loading...</span>
+      <>
+        <PageMetadata pageKey="news" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+        <div className="row justify-content-center">
+          <div className="col-12 text-center">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-3">{t.loadingNewsContent}</p>
           </div>
         </div>
       </div>
+      </>
     );
   }
 
   // Show error state
   if (error || !newsData) {
     return (
-      <div className="container-fluid px-7 py-5">
-        <div className="text-center">
-          <h3>Error loading news content</h3>
-          <p>{error || 'Failed to load news data'}</p>
+      <>
+        <PageMetadata pageKey="news" locale={locale} />
+        <div className="container-fluid px-7 py-5">
+          <div className="text-center">
+            <h3>{t.errorLoadingNewsContent}</h3>
+            <p>{error || t.failedToLoadNewsData}</p>
+          </div>
         </div>
-      </div>
+      </>
     );
   }
 
   return (
     <>
+      <PageMetadata pageKey="news" locale={locale} />
       <section className="blog-section news-section">
         <div className="container-fluid p-0">
           <div className="row">
@@ -135,7 +146,7 @@ export default function NewsPage({ params }: NewsPageProps) {
                 <SwiperSlide>
                   <div className="post-content">
                     <div className="text-center py-5">
-                      <p>{locale === 'ar' ? 'لا توجد أخبار متاحة حالياً' : 'No news available at the moment'}</p>
+                      <p>{t.noNewsAvailable}</p>
                     </div>
                   </div>
                 </SwiperSlide>
