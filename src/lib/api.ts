@@ -68,7 +68,10 @@ export interface PartnerContent {
 
 export interface ContactSection {
   contactDescription: string;
-  contactInfo: string;
+  contactInfo: Array<{
+    title: string;
+    icon: string;
+  }>;
   image: string;
   city: string[];
   requiredService: string[];
@@ -81,7 +84,10 @@ export interface ContactSection {
 
 export interface ContactPage {
   contactDescription: string;
-  contactInfo: string | null;
+  contactInfo: Array<{
+    title: string;
+    icon: string;
+  }> | null;
   image: string;
   city: string[];
   requiredService: string[];

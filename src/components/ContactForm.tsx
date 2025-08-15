@@ -95,13 +95,7 @@ export default function ContactForm({
     requestType: ['General Inquiry', 'Suggestions', 'Complaint', 'Other']
   };
 
-  // Helper function to fix image paths in HTML content
-  const fixImagePaths = (htmlContent: string | null | undefined): string => {
-    if (!htmlContent || typeof htmlContent !== 'string') {
-      return '';
-    }
-    return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
-  };
+
   
   // Load reCAPTCHA script and initialize - EXACT SAME AS FreshGraduatesPage
   useEffect(() => {
@@ -659,8 +653,23 @@ export default function ContactForm({
                     </>
                   )}
                   <div className="contact-info">
-                    {contactData?.contactInfo ? (
-                      <div dangerouslySetInnerHTML={{ __html: fixImagePaths(contactData.contactInfo) }} />
+                    {contactData?.contactInfo && contactData.contactInfo.length > 0 ? (
+                      <ul className="list-unstyled d-flex flex-column gap-2">
+                        {contactData.contactInfo.map((info, index) => (
+                          <li key={index} className="d-flex align-items-center gap-3">
+                            <div className="icon">
+                              <img src={info.icon} alt={info.title} />
+                            </div>
+                            {info.title.includes('@') ? (
+                              <a href={`mailto:${info.title}`}>{info.title}</a>
+                            ) : info.title.includes('909') ? (
+                              <a href="#">{info.title}</a>
+                            ) : (
+                              <p>{info.title}</p>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
                     ) : (
                       <ul className="list-unstyled d-flex flex-column gap-2">
                         <li className="d-flex align-items-center gap-2">
