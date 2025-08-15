@@ -32,6 +32,17 @@ export default function Header({ locale }: HeaderProps) {
   // Fetch header content from API
   const { data: headerData, loading: headerLoading, error: headerError } = useHeaderContent(locale);
 
+  // Helper function to get the appropriate logo based on theme
+  const getLogoByTheme = () => {
+    if (theme === 'light-theme') {
+      // For light theme, use darkLogo from API or fallback to static dark logo
+      return headerData?.darkLogo || "/assets/img/logo-dark.png";
+    } else {
+      // For dark theme, use lightLogo from API or fallback to static light logo
+      return headerData?.lightLogo || "/assets/img/Logo-light.png";
+    }
+  };
+
   useEffect(() => {
     setMounted(true);
     
@@ -113,7 +124,7 @@ export default function Header({ locale }: HeaderProps) {
           <div className="row">
             <div className="col-8 right-side align-items-center d-flex gap-4">
               <Link href={`/${locale}`} className="logo-container text-center">
-                <img className="img-fluid" src={headerData?.lightLogo || "/assets/img/Logo-light.png"} alt="logo" />
+                <img className="img-fluid" src={getLogoByTheme()} alt="logo" />
               </Link>
               
               <div className="navigation-container">
@@ -231,7 +242,7 @@ export default function Header({ locale }: HeaderProps) {
             <Link href={`/${locale}`} className="logo-container text-center">
               <img 
                 className="img-fluid" 
-                src={headerData?.lightLogo || "/assets/img/Logo-light.png"} 
+                src={getLogoByTheme()} 
                 alt="logo" 
               />
             </Link>
@@ -531,7 +542,7 @@ export default function Header({ locale }: HeaderProps) {
         <div className={`mobile-menu ${isMobileMenuOpen ? 'active' : ''}`}>
           <div className="mobile-menu-header">
             <div className="logo-container">
-              <img src={headerData?.lightLogo || "/assets/img/Logo-light.png"} alt="logo" />
+              <img src={getLogoByTheme()} alt="logo" />
             </div>
           <button className="close-menu" onClick={toggleMobileMenu}>
             <i className="fas fa-times"></i>

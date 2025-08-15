@@ -6872,3 +6872,14 @@ section.solutions-features-section {
   font-weight: bold !important;
   color: inherit !important;
 }
+body.light-theme .inner-banner-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/industries/industry-map.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: brightness(0.1);
+  z-index: -1;
+}
