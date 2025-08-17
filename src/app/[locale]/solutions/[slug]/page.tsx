@@ -292,13 +292,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
           <div className="row">
             <div className="col-lg-6">
               <div className="title">
-                <h2>{solutionDetails.sectorWeServe.heading}</h2>
-                <p>
-                  {locale === 'ar' 
-                    ? 'نوفر حلولاً متكاملة تدعم القطاعات الحيوية المختلفة، معززة بتقنيات ذكية واتصالات آمنة لتلبية الاحتياجات التشغيلية اليومية والمهام الميدانية، مما يضمن كفاءة أعلى وتواصلاً سلساً عبر جميع البيئات التشغيلية.'
-                    : 'We provide integrated solutions that support various vital sectors, enhanced with smart technologies and secure communications to meet daily operational needs and field tasks, ensuring higher efficiency and seamless communication across all operational environments.'
-                  }
-                </p>
+                <div dangerouslySetInnerHTML={{ __html: solutionDetails.sectorWeServe.heading }} />
               </div>
             </div>
           </div>
