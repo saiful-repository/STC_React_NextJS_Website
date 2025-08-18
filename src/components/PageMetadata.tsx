@@ -25,7 +25,7 @@ export default function PageMetadata({ pageKey, locale, dynamicData }: PageMetad
         ogDescription: dynamicData.description ? 
           dynamicData.description.replace(/<[^>]*>/g, '').substring(0, 160) : 
           `Explore ${dynamicData.title || pageKey} solutions and services from STC.`,
-        ogImage: dynamicData.bannerImage || "/assets/img/Logo-light.png",
+        ogImage: dynamicData.bannerImage || "/assets/img/logo-dark.png",
         canonical: `/${locale}/industries/${pageKey.replace('industry-', '')}`
       };
     }

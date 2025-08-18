@@ -25,7 +25,7 @@ export const pageMetadata: Record<string, LocaleMetadata> = {
       keywords: "STC, communication solutions, defense, military, critical operations, Business Critical Network, Forun, TETRA, Event Management Platform, specialized communications",
       ogTitle: "Specialized by STC - Critical Communication Solutions",
       ogDescription: "Advanced communication solutions for defense and critical operations. Discover STC's specialized technologies.",
-      ogImage: "/assets/img/Logo-light.png",
+      ogImage: "/assets/img/logo-dark.png",
       canonical: "/en"
     },
     ar: {
@@ -34,7 +34,7 @@ export const pageMetadata: Record<string, LocaleMetadata> = {
       keywords: "stc, حلول الاتصالات, الدفاع, العسكرية, العمليات الحرجة, شبكة الأعمال الحرجة, فوراً, تترا, منصة إدارة الأحداث, الاتصالات المتخصصة",
       ogTitle: "متخصصون من stc - حلول الاتصالات الحرجة",
       ogDescription: "حلول اتصالات متقدمة للدفاع والعمليات الحرجة. اكتشف تقنيات stc المتخصصة.",
-      ogImage: "/assets/img/Logo-light.png",
+      ogImage: "/assets/img/logo-dark.png",
       canonical: "/ar"
     }
   },
