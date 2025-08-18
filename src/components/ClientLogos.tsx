@@ -65,8 +65,8 @@ export default function ClientLogos({
       <section className="client-logos-section">
         <div className="container-fluid">
           <div className="section-header text-center" data-aos="fade-up">
-            <h2 className="section-title">{title}</h2>
-            <p className="section-subtitle">{t.loading}</p>
+            <div dangerouslySetInnerHTML={{ __html: partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+            </div>
           </div>
           <div className="logos-container" data-aos="fade-up">
             <div className="text-center">
@@ -84,8 +84,8 @@ export default function ClientLogos({
       <section className="client-logos-section">
         <div className="container-fluid">
           <div className="section-header text-center" data-aos="fade-up">
-            <h2 className="section-title">{title}</h2>
-            <p className="section-subtitle">{subtitle || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability."}</p>
+            <div dangerouslySetInnerHTML={{ __html: partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+            </div>
           </div>
           <div className="logos-container" data-aos="fade-up">
             <div className="text-center">
@@ -110,10 +110,8 @@ export default function ClientLogos({
     <section className="client-logos-section">
       <div className="container-fluid">
         <div className="section-header text-center" data-aos="fade-up">
-          <h2 className="section-title">{title}</h2>
-          <p className="section-subtitle" 
-             dangerouslySetInnerHTML={{ __html: partnerData.partnerLogo.description || subtitle || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
-          </p>
+          <div dangerouslySetInnerHTML={{ __html: partnerData.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+          </div>
         </div>
         <div className="logos-container" data-aos="fade-up">
           {/* Top Row - Sliding Left to Right */}
