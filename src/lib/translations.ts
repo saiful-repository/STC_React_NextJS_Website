@@ -158,6 +158,7 @@ export interface Translations {
   close: string;
   readMore: string;
   learnMore: string;
+  showLess: string;
   startService: string;
   readMoreText: string;
   learnMoreText: string;
@@ -370,6 +371,7 @@ export const translations: Record<string, Translations> = {
     close: 'Close',
     readMore: 'Read More',
     learnMore: 'Learn More',
+    showLess: 'Show Less',
     startService: 'Start Service',
     readMoreText: 'Read More',
     learnMoreText: 'Learn More',
@@ -580,6 +582,7 @@ export const translations: Record<string, Translations> = {
     close: 'إغلاق',
     readMore: 'اقرأ المزيد',
     learnMore: 'تعلم المزيد',
+    showLess: 'عرض أقل',
     startService: 'ابدأ الخدمة',
     readMoreText: 'اقرأ المزيد',
     learnMoreText: 'تعلم المزيد',

@@ -96,6 +96,7 @@ body.light-theme footer {
   border-color: rgba(255, 255, 255, 0.15);
   background-color: #fff;
 }
+
 body.light-theme footer .last-col p,
 body.light-theme footer a,
 body.light-theme footer h3,
@@ -125,7 +126,7 @@ body.light-theme header .screen .text-wrapper-2{color: #000;}
 
 
 body.light-theme header .screen .menu-item .child-links a:hover {color: #fff;}
-.mobile-menu {background-color: #fff;}
+body.light-theme .mobile-menu {background-color: #fff;}
 
 body.light-theme  .mobile-dropdown {
   border-bottom: 1px solid rgb(0 0 0 / 36%);
@@ -282,6 +283,14 @@ body.light-theme section.blog-section.news-section .last-post-added .date {
   }
 }
 @media (max-width: 767px) {
+  body.light-theme  .leader-text h3,
+body.light-theme  .leader-text h4,
+body.light-theme  .leader-text p{
+  color: #000;
+}
+body.light-theme .read-more:hover{
+  color: #FF385E;
+}
   body.light-theme footer .first-col .col {
       border-bottom: 1px solid rgb(0 0 0 / 24%);
   }

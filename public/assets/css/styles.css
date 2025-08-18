@@ -637,6 +637,10 @@ header.sticky a.link-default {
 }
 
 @media (max-width: 767px) {
+  footer .last-col ul.list-unstyled,
+  .contact-section ul.list-unstyled {
+    padding: 0!important;
+  }
   .features-navigation {
     justify-content: center!important;
 }
@@ -6754,7 +6758,7 @@ section.solutions-features-section {
   }
   .team-action,
   .team-info {
-    width: 100%;
+    width: 100%!important;
   }
   .solutions-banner {
     display: none;

@@ -23,14 +23,6 @@
   width: 102px;
 }
 
-/* Vision section Arabic layout */
-.vision-section .box > .row {
-  flex-flow: row;
-}
-
-.values-words {
-  text-align: center;
-}
 
 /* Contact form Arabic layout */
 .contact-section .form-box input[type="checkbox"] {
@@ -63,6 +55,10 @@ img.stc-word4 {
   top: 3rem;
   right: -10rem;
   left: auto;
+}
+[dir="rtl"] .vision-section .box .vision-counter-item-number {
+  direction: ltr;
+  justify-content: flex-end;
 }
 
 /* Slider navigation for Arabic */
@@ -235,11 +231,7 @@ header .dropdown-menu.large-dropdown {
   }
 }
 
-@media (max-width: 991px) {
-  .vision-section .box > .row {
-    flex-flow: row;
-  }
-}
+
 
 @media (max-width: 767px) {
   .our-team-section .leader-content .title {

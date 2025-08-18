@@ -653,10 +653,10 @@ export default function Header({ locale }: HeaderProps) {
             </div>
             <div className={`footer-content ${isFooterCollapsed ? 'collapsed' : ''}`}>
               <div className="right-side d-flex align-items-center gap-2">
-                <p className="theme-text">Light Mode</p>
+                <p className="theme-text">{theme === 'light-theme' ? 'Light Mode' : 'Dark Mode'}</p>
                 <div className="theme-switch">
-                  <img src="/assets/img/dropdown/theme-light.png" alt="theme" width="50" className="theme-dark" />
-                  <img src="/assets/img/dropdown/theme-dark.png" alt="theme" width="50" className="theme-light" />
+                  <img src="/assets/img/dropdown/theme-light.png" alt="theme" width="50" className="theme-dark" onClick={toggleTheme} style={{ cursor: 'pointer' }} />
+                  <img src="/assets/img/dropdown/theme-dark.png" alt="theme" width="50" className="theme-light" onClick={toggleTheme} style={{ cursor: 'pointer' }} />
                 </div>
               </div>
               <div className="left-side d-flex align-items-center gap-2">

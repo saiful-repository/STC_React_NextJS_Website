@@ -31,11 +31,11 @@ export default function AboutPage({ params }: AboutPageProps) {
       if (isExpanded) {
         description?.classList.remove('expanded');
         button.classList.remove('active');
-        button.innerHTML = 'Learn more <i class="fa-solid fa-chevron-down"></i>';
+        button.innerHTML = `${t.learnMore} <i class="fa-solid fa-chevron-down"></i>`;
       } else {
         description?.classList.add('expanded');
         button.classList.add('active');
-        button.innerHTML = 'Show less <i class="fa-solid fa-chevron-up"></i>';
+        button.innerHTML = `${t.showLess} <i class="fa-solid fa-chevron-up"></i>`;
       }
     };
 
@@ -49,11 +49,11 @@ export default function AboutPage({ params }: AboutPageProps) {
       if (isExpanded) {
         description?.classList.remove('expanded');
         button.classList.remove('active');
-        button.innerHTML = 'Learn more <i class="fa-solid fa-chevron-down"></i>';
+        button.innerHTML = `${t.learnMore} <i class="fa-solid fa-chevron-down"></i>`;
       } else {
         description?.classList.add('expanded');
         button.classList.add('active');
-        button.innerHTML = 'Show less <i class="fa-solid fa-chevron-up"></i>';
+        button.innerHTML = `${t.showLess} <i class="fa-solid fa-chevron-up"></i>`;
       }
     };
 
@@ -214,7 +214,7 @@ export default function AboutPage({ params }: AboutPageProps) {
               <div className="leader-description">
                 <div dangerouslySetInnerHTML={{ __html: aboutData.leadership.description }} />
               </div>
-              <span className="read-more">Learn more <i className="fa-solid fa-chevron-down"></i></span>
+              <span className="read-more">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
             </div>
           </div>
         </div>
@@ -236,7 +236,7 @@ export default function AboutPage({ params }: AboutPageProps) {
                         <h4 className="team-position">{member.designation}</h4>
                       </div>
                       <div className="team-action">
-                        <span className="read-bio">Learn more <i className="fa-solid fa-chevron-down"></i></span>
+                        <span className="read-bio">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
                       </div>
                     </div>
                     <div className="team-description">
@@ -267,7 +267,7 @@ export default function AboutPage({ params }: AboutPageProps) {
                         <h4 className="team-position">{member.designation}</h4>
                       </div>
                       <div className="team-action">
-                        <span className="read-bio">Learn more <i className="fa-solid fa-chevron-down"></i></span>
+                        <span className="read-bio">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
                       </div>
                     </div>
                     <div className="team-description">
