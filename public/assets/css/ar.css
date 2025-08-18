@@ -72,18 +72,7 @@ img.stc-word4 {
   left: auto;
 }
 
-/* Solution layout for Arabic */
-.solution-row:nth-child(odd) .solution-image .box-image.box-img1 {
-  right: auto;
-  left: -4vw;
-  top: -4vw;
-}
 
-.solution-row:nth-child(odd) .solution-image .box-image.box-img3 {
-  right: auto;
-  left: -4vw;
-  top: -4vw;
-}
 
 /* Footer Arabic layout */
 .logo-footer {
