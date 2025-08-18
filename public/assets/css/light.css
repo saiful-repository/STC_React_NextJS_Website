@@ -19,6 +19,7 @@ body.light-theme header .container-fluid .row {
 body.light-theme header .expand-down-wrapper {
   background-color: #1C262E;
   color: #fff;
+  box-shadow: none;
 }
 body.light-theme header a.link-default ,
 body.light-theme header .text-wrapper {

@@ -39,7 +39,7 @@ export default function Header({ locale }: HeaderProps) {
       return headerData?.darkLogo || "/assets/img/logo-dark.png";
     } else {
       // For dark theme, use lightLogo from API or fallback to static light logo
-      return headerData?.lightLogo || "/assets/img/Logo-light.png";
+      return headerData?.lightLogo || "/assets/img/logo-light.png";
     }
   };
 
