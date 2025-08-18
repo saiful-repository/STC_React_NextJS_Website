@@ -356,7 +356,7 @@ export default function Header({ locale }: HeaderProps) {
                               className={`menu-item ${index === hoveredMenuItem ? 'active' : ''}`}
                               onMouseEnter={() => setHoveredMenuItem(index)}
                             >
-                              <Link href={`/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content-2' : 'content'}>
+                              <Link href={solution.readMoreLink || `/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content-2' : 'content'}>
                                 <div className="text-wrapper-3">{solution.title}</div>
                                 <p className="p">
                                   {solution.introduction}
@@ -411,7 +411,7 @@ export default function Header({ locale }: HeaderProps) {
                               className={`menu-item ${index === hoveredIndustryItem ? 'active' : ''}`}
                               onMouseEnter={() => setHoveredIndustryItem(index)}
                             >
-                              <Link href={`/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content' : 'content-2'}>
+                              <Link href={industry.readMoreLink || `/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content' : 'content-2'}>
                                 <div className="text-wrapper-3">{industry.title}</div>
                                 <p className="p">{industry.introduction}</p>
                               </Link>
@@ -594,7 +594,7 @@ export default function Header({ locale }: HeaderProps) {
                 {headerData?.solutionMenu?.dropdownMenu?.data?.map((solution, index) => (
                   <Link 
                     key={index}
-                    href={`/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
+                    href={solution.readMoreLink || `/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
                     className="mobile-dropdown-item" 
                     onClick={toggleMobileMenu}
                   >
@@ -618,7 +618,7 @@ export default function Header({ locale }: HeaderProps) {
                 {headerData?.industryMenu?.dropdownMenu?.data?.map((industry, index) => (
                   <Link 
                     key={index}
-                    href={`/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
+                    href={industry.readMoreLink || `/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
                     className="mobile-dropdown-item" 
                     onClick={toggleMobileMenu}
                   >

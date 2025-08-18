@@ -30,6 +30,7 @@ export interface HeaderSolutionItem {
   introduction: string;
   image: string;
   subTitle: string;
+  readMoreLink: string;
   contactUsLink: string;
   contactUsText: string;
 }
@@ -50,6 +51,7 @@ export interface HeaderIndustryItem {
   introduction: string;
   image: string;
   subTitle: string;
+  readMoreLink: string;
   contactUsLink: string;
   contactUsText: string;
 }
