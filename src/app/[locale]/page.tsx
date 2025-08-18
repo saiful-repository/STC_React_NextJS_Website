@@ -347,11 +347,13 @@ export default function HomePage({ params }: HomePageProps) {
                 </SwiperSlide>
               ))}
             </Swiper>
-            {/* Navigation Buttons */}
-            <div className="features-navigation">
-              <div className="swiper-button-next"></div>
-              <div className="swiper-button-prev"></div>
-            </div>
+            {/* Navigation Buttons - Only show if more than 4 solutions */}
+            {homeData?.solutions && homeData.solutions.length > 4 && (
+              <div className="features-navigation">
+                <div className="swiper-button-next"></div>
+                <div className="swiper-button-prev"></div>
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -2360,6 +2360,7 @@ footer {
   .last-col ul.list-unstyled {
     flex-flow: column;
     margin-bottom: 0;
+    padding: 0!important;
   }
 
   /* .footer-social ul {
@@ -3407,6 +3408,7 @@ img.stc-word4 {
   flex-flow: column;
   margin-bottom: 0;
   margin-top: 2rem;
+  padding: 0;
 }
 .contact-section ul.list-unstyled a {
   color: #fff;
@@ -4750,6 +4752,7 @@ input:-ms-input-placeholder {
   padding: 5rem 0;
   color: #fff;
 }
+.last-posts-section .slider-navigation {margin-top: 0;}
 .last-posts-section .title {
   display: flex;
   flex-direction: column;
