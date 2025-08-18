@@ -1,9 +1,3 @@
-/* Direction and text alignment for Arabic */
-[lang="ar"] .sectors-grid-center {
-  direction: ltr;
-  text-align: right;
-}
-
 /* Font Awesome icon direction for Arabic */
 [lang="ar"] .fa-chevron-left:before {
   content: "\f053";
