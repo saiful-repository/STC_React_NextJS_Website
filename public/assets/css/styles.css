@@ -5216,9 +5216,11 @@ input:-ms-input-placeholder {
   font-weight: 700;
   font-family: "STC Forward-Bold";
   margin-bottom: 1rem;
+  color: #fff;
 }
 .solution-banner .content-box p {
   font-size: 16px;
+  color: #fff;
   margin-bottom: 0;
 }
 .solution-banner .list-icon {

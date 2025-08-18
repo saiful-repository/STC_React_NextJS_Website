@@ -43,13 +43,13 @@ export default function HomePage({ params }: HomePageProps) {
   
   // Helper function to convert API link to Next.js link
   const convertApiLinkToNextLink = (apiLink: string): string => {
-    // Remove the locale prefix if it exists (e.g., /en/ -> /)
-    if (apiLink.startsWith(`/${locale}/`)) {
-      return apiLink.substring(locale.length + 2); // +2 for the slashes
-    }
-    // If it starts with just /en or /ar, remove it
+    // If the link already has a locale prefix, use it as is
     if (apiLink.startsWith('/en/') || apiLink.startsWith('/ar/')) {
-      return apiLink.substring(3); // Remove /en/ or /ar/
+      return apiLink;
+    }
+    // If the link doesn't have a locale prefix, add the current locale
+    if (apiLink.startsWith('/')) {
+      return `/${locale}${apiLink}`;
     }
     return apiLink;
   };
