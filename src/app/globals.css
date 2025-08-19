@@ -755,6 +755,65 @@ section.solution-banner .img-box img {
   height: 100%;
   object-fit: cover;
 }
+
+
+.terms-section-content.table-responsive table td,
+.terms-section-content.table-responsive table th,
+.terms-section-content p,
+.terms-section-content h2,
+.terms-section-content h3,
+.terms-section-content h4,
+.terms-section-content h5,
+.terms-section-content h6,
+.terms-section-content ul li,
+.terms-section-content ol li,
+.terms-section-content blockquote p,
+.career-inner-section .contact-section .contact-text p,
+.career-banner-section p,
+.career-info-section p,
+.blog-section .last-post-added .title,
+.blog-content-text h2,
+.blog-content-text p,
+.blog-content-text h3,
+.blog-content-text h4,
+.blog-content-text h5,
+.blog-content-text h6,
+.blog-content-text ul li,
+.blog-content-text ol li,
+.blog-content-text blockquote p,
+.industry-solutions .item ul li p,
+.industry-about p,
+.sectors-slider-section .title p,
+.solutions-devices-section .box-row ul li .box h4,
+.solution-inner-section .slider .owl-carousel .item .overlay h2,
+.services-solutions-section .hover-solution li .content-box p,
+.solution-banner .list-icon ul li h3,
+.solution-banner .list-icon ul li p,
+.solution-banner .content-box p,
+.solution-description p,
+.last-posts-section .title-post h3,
+.vision-section .box .vision-footer p,
+.vision-section .box .vision-counter-item-title p,
+.vision-section .box .vision-subtitle p,
+.team-description p,
+.contact-section p,
+.faq-answer p,
+.feature-content p {
+  text-align: justify;
+}
+.news-banner .title,
+.blog-section.news-section .last-post-added .title,
+.fact-content .box h3,
+.industry-fact .title-industry p,
+.inner-banner-section p,
+.solutions-features-section .nav-tabs-content ul li p,
+.solutions-banner-slider .slide p,
+.values-description,
+.center-circle p {
+  text-align: justify;
+  text-align-last: center;
+}
+.solution-image .box-image {display: none;}
 /* Responsive Styles */
 @media (max-width: 768px) {
   .main-slider .slide-title {
