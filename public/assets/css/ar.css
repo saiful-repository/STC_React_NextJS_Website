@@ -167,18 +167,6 @@ img.stc-word4 {
   text-align: right;
 }
 
-/* Industry solutions Arabic layout */
-.industry-solutions .item ul li .box {
-  text-align: right;
-}
-
-.industry-solutions .item {
-  direction: rtl;
-}
-
-.industry-solutions .item .content {
-  text-align: right;
-}
 
 header .screen .a-podcast-for-makers {
   text-align: right;

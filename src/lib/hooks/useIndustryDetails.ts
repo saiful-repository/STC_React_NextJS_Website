@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useApiRequest } from './useApiRequest';
 import { api } from '@/lib/api-config';
 import { IndustryDetailsApiResponse } from '@/types/industry-details';
 
@@ -9,33 +9,22 @@ interface UseIndustryDetailsReturn {
 }
 
 export const useIndustryDetails = (urlTitle: string, locale: string): UseIndustryDetailsReturn => {
-  const [data, setData] = useState<IndustryDetailsApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
+  const {
+    data,
+    loading,
+    error,
+  } = useApiRequest<IndustryDetailsApiResponse>(
+    ['industryDetails', urlTitle, locale],
+    async () => {
       if (!urlTitle) {
-        setLoading(false);
-        return;
+        throw new Error('URL title is required');
       }
-
-      try {
-        setLoading(true);
-        setError(null);
-        
-        const response = await api.getIndustryDetails(urlTitle, locale);
-        setData(response);
-      } catch (err) {
-        console.error('Error fetching industry details:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch industry details');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [urlTitle, locale]);
+      return api.getIndustryDetails(urlTitle, locale);
+    },
+    {
+      enabled: !!urlTitle, // Only run query if urlTitle exists
+    }
+  );
 
   return { data, loading, error };
 }; 

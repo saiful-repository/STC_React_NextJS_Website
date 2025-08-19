@@ -1,29 +1,24 @@
-import { useState, useEffect } from 'react';
+import { useApiRequest } from './useApiRequest';
 import { api } from '@/lib/api-config';
 import { NewsApiResponse } from '@/types/news';
 
 export const useNewsContent = (locale: string) => {
-  const [data, setData] = useState<NewsApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchNewsContent = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const newsData = await api.getNewsContent(locale);
-        setData(newsData);
-      } catch (err) {
-        console.error('Error fetching news content data:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch news content data');
-      } finally {
-        setLoading(false);
+  const {
+    data,
+    loading,
+    error,
+  } = useApiRequest<NewsApiResponse>(
+    ['newsContent', locale],
+    async () => {
+      if (!locale) {
+        throw new Error('Locale is required');
       }
-    };
-
-    fetchNewsContent();
-  }, [locale]);
+      return api.getNewsContent(locale);
+    },
+    {
+      enabled: !!locale, // Only run query if locale exists
+    }
+  );
 
   return { data, loading, error };
 }; 

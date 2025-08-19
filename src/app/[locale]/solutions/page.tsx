@@ -27,7 +27,7 @@ interface SolutionsPageProps {
 export default function SolutionsPage({ params }: SolutionsPageProps) {
   const { locale } = React.use(params);
   const swiperRef = useRef<SwiperRef | null>(null);
-  const { data: solutionsData, loading, error } = useSolutions(locale);
+  const { data: solutionsData, loading, error, refetch, isRefetching } = useSolutions(locale);
   const t = getTranslations(locale);
   
   // State for slide titles

@@ -26,6 +26,16 @@ export default function QueryProvider({ children }: QueryProviderProps) {
             refetchOnWindowFocus: false,
             // Refetch on reconnect
             refetchOnReconnect: true,
+            // Network mode to handle request cancellation better
+            networkMode: 'online',
+            // Better error handling
+            throwOnError: false,
+          },
+          mutations: {
+            // Retry failed mutations
+            retry: 1,
+            // Better error handling for mutations
+            throwOnError: false,
           },
         },
       })

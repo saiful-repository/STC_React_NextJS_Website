@@ -24,7 +24,7 @@ interface SolutionPageProps {
 
 export default function SolutionPage({ params }: SolutionPageProps) {
   const { locale, slug } = React.use(params);
-  const { data: solutionDetails, loading, error } = useSolutionDetails(slug, locale);
+  const { data: solutionDetails, loading, error, refetch, isRefetching } = useSolutionDetails(slug, locale);
   const t = getTranslations(locale);
 
   // Show loading state

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useApiRequest } from './useApiRequest';
 import { api } from '@/lib/api-config';
 import { NewsDetailsApiResponse } from '@/types/news-details';
 
@@ -9,33 +9,22 @@ interface UseNewsDetailsReturn {
 }
 
 export const useNewsDetails = (urlTitle: string, locale: string): UseNewsDetailsReturn => {
-  const [data, setData] = useState<NewsDetailsApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
+  const {
+    data,
+    loading,
+    error,
+  } = useApiRequest<NewsDetailsApiResponse>(
+    ['newsDetails', urlTitle, locale],
+    async () => {
       if (!urlTitle) {
-        setLoading(false);
-        return;
+        throw new Error('URL title is required');
       }
-
-      try {
-        setLoading(true);
-        setError(null);
-        
-        const response = await api.getNewsDetails(urlTitle, locale);
-        setData(response);
-      } catch (err) {
-        console.error('Error fetching news details:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch news details');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [urlTitle, locale]);
+      return api.getNewsDetails(urlTitle, locale);
+    },
+    {
+      enabled: !!urlTitle, // Only run query if urlTitle exists
+    }
+  );
 
   return { data, loading, error };
 }; 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useApiRequest } from './useApiRequest';
 import { api } from '@/lib/api-config';
 import { HeaderApiResponse } from '@/types/header';
 
@@ -9,43 +9,22 @@ interface UseHeaderContentReturn {
 }
 
 export function useHeaderContent(locale: string): UseHeaderContentReturn {
-  const [data, setData] = useState<HeaderApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const fetchHeaderContent = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        
-        const headerData = await api.getHeaderContent(locale);
-        
-        if (isMounted) {
-          setData(headerData);
-        }
-      } catch (err) {
-        if (isMounted) {
-          console.error('Error fetching header content:', err);
-          setError(err instanceof Error ? err.message : 'Failed to fetch header content');
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+  const {
+    data,
+    loading,
+    error,
+  } = useApiRequest<HeaderApiResponse>(
+    ['headerContent', locale],
+    async () => {
+      if (!locale) {
+        throw new Error('Locale is required');
       }
-    };
-
-    if (locale) {
-      fetchHeaderContent();
+      return api.getHeaderContent(locale);
+    },
+    {
+      enabled: !!locale, // Only run query if locale exists
     }
-
-    return () => {
-      isMounted = false;
-    };
-  }, [locale]);
+  );
 
   return { data, loading, error };
 } 

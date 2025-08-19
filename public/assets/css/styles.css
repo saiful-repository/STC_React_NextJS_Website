@@ -5101,7 +5101,7 @@ input:-ms-input-placeholder {
   gap: 1rem;
 }
 .industry-solutions .item ul li .box {
-  width: 70px;
+  width: 80px;
   height: 70px;
   background-color: #ff385e;
   display: flex;
@@ -5111,6 +5111,7 @@ input:-ms-input-placeholder {
   font-size: 16px;
   font-weight: 700;
   font-family: "STC Forward-Bold";
+  text-align: center;
 }
 .industry-solutions .item ul li p {
   margin-bottom: 0;

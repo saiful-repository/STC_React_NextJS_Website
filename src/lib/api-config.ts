@@ -10,6 +10,7 @@ import { NewsApiResponse } from '@/types/news';
 import { NewsDetailsApiResponse } from '@/types/news-details';
 import { HeaderApiResponse } from '@/types/header';
 import { FooterApiResponse } from '@/types/footer';
+import { handleApiError, logApiRequest, logApiResponse } from './api-utils';
 
 // API Configuration
 export const API_CONFIG = {
@@ -68,9 +69,6 @@ export const API_CONFIG = {
   TIMEOUT: 10000, // 10 seconds
 } as const;
 
-// Global request cache to prevent duplicate API calls
-const requestCache = new Map<string, Promise<any>>();
-
 // Helper function to build full API URL
 export const buildApiUrl = (endpoint: string, params?: Record<string, string>): string => {
   // For proxy endpoints, use relative URLs
@@ -104,54 +102,45 @@ export const apiRequest = async <T>(
   options: RequestInit = {},
   params?: Record<string, string>
 ): Promise<T> => {
-  const cacheKey = `${endpoint}-${JSON.stringify(params || {})}`;
+  const url = buildApiUrl(endpoint, params);
   
-  // Check if we already have a pending request for this endpoint and params
-  if (requestCache.has(cacheKey)) {
-    return requestCache.get(cacheKey) as Promise<T>;
-  }
-
-  const requestPromise = (async () => {
-    const url = buildApiUrl(endpoint, params);
+  // Log the request in development
+  logApiRequest(endpoint, params);
+  
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+  
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://stc.nexacmstest.com',
+        ...options.headers,
+      },
+      signal: controller.signal,
+      ...options,
+    });
     
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), API_CONFIG.TIMEOUT);
+    clearTimeout(timeoutId);
     
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          'Accept': 'application/json',
-          'Content-Type': 'application/json',
-          'Origin': 'https://stc.nexacmstest.com',
-          ...options.headers,
-        },
-        signal: controller.signal,
-        ...options,
-      });
-      
-      clearTimeout(timeoutId);
-      
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
-      }
-      
-      const data = await response.json();
-      return data;
-    } catch (error) {
-      clearTimeout(timeoutId);
+    if (!response.ok) {
+      const errorText = await response.text();
+      const error = new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+      logApiResponse(endpoint, false, error);
       throw error;
-    } finally {
-      // Remove from cache after completion
-      requestCache.delete(cacheKey);
     }
-  })();
-
-  // Store the promise in cache
-  requestCache.set(cacheKey, requestPromise);
-  
-  return requestPromise;
+    
+    const data = await response.json();
+    logApiResponse(endpoint, true, data);
+    return data;
+  } catch (error) {
+    clearTimeout(timeoutId);
+    const handledError = handleApiError(error);
+    logApiResponse(endpoint, false, handledError);
+    throw new Error(handledError);
+  }
 };
 
 // Specific API functions
