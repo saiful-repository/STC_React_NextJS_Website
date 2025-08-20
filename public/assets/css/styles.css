@@ -5166,7 +5166,7 @@ input:-ms-input-placeholder {
   margin-bottom: 1rem;
 }
 .fact-content {
-  direction: ltr; 
+  /* direction: ltr;  */
   text-align: center;
   justify-content: center;
 }
