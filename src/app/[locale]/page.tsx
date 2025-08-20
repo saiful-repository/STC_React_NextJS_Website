@@ -280,7 +280,7 @@ export default function HomePage({ params }: HomePageProps) {
       <section className="features-section">
         <div className="container-fluid p-0">
           <div className="title px-7 mb-5" data-aos="fade-up">
-            <h2>Our Services</h2>
+            <h2>{homeData?.solutionHeading || 'Our Services'}</h2>
           </div>
           {/* Desktop Features Grid */}
           <div className="slider">

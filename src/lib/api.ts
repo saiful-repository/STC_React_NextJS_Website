@@ -25,6 +25,7 @@ export interface HomeContent {
     readMoreLink: string;
     readMoreText: string;
   };
+  solutionHeading?: string;
   solutions: Array<{
     title: string;
     description: string;
