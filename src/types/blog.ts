@@ -20,6 +20,8 @@ export interface BlogApiResponse {
   readNowText: string;
   readNowLink: string;
   latest: BlogLatest;
+  browseMoreText: string;
+  browseMoreLink: string;
 }
 
 export interface BlogLatestApiResponse {

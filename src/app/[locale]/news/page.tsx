@@ -68,7 +68,7 @@ export default function NewsPage({ params }: NewsPageProps) {
             <div className="col-md-6">
               <div className="last-post-added" data-aos="fade-up">
                 <div className="date">{newsData.publishedDate}</div>
-                <div className="status">Latest News</div>
+                <div className="status">{newsData.latestNewsHeading}</div>
                 <h2 className="title">
                   {newsData.title}
                 </h2>
@@ -154,8 +154,8 @@ export default function NewsPage({ params }: NewsPageProps) {
             </Swiper>
           </div>
           <div className="see-all mt-5 text-center" data-aos="fade-up">
-            <Link href={`/${locale}/news`} className="btn-default-red">
-              {locale === 'ar' ? 'تصفح المزيد' : 'Browse more'}
+            <Link href={newsData.browseMoreLink} className="btn-default-red">
+              {newsData.browseMoreText}
             </Link>
           </div>
         </div>

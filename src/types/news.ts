@@ -18,4 +18,7 @@ export interface NewsApiResponse {
   readNowText: string;
   readNowLink: string;
   latest: NewsLatest;
+  browseMoreText: string;
+  browseMoreLink: string;
+  latestNewsHeading: string;
 } 

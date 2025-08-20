@@ -179,6 +179,7 @@ export interface Translations {
   darkTheme: string;
   lightTheme: string;
   theme: string;
+  language: string;
   // Modal and Dialog
   modalClose: string;
   modalBackdrop: string;
@@ -392,6 +393,7 @@ export const translations: Record<string, Translations> = {
     darkTheme: 'Dark Theme',
     lightTheme: 'Light Theme',
     theme: 'Theme',
+    language: 'Language',
     // Modal and Dialog
     modalClose: 'Close',
     modalBackdrop: 'Backdrop',
@@ -603,6 +605,7 @@ export const translations: Record<string, Translations> = {
     darkTheme: 'الوضع الداكن',
     lightTheme: 'الوضع الفاتح',
     theme: 'الوضع',
+    language: 'اللغة',
     // Modal and Dialog
     modalClose: 'إغلاق',
     modalBackdrop: 'خلفية',

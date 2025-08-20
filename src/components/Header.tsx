@@ -564,7 +564,6 @@ export default function Header({ locale }: HeaderProps) {
               <div className="mobile-dropdown-content">
                 <Link href={headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuLink || `/${locale}/about`} className="mobile-dropdown-item" onClick={toggleMobileMenu}>
                   <h4>{headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuText || 'About Us'}</h4>
-                  <p>We work on empowering sectors with advanced communication solutions tailored to critical missions.</p>
                 </Link>
                 <div className="child-links">
                   <Link href={headerData?.aboutUsMenu?.dropdownMenu?.executiveLeadershipMenuLink || `/${locale}/about#about_3`} onClick={toggleMobileMenu}>
@@ -576,7 +575,6 @@ export default function Header({ locale }: HeaderProps) {
                 </div>
                 <Link href={headerData?.aboutUsMenu?.dropdownMenu?.careerMenuLink || `/${locale}/careers`} className="mobile-dropdown-item" onClick={toggleMobileMenu}>
                   <h4>{headerData?.aboutUsMenu?.dropdownMenu?.careerMenuText || 'Careers'}</h4>
-                  <p>Explore our job opportunities and contribute to creating advanced solutions.</p>
                 </Link>
               </div>
             </div>
@@ -653,14 +651,14 @@ export default function Header({ locale }: HeaderProps) {
             </div>
             <div className={`footer-content ${isFooterCollapsed ? 'collapsed' : ''}`}>
               <div className="right-side d-flex align-items-center gap-2">
-                <p className="theme-text">{theme === 'light-theme' ? 'Light Mode' : 'Dark Mode'}</p>
+                <p className="theme-text">{theme === 'light-theme' ? t.lightTheme : t.darkTheme}</p>
                 <div className="theme-switch">
                   <img src="/assets/img/dropdown/theme-light.png" alt="theme" width="50" className="theme-dark" onClick={toggleTheme} style={{ cursor: 'pointer' }} />
                   <img src="/assets/img/dropdown/theme-dark.png" alt="theme" width="50" className="theme-light" onClick={toggleTheme} style={{ cursor: 'pointer' }} />
                 </div>
               </div>
               <div className="left-side d-flex align-items-center gap-2">
-                <p className="language-text">Language</p>
+                <p className="language-text">{t.language}</p>
                 <Link href={getLanguageSwitchUrl(pathname, isRTL ? 'en' : 'ar')} className="language-text-wrapper">
                   {isRTL ? 'English' : 'عربي'}
                   <i className="fa-solid fa-globe"></i>

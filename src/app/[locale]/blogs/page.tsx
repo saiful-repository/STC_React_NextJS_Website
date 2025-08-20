@@ -152,8 +152,8 @@ export default function BlogPage({ params }: BlogPageProps) {
             </Swiper>
           </div>
           <div className="see-all mt-5 text-center" data-aos="fade-up">
-            <Link href={`/${locale}/blogs`} className="btn-default-red">
-              Browse more
+            <Link href={blogData.browseMoreLink} className="btn-default-red">
+              {blogData.browseMoreText}
             </Link>
           </div>
         </div>

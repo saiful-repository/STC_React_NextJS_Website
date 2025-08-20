@@ -127,12 +127,12 @@ header .theme-switch a img:hover {
 
 header {
   padding: 2rem 0;
-  background-color: rgba(255, 255, 255, 1);
-  background: linear-gradient(
+  background-color: #1c262e;
+  /* background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.71) 0%,
     rgba(0, 0, 0, 0) 100%
-  );
+  ); */
   position: relative;
 }
 header .container-fluid .row {
