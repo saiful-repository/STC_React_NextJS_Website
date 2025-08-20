@@ -22,6 +22,7 @@ export interface RealWorldUseCaseSection {
 }
 
 export interface IndustryDetailsApiResponse {
+  title: string;
   description: string;
   bannerImage: string;
   contactUsLink: string;

@@ -82,7 +82,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
               </Link>
               <span><i className="fa-solid fa-chevron-left"></i></span>
               <span className="current">
-                {slug}
+                {data.title}
               </span>
             </div>
           </div>
