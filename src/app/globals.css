@@ -756,7 +756,7 @@ section.solution-banner .img-box img {
   object-fit: cover;
 }
 
-
+/* 
 .terms-section-content.table-responsive table td,
 .terms-section-content.table-responsive table th,
 .terms-section-content p,
@@ -812,7 +812,7 @@ section.solution-banner .img-box img {
 .center-circle p {
   text-align: justify;
   text-align-last: center;
-}
+} */
 .solution-image .box-image {display: none;}
 /* Responsive Styles */
 @media (max-width: 768px) {
