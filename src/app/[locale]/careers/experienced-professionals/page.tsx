@@ -392,7 +392,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       if (errorMessageRef.current) {
         errorMessageRef.current.style.display = 'block';
         const span = errorMessageRef.current.querySelector('span');
-        if (span) span.textContent = 'Please agree to the terms and conditions';
+        if (span) span.textContent = t.termsRequired;
         errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       isValid = false;
@@ -496,7 +496,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
 
   const handleFileSelection = (file: File) => {
     if (!isValidFileType(file)) {
-      showFileError('Please select a valid file type (PDF, DOC, or DOCX)');
+      showFileError(t.pleaseSelectValidFileType);
       return;
     }
 
@@ -869,7 +869,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group linkedin-input">
-                      <label htmlFor="linkedinLink">{getDisplayLabel('LinkedIn URL')} <span>(Optional)</span></label>
+                      <label htmlFor="linkedinLink">{getDisplayLabel('LinkedIn URL')} <span>{t.optional}</span></label>
                       <input type="text" className="form-control" id="linkedinLink" name="linkedinLink" placeholder="LinkedIn URL" />
                       <div className="invalid-feedback">{t.pleaseEnterValidLinkedInUrl}</div>
                       <div className="floating-icon">
@@ -879,7 +879,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   </div>
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group">
-                      <label htmlFor="cv">{getDisplayLabel('Upload Resume')} <span className="required"> *(Required)</span></label>
+                      <label htmlFor="cv">{getDisplayLabel('Upload Resume')} <span className="required"> *{t.required}</span></label>
                       <div className="custom-file-upload" id="fileUploadArea">
                         <input type="file" className="file-input" id="cv" accept=".pdf,.doc,.docx" />
                         <div className="upload-content">
@@ -927,7 +927,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   <div className="col-12">
                     <div className="alert alert-danger" ref={errorMessageRef} style={{display: 'none'}}>
                       <i className="fas fa-exclamation-circle me-2"></i>
-                      <span>An error occurred while submitting the form. Please try again.</span>
+                      <span>{t.unableToProcessRequest}</span>
                     </div>
                   </div>
                 </div>

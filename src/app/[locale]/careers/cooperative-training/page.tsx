@@ -397,7 +397,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
       if (errorMessageRef.current) {
         errorMessageRef.current.style.display = 'block';
         const span = errorMessageRef.current.querySelector('span');
-        if (span) span.textContent = 'Please agree to the terms and conditions';
+        if (span) span.textContent = t.termsRequired;
         errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       isValid = false;
@@ -1091,7 +1091,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
                 <div className="row mt-5">
                   <div className="col-12 d-flex justify-content-end">
                     <button type="submit" className="btn-default-red" id="submitBtn">
-                      <span>{getDisplayLabel('submit')}</span>
+                      <span>{getDisplayLabel('Submit')}</span>
                     </button>
                   </div>
                 </div>

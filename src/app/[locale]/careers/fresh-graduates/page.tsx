@@ -372,7 +372,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
       if (errorMessageRef.current) {
         errorMessageRef.current.style.display = 'block';
         const span = errorMessageRef.current.querySelector('span');
-        if (span) span.textContent = 'Please agree to the terms and conditions';
+        if (span) span.textContent = t.termsRequired;
         errorMessageRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
       isValid = false;
@@ -490,7 +490,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
         dataTransfer.items.add(file);
         if (fileInput) fileInput.files = dataTransfer.files;
       } else {
-      showFileError('Please upload a valid PDF or DOC file');
+      showFileError(t.pleaseSelectValidFileType);
       if (fileInput) fileInput.value = '';
     }
   };
