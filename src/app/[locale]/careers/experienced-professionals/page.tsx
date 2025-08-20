@@ -870,7 +870,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   <div className="col-lg-4 col-md-6">
                     <div className="form-group linkedin-input">
                       <label htmlFor="linkedinLink">{getDisplayLabel('LinkedIn URL')} <span>{t.optional}</span></label>
-                      <input type="text" className="form-control" id="linkedinLink" name="linkedinLink" placeholder="LinkedIn URL" />
+                      <input type="text" className="form-control" id="linkedinLink" name="linkedinLink" placeholder={t.linkedinUrl} />
                       <div className="invalid-feedback">{t.pleaseEnterValidLinkedInUrl}</div>
                       <div className="floating-icon">
                         <i className="fa-brands fa-linkedin"></i>

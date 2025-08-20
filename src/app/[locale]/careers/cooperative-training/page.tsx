@@ -1067,8 +1067,8 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
                       </div>
                       <div className="col-lg-4 col-md-6">
                         <div className="form-group linkedin-input">
-                          <label htmlFor="jobTitle">{getDisplayLabel('LinkedIn URL')} <span>{t.optional}</span></label>
-                                                      <input type="text" className="form-control" id="jobTitle" name="jobTitle" placeholder={getDisplayLabel('LinkedIn URL')} />
+                                                  <label htmlFor="jobTitle">{getDisplayLabel('LinkedIn URL')} <span>{t.optional}</span></label>
+                        <input type="text" className="form-control" id="jobTitle" name="jobTitle" placeholder={t.linkedinUrl} />
                           <div className="invalid-feedback">{t.pleaseEnterValidLinkedInUrl}</div>
                           <div className="floating-icon">
                             <i className="fa-brands fa-linkedin"></i>
