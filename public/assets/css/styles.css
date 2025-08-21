@@ -127,7 +127,7 @@ header .theme-switch a img:hover {
 
 header {
   padding: 2rem 0;
-  background-color: #1c262e;
+  background-color:transparent;
   /* background: linear-gradient(
     180deg,
     rgba(0, 0, 0, 0.71) 0%,
