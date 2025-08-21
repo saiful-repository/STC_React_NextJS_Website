@@ -252,8 +252,20 @@ export default function HomePage({ params }: HomePageProps) {
           <div className="row">
             <div className="col-lg-6" data-aos="fade-left">
               <div className="about-video">
-                <video autoPlay muted loop playsInline>
-                  {homeData?.videoInfo?.video && <source src={getProxiedUrl(homeData?.videoInfo?.video)} type="video/mp4" />}
+                <video 
+                  autoPlay 
+                  muted 
+                  loop 
+                  playsInline
+                  preload="auto"
+                  onLoadedData={(e) => {
+                    const video = e.target as HTMLVideoElement;
+                    video.play().catch(error => {
+                      console.log('Autoplay prevented:', error);
+                    });
+                  }}
+                >
+                  {homeData?.videoInfo?.video && <source src={homeData?.videoInfo?.video} type="video/mp4" />}
                   Your browser does not support the video tag.
                 </video>
               </div>
