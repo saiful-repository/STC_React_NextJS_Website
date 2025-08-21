@@ -1356,6 +1356,7 @@ header.sticky a.link-default {
   .feature-buttons {
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
     .btn-default-white {
       color: #fff;
       text-decoration: none;
