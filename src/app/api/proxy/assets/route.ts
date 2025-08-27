@@ -20,7 +20,7 @@ export async function GET(request: NextRequest) {
     // Fetch the asset from the external URL
     const response = await fetch(url, {
       headers: {
-        'Origin': 'https://homes.at.world',
+        'Origin': 'https://www.stcsc.sa',
         'User-Agent': 'Mozilla/5.0 (compatible; STC-Proxy/1.0)',
       },
     });
