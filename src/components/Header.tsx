@@ -59,8 +59,25 @@ export default function Header({ locale }: HeaderProps) {
       setIsSticky(window.scrollY > 100);
     };
 
+    // Handle clicking outside of dropdowns to close them
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as Element;
+      if (!target.closest('.dropdown')) {
+        setActiveDropdown(null);
+        setHoveredMenuItem(0);
+        setHoveredIndustryItem(0);
+        setHoveredAboutItem(0);
+        setHoveredMediaItem(0);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    document.addEventListener('click', handleClickOutside);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('click', handleClickOutside);
+    };
   }, []);
 
   // Theme toggle functionality
@@ -105,6 +122,34 @@ export default function Header({ locale }: HeaderProps) {
       
       return newState;
     });
+  };
+
+  // Function to close all dropdowns when a child link is clicked
+  const closeAllDropdowns = () => {
+    setActiveDropdown(null);
+    setHoveredMenuItem(0);
+    setHoveredIndustryItem(0);
+    setHoveredAboutItem(0);
+    setHoveredMediaItem(0);
+    
+    // Add a temporary class to force hide dropdowns via CSS
+    document.body.classList.add('force-hide-dropdowns');
+    
+    // Remove the class after a short delay to allow navigation
+    setTimeout(() => {
+      document.body.classList.remove('force-hide-dropdowns');
+    }, 100);
+  };
+
+  // Enhanced function to handle link clicks and close dropdowns
+  const handleLinkClick = (e: React.MouseEvent, callback?: () => void) => {
+    // Close all dropdowns immediately
+    closeAllDropdowns();
+    
+    // If there's a callback, execute it
+    if (callback) {
+      callback();
+    }
   };
 
   // Mobile footer collapse functionality
@@ -260,6 +305,7 @@ export default function Header({ locale }: HeaderProps) {
                   <Link 
                     href={headerData?.aboutUsMenu?.menuLink || `/${locale}/about`}
                     className={`nav-link ${isActive('/about') ? 'active' : ''}`}
+                    onClick={(e) => handleLinkClick(e)}
                   >
                     <div className="text-wrapper">{headerData?.aboutUsMenu?.menuText || 'About Us'}</div>
                     <div className="expand-down-wrapper">
@@ -280,14 +326,24 @@ export default function Header({ locale }: HeaderProps) {
                             className={`menu-item ${hoveredAboutItem === 0 ? 'active' : ''}`}
                             onMouseEnter={() => setHoveredAboutItem(0)}
                           >
-                            <Link href={headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuLink || `/${locale}/about`} className="content">
+                            <Link 
+                              href={headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuLink || `/${locale}/about`} 
+                              className="content" 
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <div className="text-wrapper-2">{headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuText || 'About specialized by stc'}</div>
                             </Link>
                             <div className="child-links">
-                              <Link href={headerData?.aboutUsMenu?.dropdownMenu?.executiveLeadershipMenuLink || `/${locale}/about#about_3`}>
+                              <Link 
+                                href={headerData?.aboutUsMenu?.dropdownMenu?.executiveLeadershipMenuLink || `/${locale}/about#about_3`}
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 {headerData?.aboutUsMenu?.dropdownMenu?.executiveLeadershipMenuText || 'Executive Leadership'}
                               </Link>
-                              <Link href={headerData?.aboutUsMenu?.dropdownMenu?.boardOfDirectorMenuLink || `/${locale}/about#about_4`}>
+                              <Link 
+                                href={headerData?.aboutUsMenu?.dropdownMenu?.boardOfDirectorMenuLink || `/${locale}/about#about_4`}
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 {headerData?.aboutUsMenu?.dropdownMenu?.boardOfDirectorMenuText || 'Board of Directors'}
                               </Link>
                             </div>
@@ -296,7 +352,11 @@ export default function Header({ locale }: HeaderProps) {
                             className={`menu-item ${hoveredAboutItem === 1 ? 'active' : ''}`}
                             onMouseEnter={() => setHoveredAboutItem(1)}
                           >
-                            <Link href={headerData?.aboutUsMenu?.dropdownMenu?.careerMenuLink || `/${locale}/careers`} className="content-2">
+                            <Link 
+                              href={headerData?.aboutUsMenu?.dropdownMenu?.careerMenuLink || `/${locale}/careers`} 
+                              className="content-2"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <div className="text-wrapper-3">{headerData?.aboutUsMenu?.dropdownMenu?.careerMenuText || 'Careers'}</div>
                             </Link>
                           </div>
@@ -309,7 +369,11 @@ export default function Header({ locale }: HeaderProps) {
                             <p className="a-podcast-for-makers">
                               {headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuInfo?.title || 'Leadership in communications. Specialization in solutions.'}
                             </p>
-                            <Link href={headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuInfo?.contactUsLink || `/${locale}/contact`} className="btn-default-red">
+                            <Link 
+                              href={headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuInfo?.contactUsLink || `/${locale}/contact`} 
+                              className="btn-default-red"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <span>{headerData?.aboutUsMenu?.dropdownMenu?.aboutMenuInfo?.contactUsText || 'Contact us'}</span>
                             </Link>
                           </div>
@@ -320,7 +384,11 @@ export default function Header({ locale }: HeaderProps) {
                             <p className="a-podcast-for-makers">
                               {headerData?.aboutUsMenu?.dropdownMenu?.careerMenuInfo?.title || 'Your future starts here.'}
                             </p>
-                            <Link href={headerData?.aboutUsMenu?.dropdownMenu?.careerMenuInfo?.contactUsLink || `/${locale}/contact`} className="btn-default-red">
+                            <Link 
+                              href={headerData?.aboutUsMenu?.dropdownMenu?.careerMenuInfo?.contactUsLink || `/${locale}/contact`} 
+                              className="btn-default-red"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <span>{headerData?.aboutUsMenu?.dropdownMenu?.careerMenuInfo?.contactUsText || 'Contact us'}</span>
                             </Link>
                           </div>
@@ -334,6 +402,7 @@ export default function Header({ locale }: HeaderProps) {
                   <Link 
                     href={headerData?.solutionMenu?.menuLink || `/${locale}/solutions`}
                     className={`nav-link ${isActive('/solutions') ? 'active' : ''}`}
+                    onClick={(e) => handleLinkClick(e)}
                   >
                     <div className="text-wrapper">{headerData?.solutionMenu?.menuText || 'Our Solutions'}</div>
                     <div className="expand-down-wrapper">
@@ -356,7 +425,11 @@ export default function Header({ locale }: HeaderProps) {
                               className={`menu-item ${index === hoveredMenuItem ? 'active' : ''}`}
                               onMouseEnter={() => setHoveredMenuItem(index)}
                             >
-                              <Link href={solution.readMoreLink || `/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content-2' : 'content'}>
+                              <Link 
+                                href={solution.readMoreLink || `/${locale}/solutions/${solution.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
+                                className={index % 2 === 0 ? 'content-2' : 'content'} 
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 <div className="text-wrapper-3">{solution.title}</div>
                                 <p className="p">
                                   {solution.introduction}
@@ -374,7 +447,11 @@ export default function Header({ locale }: HeaderProps) {
                               <p className="a-podcast-for-makers">
                                 {solution.subTitle}
                               </p>
-                              <Link href={solution.contactUsLink || `/${locale}/contact`} className="btn-default-red">
+                              <Link 
+                                href={solution.contactUsLink || `/${locale}/contact`} 
+                                className="btn-default-red"
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 <span>{solution.contactUsText || 'Contact us'}</span>
                               </Link>
                             </div>
@@ -389,6 +466,7 @@ export default function Header({ locale }: HeaderProps) {
                   <Link 
                     href={headerData?.industryMenu?.menuLink || `/${locale}/industries`}
                     className={`nav-link ${isActive('/industries') ? 'active' : ''}`}
+                    onClick={(e) => handleLinkClick(e)}
                   >
                     <div className="text-wrapper">{headerData?.industryMenu?.menuText || 'Industries'}</div>
                     <div className="expand-down-wrapper">
@@ -411,7 +489,11 @@ export default function Header({ locale }: HeaderProps) {
                               className={`menu-item ${index === hoveredIndustryItem ? 'active' : ''}`}
                               onMouseEnter={() => setHoveredIndustryItem(index)}
                             >
-                              <Link href={industry.readMoreLink || `/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} className={index % 2 === 0 ? 'content' : 'content-2'}>
+                              <Link 
+                                href={industry.readMoreLink || `/${locale}/industries/${industry.title.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '')}`} 
+                                className={index % 2 === 0 ? 'content' : 'content-2'}
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 <div className="text-wrapper-3">{industry.title}</div>
                                 <p className="p">{industry.introduction}</p>
                               </Link>
@@ -427,7 +509,11 @@ export default function Header({ locale }: HeaderProps) {
                               <p className="a-podcast-for-makers">
                                 {industry.subTitle}
                               </p>
-                              <Link href={industry.contactUsLink || `/${locale}/contact`} className="btn-default-red">
+                              <Link 
+                                href={industry.contactUsLink || `/${locale}/contact`} 
+                                className="btn-default-red"
+                                onClick={(e) => handleLinkClick(e)}
+                              >
                                 <span>{industry.contactUsText || 'Contact us'}</span>
                               </Link>
                             </div>
@@ -442,7 +528,10 @@ export default function Header({ locale }: HeaderProps) {
                   <a 
                     href="#" 
                     className={`nav-link ${isActive('/news') || isActive('/blogs') ? 'active' : ''}`}
-                    onClick={(e) => e.preventDefault()}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      closeAllDropdowns();
+                    }}
                   >
                     <div className="text-wrapper">{headerData?.mediaCenterMenu?.menuText || 'Media Center'}</div>
                     <div className="expand-down-wrapper">
@@ -463,7 +552,11 @@ export default function Header({ locale }: HeaderProps) {
                             className={`menu-item ${hoveredMediaItem === 0 ? 'active' : ''}`}
                             onMouseEnter={() => setHoveredMediaItem(0)}
                           >
-                            <Link href={headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.exploreText || `/${locale}/news`} className="content">
+                            <Link 
+                              href={headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.exploreText || `/${locale}/news`} 
+                              className="content"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <div className="text-wrapper-3">{headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.title || 'News'}</div>
                               <p className="p">{headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.introduction || 'Stay updated with the latest developments.'}</p>
                             </Link>
@@ -472,7 +565,11 @@ export default function Header({ locale }: HeaderProps) {
                             className={`menu-item ${hoveredMediaItem === 1 ? 'active' : ''}`}
                             onMouseEnter={() => setHoveredMediaItem(1)}
                           >
-                            <Link href={headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.exploreText || `/${locale}/blogs`} className="content-2">
+                            <Link 
+                              href={headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.exploreText || `/${locale}/blogs`} 
+                              className="content-2"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <div className="text-wrapper-3">{headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.title || 'Blogs'}</div>
                               <p className="p">
                                 {headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.introduction || 'Discover the latest innovations from our work, empowering you to make more effective decisions.'}
@@ -488,7 +585,11 @@ export default function Header({ locale }: HeaderProps) {
                             <p className="a-podcast-for-makers">
                               {headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.subTitle || 'Our latest news. Moment by moment.'}
                             </p>
-                            <Link href={headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.exploreText || `/${locale}/news`} className="btn-default-red">
+                            <Link 
+                              href={headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.exploreText || `/${locale}/news`} 
+                              className="btn-default-red"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <span>{headerData?.mediaCenterMenu?.dropdownMenu?.newsMenu?.exploreLink || 'Explore Now'}</span>
                             </Link>
                           </div>
@@ -499,7 +600,11 @@ export default function Header({ locale }: HeaderProps) {
                             <p className="a-podcast-for-makers">
                               {headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.subTitle || 'Specialized ideas. Advanced insights.'}
                             </p>
-                            <Link href={headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.exploreText || `/${locale}/blogs`} className="btn-default-red">
+                            <Link 
+                              href={headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.exploreText || `/${locale}/blogs`} 
+                              className="btn-default-red"
+                              onClick={(e) => handleLinkClick(e)}
+                            >
                               <span>{headerData?.mediaCenterMenu?.dropdownMenu?.blogMenu?.exploreLink || 'Explore Now'}</span>
                             </Link>
                           </div>

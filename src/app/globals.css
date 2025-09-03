@@ -98,6 +98,27 @@ body {
   right: 20px !important;
 }
 
+/* Force hide dropdowns when force-hide-dropdowns class is applied */
+body.force-hide-dropdowns .dropdown-menu {
+  display: none !important;
+}
+
+body.force-hide-dropdowns .dropdown:hover .dropdown-menu {
+  display: none !important;
+}
+
+/* Additional rules to ensure dropdowns are hidden */
+body.force-hide-dropdowns .dropdown-menu.show {
+  display: none !important;
+}
+
+body.force-hide-dropdowns .dropdown-menu.about-dropdown,
+body.force-hide-dropdowns .dropdown-menu.solutions-dropdown,
+body.force-hide-dropdowns .dropdown-menu.large-dropdown,
+body.force-hide-dropdowns .dropdown-menu.media-dropdown {
+  display: none !important;
+}
+
 /* Privacy Policy Content Styles */
 .privacy-policy-content {
   line-height: 1.6;
