@@ -14,6 +14,7 @@ import HoverSolution from '@/components/HoverSolution';
 import TabNavigation from '@/components/TabNavigation';
 import { useSolutionDetails } from '@/lib/hooks/useSolutionDetails';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface SolutionPageProps {
   params: Promise<{
@@ -97,7 +98,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
             <div className="col-md-6 p-1" data-aos="fade-left">
               <div className="content-box">
                 <h1>{solutionDetails.title}</h1>
-                <div dangerouslySetInnerHTML={{ __html: solutionDetails.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(solutionDetails.description) }} />
                 <Link href={solutionDetails.contactUsLink} className="btn-default-red">
                   <span>{solutionDetails.contactUsText}</span>
                 </Link>
@@ -120,7 +121,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
                 <li key={index}>
                   <img src={feature.image} alt="icon" />
                   <h3>{feature.title}</h3>
-                  <div dangerouslySetInnerHTML={{ __html: feature.description }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(feature.description) }} />
                 </li>
               ))}
             </ul>
@@ -292,7 +293,7 @@ export default function SolutionPage({ params }: SolutionPageProps) {
           <div className="row">
             <div className="col-lg-6">
               <div className="title">
-                <div dangerouslySetInnerHTML={{ __html: solutionDetails.sectorWeServe.heading }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(solutionDetails.sectorWeServe.heading) }} />
               </div>
             </div>
           </div>

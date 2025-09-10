@@ -7,6 +7,7 @@ import { Autoplay } from 'swiper/modules';
 import { getPartnerContent } from '@/lib/api';
 import 'swiper/css';
 import 'swiper/css/autoplay';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface PartnerLogo {
   title: string;
@@ -65,7 +66,7 @@ export default function ClientLogos({
       <section className="client-logos-section">
         <div className="container-fluid">
           <div className="section-header text-center" data-aos="fade-up">
-            <div dangerouslySetInnerHTML={{ __html: partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability.") }}>
             </div>
           </div>
           <div className="logos-container" data-aos="fade-up">
@@ -84,7 +85,7 @@ export default function ClientLogos({
       <section className="client-logos-section">
         <div className="container-fluid">
           <div className="section-header text-center" data-aos="fade-up">
-            <div dangerouslySetInnerHTML={{ __html: partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(partnerData?.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability.") }}>
             </div>
           </div>
           <div className="logos-container" data-aos="fade-up">
@@ -110,7 +111,7 @@ export default function ClientLogos({
     <section className="client-logos-section">
       <div className="container-fluid">
         <div className="section-header text-center" data-aos="fade-up">
-          <div dangerouslySetInnerHTML={{ __html: partnerData.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability." }}>
+          <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(partnerData.partnerLogo.description || "A trusted partner to leading organizations across vital sectors, delivering continuity and reliability.") }}>
           </div>
         </div>
         <div className="logos-container" data-aos="fade-up">

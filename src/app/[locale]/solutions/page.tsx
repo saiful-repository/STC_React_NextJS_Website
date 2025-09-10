@@ -12,6 +12,7 @@ import ModelViewer from '@/components/ModelViewer';
 import PageMetadata from '@/components/PageMetadata';
 import { useSolutions } from '@/lib/hooks/useSolutions';
 import AOS from 'aos';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -164,7 +165,7 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
             {sliderSolutions.map((slide, index) => (
               <SwiperSlide key={index} className="slide">
                 <h2>{slide.title}</h2>
-                <div dangerouslySetInnerHTML={{ __html: slide.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(slide.description) }} />
                 <ModelViewer 
                   src={slide.image} 
                   alt={`3D model for ${slide.title}`}

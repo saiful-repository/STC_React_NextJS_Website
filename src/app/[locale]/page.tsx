@@ -14,6 +14,7 @@ import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
 import ModelViewer from '@/components/ModelViewer';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -225,7 +226,7 @@ export default function HomePage({ params }: HomePageProps) {
                           <h2 className="slide-title">{slide.title}</h2>
                           <div 
                             className="slide-subtitle"
-                            dangerouslySetInnerHTML={{ __html: slide.description }}
+                            dangerouslySetInnerHTML={{ __html: sanitizeHTML(slide.description) }}
                           />
                           <Link href={slideLink} className="btn-default-red">
                             <span>{slide.readMoreText}</span>
@@ -277,7 +278,7 @@ export default function HomePage({ params }: HomePageProps) {
                 </h1>
                 <div 
                   className="about-subtitle"
-                  dangerouslySetInnerHTML={{ __html: homeData?.videoInfo?.description || '' }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(homeData?.videoInfo?.description || '') }}
                 />
                 <Link href={convertApiLinkToNextLink(homeData?.videoInfo?.readMoreLink || '/about')} className="btn-default-red">
                   <span>{homeData?.videoInfo?.readMoreText || 'Learn more'}</span>
@@ -342,7 +343,7 @@ export default function HomePage({ params }: HomePageProps) {
                         <h3 className="feature-title">{solution.title}</h3>
                         <div 
                           className="feature-subtitle"
-                          dangerouslySetInnerHTML={{ __html: solution.description }}
+                          dangerouslySetInnerHTML={{ __html: sanitizeHTML(solution.description) }}
                         />
                         <div className="feature-buttons">
                           <Link href={convertApiLinkToNextLink(solution.readMoreLink)} className="btn-default-white">
@@ -419,7 +420,7 @@ export default function HomePage({ params }: HomePageProps) {
               <div className="center-circle">
                 <h2>{homeData?.industry?.title}</h2>
                 <div 
-                  dangerouslySetInnerHTML={{ __html: homeData?.industry?.description || '' }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(homeData?.industry?.description || '') }}
                 />
                 <Link href={convertApiLinkToNextLink(homeData?.industry?.readMoreLink || '/industries')} className="btn-default-red">
                   <span>{homeData?.industry?.readMoreText || 'Read More'}</span>
@@ -453,7 +454,7 @@ export default function HomePage({ params }: HomePageProps) {
             <h2 className="section-title">{homeData?.industry?.title}</h2>
             <div 
               className="section-subtitle"
-              dangerouslySetInnerHTML={{ __html: homeData?.industry?.description || '' }}
+              dangerouslySetInnerHTML={{ __html: sanitizeHTML(homeData?.industry?.description || '') }}
             />
           </div>
           <Swiper
@@ -506,7 +507,7 @@ export default function HomePage({ params }: HomePageProps) {
       {/* FAQ Section */}
       <FAQ 
         title={
-          <div dangerouslySetInnerHTML={{ __html: homeData?.faq?.description || '' }} />
+          <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(homeData?.faq?.description || '') }} />
         } 
         faqs={homeData?.faq?.faqs?.map((faq, index) => ({
           id: index + 1,

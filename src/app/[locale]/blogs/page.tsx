@@ -8,6 +8,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
 import { useBlogContent } from '@/lib/hooks/useBlogContent';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -95,7 +96,7 @@ export default function BlogPage({ params }: BlogPageProps) {
       <section className="last-posts-section">
         <div className="container-fluid px-7">
           <div className="title" data-aos="fade-left">
-            <div dangerouslySetInnerHTML={{ __html: blogData.latest.heading }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(blogData.latest.heading) }} />
           </div>
           <div className="slider" data-aos="fade-up">
             <Swiper

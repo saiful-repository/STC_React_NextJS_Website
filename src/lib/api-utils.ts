@@ -35,12 +35,12 @@ export const createAbortController = (timeoutMs: number = 10000) => {
 // Debug utility for development
 export const logApiRequest = (endpoint: string, params?: Record<string, string>) => {
   if (process.env.NODE_ENV === 'development') {
-    console.log(`API Request: ${endpoint}`, params || '');
+    // console.log(`API Request: ${endpoint}`, params || '');
   }
 };
 
 export const logApiResponse = (endpoint: string, success: boolean, data?: any) => {
   if (process.env.NODE_ENV === 'development') {
-    console.log(`API Response: ${endpoint}`, { success, data });
+    // console.log(`API Response: ${endpoint}`, { success, data });
   }
 };

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { getPrivacyPolicyContent, PrivacyPolicyContent } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface PrivacyPolicyPageProps {
   params: Promise<{
@@ -124,7 +125,7 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
             <div className="col-12">
               <div className="terms-content">
                 <div 
-                  dangerouslySetInnerHTML={{ __html: content.description }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(content.description) }}
                   className="privacy-policy-content"
                 />
               </div>

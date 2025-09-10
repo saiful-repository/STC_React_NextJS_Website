@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface Benefit {
   id: number;
@@ -35,7 +36,7 @@ export default function HoverSolution({ benefits }: HoverSolutionProps) {
         >
           <div className="content-box">
             <h3>{benefit.title}</h3>
-            <div dangerouslySetInnerHTML={{ __html: benefit.description }} />
+            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(benefit.description) }} />
           </div>
           <div className="overlay">
             <div className="content-img">

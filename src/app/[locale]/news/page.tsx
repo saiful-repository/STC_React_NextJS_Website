@@ -8,6 +8,7 @@ import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
 import { useNewsContent } from '@/lib/hooks/useNewsContent';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -89,7 +90,7 @@ export default function NewsPage({ params }: NewsPageProps) {
       {/* Last Posts Section */}
       <section className="last-posts-section">
         <div className="container-fluid px-7">
-          <div className="title" data-aos="fade-left" dangerouslySetInnerHTML={{ __html: newsData.latest.heading }} />
+          <div className="title" data-aos="fade-left" dangerouslySetInnerHTML={{ __html: sanitizeHTML(newsData.latest.heading) }} />
           <div className="slider" data-aos="fade-up">
             <Swiper
               modules={[Navigation, Pagination, Autoplay]}

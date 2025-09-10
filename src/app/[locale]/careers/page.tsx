@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
 import { useCareersContent } from '@/lib/hooks/useCareersContent';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface CareersPageProps {
   params: Promise<{
@@ -62,7 +63,7 @@ export default function CareersPage({ params }: CareersPageProps) {
                 <h1>
                   {data.title}
                 </h1>
-                <div dangerouslySetInnerHTML={{ __html: data.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />
                 <Link href={data.contactUsLink} className="btn-default-red">
                   <span>{data.contactUsText}</span>
                 </Link>
@@ -82,9 +83,9 @@ export default function CareersPage({ params }: CareersPageProps) {
                   <span>
                     {data.secondBox.title}
                   </span>
-                  <div dangerouslySetInnerHTML={{ __html: data.secondBox.subTitle }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.secondBox.subTitle) }} />
                 </div>
-                <div dangerouslySetInnerHTML={{ __html: data.secondBox.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.secondBox.description) }} />
                 <Link href={data.secondBox.applyNowLink} className="btn-default-red">
                   <span>{data.secondBox.applyNowText}</span>
                 </Link>

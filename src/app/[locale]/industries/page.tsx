@@ -6,6 +6,7 @@ import { getTranslations } from '@/lib/translations';
 import { useIndustryContent } from '@/lib/hooks/useIndustryContent';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface IndustriesPageProps {
   params: Promise<{
@@ -59,7 +60,7 @@ export default function IndustriesPage({ params }: IndustriesPageProps) {
         <div className="container-fluid px-5" data-aos="fade-up">
           <div className="row justify-content-center align-items-center text-center">
             <div className="col-lg-6">
-              <div dangerouslySetInnerHTML={{ __html: data.description }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />
               <Link href={data.contactUsLink} className="btn-default-red">
                 <span>{data.contactUsText}</span>
               </Link>

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { getTranslations } from '@/lib/translations';
 import { getProxiedUrl } from '@/lib/utils';
 import styles from './ModelViewer.module.css';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface ModelViewerProps {
   src: string;
@@ -56,7 +57,7 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
           className={`${styles.modelViewerContainer} ${className}`}
           style={defaultStyle}
           dangerouslySetInnerHTML={{
-            __html: `
+            __html: sanitizeHTML(`
               <model-viewer
                 src="${proxiedSrc}"
                 alt="${alt}"
@@ -67,7 +68,7 @@ const ModelViewer: React.FC<ModelViewerProps> = ({
                 interaction-prompt="none"
                 style="width: 100%; height: 100%;"
               ></model-viewer>
-            `
+            `)
           }}
         />
       ) : (

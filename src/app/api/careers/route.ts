@@ -97,43 +97,43 @@ export async function POST(request: NextRequest) {
     // Here you would typically send the data to your backend service
     // For now, we'll just log the data and return success
     
-    console.log('Career Application Received:', {
-      careerType,
-      personalInfo: {
-        fullName,
-        middleName,
-        lastName,
-        email,
-        phone,
-        nationality,
-        dateOfBirth,
-        country,
-        city
-      },
-      education: {
-        universityName,
-        educationQualification,
-        specialization,
-        gpa,
-        graduationYear,
-        educationLevel
-      },
-      experience: {
-        experience,
-        jobTitle
-      },
-      training: {
-        startDate,
-        endDate
-      },
-      links: {
-        linkedinLink
-      },
-      files: {
-        cv: cv ? cv.name : null,
-        letter: letter ? letter.name : null
-      }
-    });
+    // console.log('Career Application Received:', {
+    //   careerType,
+    //   personalInfo: {
+    //     fullName,
+    //     middleName,
+    //     lastName,
+    //     email,
+    //     phone,
+    //     nationality,
+    //     dateOfBirth,
+    //     country,
+    //     city
+    //   },
+    //   education: {
+    //     universityName,
+    //     educationQualification,
+    //     specialization,
+    //     gpa,
+    //     graduationYear,
+    //     educationLevel
+    //   },
+    //   experience: {
+    //     experience,
+    //     jobTitle
+    //   },
+    //   training: {
+    //     startDate,
+    //     endDate
+    //   },
+    //   links: {
+    //     linkedinLink
+    //   },
+    //   files: {
+    //     cv: cv ? cv.name : null,
+    //     letter: letter ? letter.name : null
+    //   }
+    // });
     
     // In a real application, you would:
     // 1. Save the files to a storage service (AWS S3, Google Cloud Storage, etc.)

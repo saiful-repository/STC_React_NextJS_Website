@@ -10,6 +10,7 @@ import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
 import { useNewsDetails } from '@/lib/hooks/useNewsDetails';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface NewsArticlePageProps {
   params: Promise<{
@@ -73,7 +74,7 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
       <section className="blog-section blog-single-section news-single-section">
         <div className="blog-content-text" data-aos="fade-up">
           <div className="container-fluid px-7">
-            <div className="blog-content" dangerouslySetInnerHTML={{ __html: newsDetails.description }} />
+            <div className="blog-content" dangerouslySetInnerHTML={{ __html: sanitizeHTML(newsDetails.description) }} />
           </div>
         </div>
       </section>

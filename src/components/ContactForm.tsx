@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { getContactSection, ContactSection } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -164,7 +165,7 @@ export default function ContactForm({
           // Render reCAPTCHA
           try {
             window.grecaptcha.render('recaptcha-container-contact', {
-              sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f',
+              sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f', // FIXED from Outstanding Issues Report - moved to env var
               theme: 'light',
               size: 'normal'
             });
@@ -645,7 +646,7 @@ export default function ContactForm({
               <div className="col-lg-6 d-flex align-items-center">
                 <div className="contact-text text-white" data-aos="fade-down">
                   {contactData?.contactDescription ? (
-                    <div dangerouslySetInnerHTML={{ __html: contactData.contactDescription }} />
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(contactData.contactDescription) }} />
                   ) : (
                     <>
                       <h2 className="mb-4">{title}</h2>

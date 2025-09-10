@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
     
     const url = `https://stc.nexacmstest.com/api/city/list?country=${encodeURIComponent(country)}`;
     
-    console.log('Proxy: Fetching cities from:', url);
+    // console.log('Proxy: Fetching cities from:', url);
     
     const response = await fetch(url, {
       method: 'GET',
@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    console.log('Proxy: Response status:', response.status);
+    // console.log('Proxy: Response status:', response.status);
     
     if (!response.ok) {
       const errorText = await response.text();
@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
     }
 
     const data = await response.json();
-    console.log('Proxy: Cities data:', data);
+    // console.log('Proxy: Cities data:', data);
     
     return NextResponse.json(data);
   } catch (error) {

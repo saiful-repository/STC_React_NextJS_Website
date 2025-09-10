@@ -1,6 +1,7 @@
 'use client';
 
 import React, { ReactNode } from 'react';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 export interface FAQItem {
   id: number;
@@ -31,7 +32,7 @@ export default function FAQ({ title = "FAQs", faqs }: FAQProps) {
                   <h3>{faq.question}</h3>
                 </div>
                 <div className="faq-answer">
-                  <div dangerouslySetInnerHTML={{ __html: faq.answer }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(faq.answer) }} />
                 </div>
               </div>
             </div>

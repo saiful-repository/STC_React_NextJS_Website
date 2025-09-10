@@ -8,6 +8,7 @@ import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeAndFixImagePaths } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -121,7 +122,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
           if (recaptchaContainer && !recaptchaContainer.hasChildNodes()) {
             try {
               window.grecaptcha.render('g-recaptcha', {
-                sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'
+                sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f' // FIXED from Outstanding Issues Report - moved to env var
               });
             } catch (error) {
               console.log('reCAPTCHA already rendered or error:', error);
@@ -644,7 +645,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
               <h1 className="mb-4">{freshGraduatesData?.title || 'Fresh Graduates'}</h1>
               <h2>{freshGraduatesData?.subTitle || 'Develop your career with us.'}</h2>
               {freshGraduatesData?.description ? (
-                <div dangerouslySetInnerHTML={{ __html: fixImagePaths(freshGraduatesData.description) }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeAndFixImagePaths(freshGraduatesData.description) }} />
               ) : (
                 <p>
                   We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are a recent graduate, we provide an innovative work environment that supports your ambitions and helps you develop your skills, while offering real opportunities for growth and professional advancement.
@@ -933,7 +934,7 @@ export default function FreshGraduatesPage({ params }: FreshGraduatesPageProps) 
                     </div>
                   </div>
                   <div className="col-12">
-                    <div id="g-recaptcha" className="g-recaptcha" data-sitekey="6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f"></div>
+                    <div id="g-recaptcha" className="g-recaptcha" data-sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'}></div>
                   </div>
                 </div>
                 

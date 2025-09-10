@@ -9,6 +9,7 @@ import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -113,7 +114,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
           if (recaptchaContainer && !recaptchaContainer.hasChildNodes()) {
             try {
               window.grecaptcha.render('g-recaptcha', {
-                sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'
+                sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f' // FIXED from Outstanding Issues Report - moved to env var
               });
             } catch (error) {
               console.log('reCAPTCHA already rendered or error:', error);
@@ -210,17 +211,17 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    console.log('Form submission started');
+    // console.log('Form submission started');
     
     // Ensure hidden inputs are updated with current state values before validation
     updateHiddenInputs();
     
     if (!validateForm()) {
-      console.log('Form validation failed');
+      // console.log('Form validation failed');
       return;
     }
     
-    console.log('Form validation passed');
+    // console.log('Form validation passed');
 
     // Get reCAPTCHA response (matching original HTML logic)
     console.log('Checking reCAPTCHA...');
@@ -286,9 +287,9 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
       formData.append("CaptchaToken", typeof window !== 'undefined' && window.grecaptcha && typeof window.grecaptcha.getResponse === 'function' ? window.grecaptcha.getResponse() : '');
 
       // Submit form using API
-      console.log('Submitting form data:', Object.fromEntries(formData.entries()));
+      // console.log('Submitting form data:', Object.fromEntries(formData.entries()));
       const response = await api.submitCareerApplication(formData);
-      console.log('API response status:', response.status);
+      // console.log('API response status:', response.status);
 
       if (!response.ok) {
         if (response.status === 400) {
@@ -358,10 +359,10 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
   };
 
   const validateForm = () => {
-    console.log('Starting form validation...');
+    // console.log('Starting form validation...');
     const form = document.getElementById('jobForm') as HTMLFormElement;
     if (!form) {
-      console.log('Form not found');
+      // console.log('Form not found');
       return false;
     }
 
@@ -376,10 +377,10 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
 
     // Validate file uploads
     const cvFile = (document.getElementById('cv') as HTMLInputElement)?.files?.[0];
-    console.log('CV file:', cvFile);
+    // console.log('CV file:', cvFile);
     
     if (!cvFile) {
-      console.log('CV file validation failed');
+      // console.log('CV file validation failed');
       showFieldError(document.getElementById('cv') as HTMLInputElement, t.pleaseUploadResume);
       isValid = false;
     }
@@ -388,7 +389,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
     const termsCheckbox = document.getElementById('hasAccount') as HTMLInputElement;
     console.log('Terms checkbox:', termsCheckbox?.checked);
     if (termsCheckbox && !termsCheckbox.checked) {
-      console.log('Terms and conditions validation failed');
+      // console.log('Terms and conditions validation failed');
       if (errorMessageRef.current) {
         errorMessageRef.current.style.display = 'block';
         const span = errorMessageRef.current.querySelector('span');
@@ -595,7 +596,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
             <div className="contact-text text-white" data-aos="fade-left">
               <h1 className="mb-4">{experiencedProfessionalsData?.title || 'Experienced Professionals'}</h1>
               <h2>{experiencedProfessionalsData?.subTitle || 'Develop your career with us.'}</h2>
-              <div dangerouslySetInnerHTML={{ __html: experiencedProfessionalsData?.description || 'We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are an experienced professional, we provide an innovative work environment that supports your growth and helps you develop your skills, while offering real opportunities for advancement and professional development.' }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(experiencedProfessionalsData?.description || 'We are always seeking talents and expertise that make a difference. At specialized by stc, we offer you the opportunity to be part of teams that lead the transformation in the world of specialized communications. If you are an experienced professional, we provide an innovative work environment that supports your growth and helps you develop your skills, while offering real opportunities for advancement and professional development.') }} />
             </div>
             <div className="form-box" data-aos="fade-up">
               <form ref={formRef} id="jobForm" onSubmit={handleSubmit}>
@@ -911,7 +912,7 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
                   </div>
                   <div className="col-12">
                     <div className="form-group">
-                      <div id="g-recaptcha" className="g-recaptcha" data-sitekey="6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f"></div>
+                      <div id="g-recaptcha" className="g-recaptcha" data-sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'}></div>
                     </div>
                   </div>
                 </div>

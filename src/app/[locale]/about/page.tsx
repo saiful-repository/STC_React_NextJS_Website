@@ -9,6 +9,7 @@ import ContactForm from '@/components/ContactForm';
 import BlogCarousel from '@/components/BlogCarousel';
 import PageMetadata from '@/components/PageMetadata';
 import { useAboutContent } from '@/lib/hooks/useAboutContent';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface AboutPageProps {
   params: Promise<{
@@ -79,7 +80,7 @@ export default function AboutPage({ params }: AboutPageProps) {
         if (entry.isIntersecting) {
           const element = entry.target as HTMLElement;
           const target = parseInt(element.getAttribute('data-counter') || '0');
-          console.log('Counter triggered for target:', target, 'element:', element);
+          // console.log('Counter triggered for target:', target, 'element:', element);
           if (target > 0) {
             animateCounter(element, target);
             counterObserver.unobserve(element);
@@ -93,8 +94,8 @@ export default function AboutPage({ params }: AboutPageProps) {
       const readMoreButtons = document.querySelectorAll('.read-more');
       const readBioButtons = document.querySelectorAll('.read-bio');
       
-      console.log('Found read-more buttons:', readMoreButtons.length);
-      console.log('Found read-bio buttons:', readBioButtons.length);
+      // console.log('Found read-more buttons:', readMoreButtons.length);
+      // console.log('Found read-bio buttons:', readBioButtons.length);
       
       readMoreButtons.forEach(button => {
         button.removeEventListener('click', handleReadMoreClick);
@@ -108,10 +109,10 @@ export default function AboutPage({ params }: AboutPageProps) {
 
       // Observe counter elements after DOM is ready
       const counterElements = document.querySelectorAll('[data-counter]');
-      console.log('Found counter elements:', counterElements.length);
+      // console.log('Found counter elements:', counterElements.length);
       counterElements.forEach(element => {
         const target = element.getAttribute('data-counter');
-        console.log('Counter target:', target);
+        // console.log('Counter target:', target);
         counterObserver.observe(element);
       });
     }, 200);
@@ -187,7 +188,7 @@ export default function AboutPage({ params }: AboutPageProps) {
                 </h1>
                 <div 
                   className="about-description"
-                  dangerouslySetInnerHTML={{ __html: aboutData.description }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.description) }}
                 />
                 <Link href={aboutData.contactUsLink} className="btn-default-red">
                   <span>{aboutData.contactUsText}</span>
@@ -212,7 +213,7 @@ export default function AboutPage({ params }: AboutPageProps) {
               </h3>
               <h4 className="leader-subtitle">{aboutData.leadership.designation}</h4>
               <div className="leader-description">
-                <div dangerouslySetInnerHTML={{ __html: aboutData.leadership.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.leadership.description) }} />
               </div>
               <span className="read-more">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
             </div>
@@ -221,7 +222,7 @@ export default function AboutPage({ params }: AboutPageProps) {
         <div className="container-fluid px-7 mt-5">
           <div className="team-row pt-5" id="about_3">
             <div className="section-header" data-aos="fade-up">
-              <div className="heading" dangerouslySetInnerHTML={{ __html: aboutData.executeLeadership.heading }} />
+              <div className="heading" dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.executeLeadership.heading) }} />
             </div>
             <div className="row row-cards">
               {aboutData.executeLeadership.data.map((member, index) => (
@@ -240,7 +241,7 @@ export default function AboutPage({ params }: AboutPageProps) {
                       </div>
                     </div>
                     <div className="team-description">
-                      <div dangerouslySetInnerHTML={{ __html: member.description }} />
+                      <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(member.description) }} />
                     </div>
                   </div>
                 </div>
@@ -302,7 +303,7 @@ export default function AboutPage({ params }: AboutPageProps) {
               </div>
               <div className="col-lg-6" data-aos="fade-right">
                 <div className="vision-subtitle">
-                  <div dangerouslySetInnerHTML={{ __html: aboutData.statistics.description }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.statistics.description) }} />
                 </div>
                 <div className="vision-counter">
                   <div className="row">
@@ -337,7 +338,7 @@ export default function AboutPage({ params }: AboutPageProps) {
                           </div>
                           <div className="vision-counter-item-title">
                             <h3>{stat.title}</h3>
-                            <div dangerouslySetInnerHTML={{ __html: stat.description }} />
+                            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(stat.description) }} />
                           </div>
                         </div>
                       </div>
@@ -352,14 +353,14 @@ export default function AboutPage({ params }: AboutPageProps) {
                   <div className="vision-footer-title">
                     <img src={aboutData.ourMission.image} alt="security" />
                     <h3>{aboutData.ourMission.title}</h3>
-                    <div dangerouslySetInnerHTML={{ __html: aboutData.ourMission.description }} />
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.ourMission.description) }} />
                   </div>
                 </div>
                 <div className="col-lg-6" data-aos="fade-up" data-aos-delay="200">
                   <div className="vision-footer-title">
                     <img src={aboutData.ourVision.image} alt="eye" />
                     <h3>{aboutData.ourVision.title}</h3>
-                    <div dangerouslySetInnerHTML={{ __html: aboutData.ourVision.description }} />
+                    <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.ourVision.description) }} />
                   </div>
                 </div>
               </div>
@@ -384,11 +385,11 @@ export default function AboutPage({ params }: AboutPageProps) {
                     </div>
                     <div className="values-text">
                       <h3 className="values-title">{value.title}</h3>
-                      <div className="values-description" dangerouslySetInnerHTML={{ __html: value.description }} />
+                      <div className="values-description" dangerouslySetInnerHTML={{ __html: sanitizeHTML(value.description) }} />
                     </div>
                   </div>
                   <div className="col-lg-6 d-flex justify-content-end">
-                    <div className="values-words" dangerouslySetInnerHTML={{ __html: value.features }} />
+                    <div className="values-words" dangerouslySetInnerHTML={{ __html: sanitizeHTML(value.features) }} />
                   </div>
                 </div>
               </div>

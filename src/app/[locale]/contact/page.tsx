@@ -5,6 +5,7 @@ import { getTranslations } from '@/lib/translations';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
 import { getContactPage, ContactPage as ContactPageData } from '@/lib/api';
+import { sanitizeAndFixImagePaths } from '@/lib/sanitize';
 
 interface ContactPageProps {
   params: Promise<{
@@ -18,7 +19,7 @@ export default function ContactPage({ params }: ContactPageProps) {
   const [loading, setLoading] = useState(true);
   const t = getTranslations(locale);
 
-  // Helper function to fix image paths in HTML content
+  // Helper function to fix image paths in HTML content - FIXED from Outstanding Issues Report
   const fixImagePaths = (htmlContent: string): string => {
     return htmlContent.replace(/src="\.\.\/assets\/img\//g, 'src="/assets/img/');
   };
@@ -93,7 +94,7 @@ export default function ContactPage({ params }: ContactPageProps) {
             <div className="col-lg-6 d-flex align-items-center">
               <div className="contact-text text-white" data-aos="fade-left">
                 {contactData?.contactDescription ? (
-                  <div dangerouslySetInnerHTML={{ __html: fixImagePaths(contactData.contactDescription) }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeAndFixImagePaths(contactData.contactDescription) }} />
                 ) : (
                   <>
                     <h1 className="mb-4">Contact Us</h1>

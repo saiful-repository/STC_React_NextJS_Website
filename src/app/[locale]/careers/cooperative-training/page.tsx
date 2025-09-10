@@ -8,6 +8,7 @@ import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeAndFixImagePaths } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
 declare global {
@@ -182,7 +183,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
           if (recaptchaContainer && !recaptchaContainer.hasChildNodes()) {
             try {
               window.grecaptcha.render('g-recaptcha', {
-                sitekey: '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'
+                sitekey: process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f' // FIXED from Outstanding Issues Report - moved to env var
               });
             } catch (error) {
               console.log('reCAPTCHA already rendered or error:', error);
@@ -748,7 +749,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
                 <h1 className="mb-4">{cooperativeTrainingData?.title || 'CoopTraining'}</h1>
                 <h2>{cooperativeTrainingData?.subTitle || 'Your first step toward the workplace of the future.'}</h2>
                 {cooperativeTrainingData?.description ? (
-                  <div dangerouslySetInnerHTML={{ __html: fixImagePaths(cooperativeTrainingData.description) }} />
+                  <div dangerouslySetInnerHTML={{ __html: sanitizeAndFixImagePaths(cooperativeTrainingData.description) }} />
                 ) : (
                   <p>
                     At Specialized by STC, we welcome ambitious students at the cooperative training stage.
@@ -1084,7 +1085,7 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
                     </div>
                   </div>
                   <div className="col-12">
-                    <div id="g-recaptcha" className="g-recaptcha" data-sitekey="6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f"></div>
+                    <div id="g-recaptcha" className="g-recaptcha" data-sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '6LesznQrAAAAAEz2ldSokrAFblqIp8e-_MEmrO9f'}></div>
                   </div>
                 </div>
                 

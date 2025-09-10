@@ -12,6 +12,7 @@ import 'swiper/css/effect-fade';
 import { useIndustryDetails } from '@/lib/hooks/useIndustryDetails';
 import ContactForm from '@/components/ContactForm';
 import PageMetadata from '@/components/PageMetadata';
+import { sanitizeHTML } from '@/lib/sanitize';
 
 interface IndustryPageProps {
   params: Promise<{
@@ -89,7 +90,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
           <div className="img-content" data-aos="fade-up">
             <img src={data.bannerImage} className="img-fluid" alt={`${slug}-banner`} />
             <div className="content">
-              <div dangerouslySetInnerHTML={{ __html: data.description }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.description) }} />
               <Link href={data.contactUsLink} className="btn-default-red">
                 <span>{data.contactUsText}</span>
               </Link>
@@ -104,11 +105,11 @@ export default function IndustryPage({ params }: IndustryPageProps) {
           <div className="row">
             <div className="col-md-6" data-aos="fade-left">
               <div className="title-industry">
-                <div dangerouslySetInnerHTML={{ __html: data.aboutSectorFirstDescription }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.aboutSectorFirstDescription) }} />
               </div>
             </div>
             <div className="col-md-6" data-aos="fade-right">
-              <div dangerouslySetInnerHTML={{ __html: data.aboutSectorSecondDescription }} />
+              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.aboutSectorSecondDescription) }} />
             </div>
           </div>
         </div>
@@ -143,20 +144,20 @@ export default function IndustryPage({ params }: IndustryPageProps) {
                       <div className="col-lg-5 col-md-6">
                         <div className="content">
                           <div className="title-industry">
-                            <div dangerouslySetInnerHTML={{ __html: data.whatDoWeFace.description }} />
+                            <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.whatDoWeFace.description) }} />
                           </div>
                           <ul className="list-unstyled">
                             <li>
                               <div className="box">
                                 {item.problemTitle}
                               </div>
-                              <div dangerouslySetInnerHTML={{ __html: item.problemDescription }} />
+                              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.problemDescription) }} />
                             </li>
                             <li>
                               <div className="box">
                                 {item.solutionTitle}
                               </div>
-                              <div dangerouslySetInnerHTML={{ __html: item.solutionDescription }} />
+                              <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(item.solutionDescription) }} />
                             </li>
                           </ul>
                         </div>
@@ -186,7 +187,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
           <div className="row justify-content-center align-items-center text-center" data-aos="fade-up">
             <div className="col-lg-6">
               <div className="title-industry">
-                <div dangerouslySetInnerHTML={{ __html: data.realWorldUseCase.description }} />
+                <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.realWorldUseCase.description) }} />
               </div>
             </div>
           </div>
