@@ -14,16 +14,34 @@ export function useFooterContent(locale: string): UseFooterContentReturn {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchFooterContent = async () => {
+    const fetchFooterContent = async (retryCount = 0) => {
       try {
         setLoading(true);
         setError(null);
         
+        console.log('Fetching footer content for locale:', locale, retryCount > 0 ? `(retry ${retryCount})` : '');
         const data = await api.getFooterContent(locale);
+        console.log('Footer content fetched successfully:', data);
         setFooterData(data);
       } catch (err) {
         console.error('Error fetching footer content:', err);
-        setError(err instanceof Error ? err.message : 'Failed to fetch footer content');
+        const errorMessage = err instanceof Error ? err.message : 'Failed to fetch footer content';
+        console.error('Error details:', { 
+          error: err, 
+          message: errorMessage, 
+          locale,
+          retryCount,
+          timestamp: new Date().toISOString()
+        });
+        
+        // Retry once for timeout errors
+        if (retryCount === 0 && errorMessage.includes('timeout')) {
+          console.log('Retrying footer content fetch due to timeout...');
+          setTimeout(() => fetchFooterContent(1), 1000);
+          return;
+        }
+        
+        setError(errorMessage);
       } finally {
         setLoading(false);
       }

@@ -126,6 +126,7 @@ export async function fetchApi<T>(
         headers: {
           'Content-Type': 'application/json',
           'Origin': 'https://stc.nexacmstest.com',
+          'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         },
       });
 

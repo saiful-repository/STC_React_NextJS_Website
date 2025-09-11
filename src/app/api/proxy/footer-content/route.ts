@@ -13,6 +13,7 @@ export async function GET(request: NextRequest) {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     

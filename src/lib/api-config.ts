@@ -63,10 +63,11 @@ export const API_CONFIG = {
   HEADERS: {
     'Content-Type': 'application/json',
     'Origin': 'https://stc.nexacmstest.com',
+    'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
   },
   
   // Timeout settings
-  TIMEOUT: 10000, // 10 seconds
+  TIMEOUT: 30000, // 30 seconds
 } as const;
 
 // Helper function to build full API URL
@@ -117,6 +118,7 @@ export const apiRequest = async <T>(
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         ...options.headers,
       },
       signal: controller.signal,
@@ -137,6 +139,14 @@ export const apiRequest = async <T>(
     return data;
   } catch (error) {
     clearTimeout(timeoutId);
+    
+    // Check if the error is due to abort
+    if (error instanceof Error && error.name === 'AbortError') {
+      const abortError = new Error('Request was cancelled due to timeout. Please try again.');
+      logApiResponse(endpoint, false, abortError);
+      throw abortError;
+    }
+    
     const handledError = handleApiError(error);
     logApiResponse(endpoint, false, handledError);
     throw new Error(handledError);
@@ -213,6 +223,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -233,6 +244,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -253,6 +265,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -268,6 +281,9 @@ export const api = {
   submitCareerApplication: (formData: FormData) => 
     fetch(`${API_CONFIG.BASE_URL}/api/career/submit`, {
       method: 'POST',
+      headers: {
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
+      },
       body: formData,
     }),
     
@@ -280,6 +296,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -300,6 +317,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -320,6 +338,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
@@ -340,6 +359,7 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://stc.nexacmstest.com',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
     
