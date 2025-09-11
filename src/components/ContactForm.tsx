@@ -290,6 +290,7 @@ export default function ContactForm({
         headers: {
           'Content-Type': 'application/json',
           'Origin': 'https://stc.nexacmstest.com',
+          'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         },
         body: JSON.stringify(submitData)
       });

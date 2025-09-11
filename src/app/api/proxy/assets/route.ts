@@ -22,6 +22,7 @@ export async function GET(request: NextRequest) {
       headers: {
         'Origin': 'https://www.stcsc.sa',
         'User-Agent': 'Mozilla/5.0 (compatible; STC-Proxy/1.0)',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
 
