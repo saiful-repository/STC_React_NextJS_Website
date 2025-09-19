@@ -21,6 +21,8 @@ export interface RealWorldUseCaseSection {
   data: RealWorldUseCase[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface IndustryDetailsApiResponse {
   title: string;
   description: string;
@@ -31,4 +33,5 @@ export interface IndustryDetailsApiResponse {
   aboutSectorSecondDescription: string;
   whatDoWeFace: WhatDoWeFace;
   realWorldUseCase: RealWorldUseCaseSection;
+  seoInfo: SeoInfo;
 } 

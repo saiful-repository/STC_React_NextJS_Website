@@ -7,7 +7,7 @@ import { useCooperativeTrainingContent } from '@/lib/hooks/useCooperativeTrainin
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeAndFixImagePaths } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
@@ -722,10 +722,16 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
 
   // Show loading state while content is being fetched
   if (contentLoading) {
-    return (
-      <>
-        <PageMetadata pageKey="cooperative-training" locale={locale} />
-        <div className="container-fluid px-7 py-5">
+  return (
+    <>
+      {cooperativeTrainingData?.seoInfo && (
+        <SEOHead 
+          seoInfo={cooperativeTrainingData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/careers/cooperative-training`}
+        />
+      )}
+      <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
@@ -741,7 +747,13 @@ export default function CooperativeTrainingPage({ params }: CooperativeTrainingP
 
   return (
     <>
-      <PageMetadata pageKey="cooperative-training" locale={locale} />
+      {cooperativeTrainingData?.seoInfo && (
+        <SEOHead 
+          seoInfo={cooperativeTrainingData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/careers/cooperative-training`}
+        />
+      )}
       <section className="career-inner-section">
         <div className="container-fluid px-7">
                       <div className="contact-section" style={{backgroundImage: `url('${cooperativeTrainingData?.image || '/assets/img/careers/bg2.png'}')`}}>

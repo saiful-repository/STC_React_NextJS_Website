@@ -7,7 +7,7 @@ import AOSInitializer from '@/components/AOSInitializer';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
 import BlogCarousel from '@/components/BlogCarousel';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useAboutContent } from '@/lib/hooks/useAboutContent';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -169,7 +169,13 @@ export default function AboutPage({ params }: AboutPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="about" locale={locale} />
+      {aboutData?.seoInfo && (
+        <SEOHead 
+          seoInfo={aboutData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/about`}
+        />
+      )}
       <AOSInitializer />
       
       {/* About Section */}

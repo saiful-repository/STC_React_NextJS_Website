@@ -777,6 +777,132 @@ section.solution-banner .img-box img {
   object-fit: cover;
 }
 
+  .cookies-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .cookies-popup {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 1000px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .dark-theme .cookies-popup {
+    background: #1c262e;
+  }
+
+  .cookies-popup-content {
+    padding: 30px;
+  }
+
+  .cookies-description {
+    margin-bottom: 25px;
+    line-height: 1.6;
+    color: #333;
+    font-size: 16px;
+  }
+  .dark-theme .cookies-description {
+    color: #fff;
+  }
+
+  .cookies-description p {
+    margin: 0 0 15px 0;
+  }
+
+  .cookies-description a {
+    color: #333;
+    text-decoration: underline;
+  }
+  .dark-theme .cookies-description a {
+    color: #fff;
+  }
+
+  .cookies-description a:hover {
+    color: #b02a37;
+  }
+
+  .cookies-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .btn-cookies-accept,
+  .btn-cookies-cancel {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+  }
+
+  .btn-cookies-accept {
+    background-color: #dc3545;
+    color: white;
+  }
+
+  .btn-cookies-accept:hover {
+    background-color: #b02a37;
+    transform: translateY(-1px);
+  }
+
+  .btn-cookies-cancel {
+    background-color: transparent;
+    color: #333;
+    border: 1px solid #333;
+  }
+  .dark-theme .btn-cookies-cancel {
+    color: #fff;
+    border: 1px solid #fff;
+  }
+
+  .btn-cookies-cancel:hover {
+    background-color: #e9ecef;
+    color: #495057;
+  }
+  .dark-theme .btn-cookies-cancel:hover {
+    background-color: #fff;
+    color: #333;
+  }
+
+  @media (max-width: 768px) {
+    .cookies-popup {
+      margin: 20px;
+      max-width: none;
+    }
+
+    .cookies-popup-content {
+      padding: 20px;
+    }
+
+    .cookies-buttons {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-cookies-accept,
+    .btn-cookies-cancel {
+      width: 100%;
+      min-width: auto;
+    }
+  }
+
 /* 
 .terms-section-content.table-responsive table td,
 .terms-section-content.table-responsive table th,

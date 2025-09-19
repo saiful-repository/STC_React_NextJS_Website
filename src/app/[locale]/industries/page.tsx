@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { getTranslations } from '@/lib/translations';
 import { useIndustryContent } from '@/lib/hooks/useIndustryContent';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 interface IndustriesPageProps {
@@ -52,8 +52,13 @@ export default function IndustriesPage({ params }: IndustriesPageProps) {
 
   return (
     <>
-      {/* Page Metadata */}
-      <PageMetadata pageKey="industries" locale={locale} />
+      {data?.seoInfo && (
+        <SEOHead 
+          seoInfo={data.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/industries`}
+        />
+      )}
       
       {/* Inner Banner */}
       <section className="inner-banner-section" style={{backgroundImage: 'url(\'/assets/img/industries/industry-map.png\')'}}>

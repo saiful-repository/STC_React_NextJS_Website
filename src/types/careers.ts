@@ -1,3 +1,5 @@
+import { SeoInfo } from './seo';
+
 export interface CareersApiResponse {
   title: string;
   description: string;
@@ -30,4 +32,5 @@ export interface CareersApiResponse {
     applyNowLink: string;
     applyNowText: string;
   };
+  seoInfo: SeoInfo;
 } 

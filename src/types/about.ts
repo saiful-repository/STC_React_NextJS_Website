@@ -1,3 +1,5 @@
+import { SeoInfo } from './seo';
+
 export interface AboutApiResponse {
   title: string;
   description: string;
@@ -58,4 +60,5 @@ export interface AboutApiResponse {
       features: string;
     }>;
   };
+  seoInfo: SeoInfo;
 } 

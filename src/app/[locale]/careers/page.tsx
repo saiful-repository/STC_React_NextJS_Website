@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getTranslations } from '@/lib/translations';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useCareersContent } from '@/lib/hooks/useCareersContent';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -22,7 +22,13 @@ export default function CareersPage({ params }: CareersPageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="careers" locale={locale} />
+        {data?.seoInfo && (
+          <SEOHead 
+            seoInfo={data.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/careers`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
@@ -41,7 +47,13 @@ export default function CareersPage({ params }: CareersPageProps) {
   if (error || !data) {
     return (
       <>
-        <PageMetadata pageKey="careers" locale={locale} />
+        {data?.seoInfo && (
+          <SEOHead 
+            seoInfo={data.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/careers`}
+          />
+        )}
         <div className="container mt-5">
           <div className="alert alert-danger" role="alert">
             {error || t.failedToLoadCareersContent}
@@ -53,7 +65,13 @@ export default function CareersPage({ params }: CareersPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="careers" locale={locale} />
+      {data?.seoInfo && (
+        <SEOHead 
+          seoInfo={data.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/careers`}
+        />
+      )}
       {/* Inner Banner */}
       <section className="career-banner-section">
         <div className="container-fluid px-7">

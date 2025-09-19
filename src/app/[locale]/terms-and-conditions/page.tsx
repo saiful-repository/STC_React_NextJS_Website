@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getTermsAndConditionsContent, TermsAndConditionsContent } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 interface TermsAndConditionsPageProps {
@@ -44,7 +44,6 @@ export default function TermsAndConditionsPage({ params }: TermsAndConditionsPag
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="terms" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -68,7 +67,6 @@ export default function TermsAndConditionsPage({ params }: TermsAndConditionsPag
   if (error) {
     return (
       <>
-        <PageMetadata pageKey="terms" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -98,7 +96,6 @@ export default function TermsAndConditionsPage({ params }: TermsAndConditionsPag
   if (!content) {
     return (
       <>
-        <PageMetadata pageKey="terms" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -118,7 +115,13 @@ export default function TermsAndConditionsPage({ params }: TermsAndConditionsPag
 
   return (
     <>
-      <PageMetadata pageKey="terms" locale={locale} />
+      {content?.seoInfo && (
+        <SEOHead 
+          seoInfo={content.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/terms-and-conditions`}
+        />
+      )}
       <section className="terms-section-content">
         <div className="container-fluid px-7">
           <div className="row">

@@ -101,6 +101,8 @@ export interface FAQ {
   data: FAQItem[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface SolutionDetailsApiResponse {
   title: string;
   description: string;
@@ -118,4 +120,5 @@ export interface SolutionDetailsApiResponse {
   integrationSystem: IntegrationSystem;
   sectorWeServe: SectorWeServe;
   faq: FAQ;
+  seoInfo: SeoInfo;
 } 

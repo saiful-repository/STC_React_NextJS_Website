@@ -13,7 +13,8 @@ import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
 import ModelViewer from '@/components/ModelViewer';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
+import CookiesPopup from '@/components/CookiesPopup';
 import { sanitizeHTML } from '@/lib/sanitize';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -142,6 +143,12 @@ export default function HomePage({ params }: HomePageProps) {
           faq: {
             description: 'Your Questions Answered Here.',
             faqs: []
+          },
+          seoInfo: {
+            metaTitle: 'Home - Specialized by STC',
+            metaDescription: 'Explore advanced mission-critical communication solutions powered by the latest AI and IoT technologies.',
+            metaKeywords: 'STC, communication solutions, mission-critical, AI, IoT',
+            metaRobot: 'index, follow'
           }
         });
 
@@ -184,7 +191,13 @@ export default function HomePage({ params }: HomePageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="home" locale={locale} />
+      {homeData?.seoInfo && (
+        <SEOHead 
+          seoInfo={homeData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}`}
+        />
+      )}
       
       {/* Slider Section */}
       <section className="slider-section" suppressHydrationWarning>
@@ -518,6 +531,9 @@ export default function HomePage({ params }: HomePageProps) {
 
       {/* Contact Form */}
       <ContactForm locale={locale} />
+
+      {/* Cookies Popup */}
+      <CookiesPopup locale={locale} />
     </>
   );
 } 

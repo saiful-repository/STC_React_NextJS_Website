@@ -5,9 +5,12 @@ export interface Industry {
   readMoreLink: string;
 }
 
+import { SeoInfo } from './seo';
+
 export interface IndustryContentApiResponse {
   description: string;
   contactUsLink: string;
   contactUsText: string;
   industry: Industry[];
+  seoInfo: SeoInfo;
 } 

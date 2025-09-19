@@ -8,7 +8,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useBlogDetails } from '@/lib/hooks/useBlogDetails';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -28,7 +28,13 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="blogs" locale={locale} />
+        {blogData?.seoInfo && (
+          <SEOHead 
+            seoInfo={blogData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/blogs/${slug}`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="row justify-content-center">
             <div className="col-12 text-center">
@@ -47,7 +53,13 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
   if (error || !blogData) {
     return (
       <>
-        <PageMetadata pageKey="blogs" locale={locale} />
+        {blogData?.seoInfo && (
+          <SEOHead 
+            seoInfo={blogData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/blogs/${slug}`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="row justify-content-center">
             <div className="col-12 text-center">
@@ -64,11 +76,13 @@ export default function BlogArticlePage({ params }: BlogArticlePageProps) {
 
   return (
     <>
-      <PageMetadata 
-        pageKey="blogs" 
-        locale={locale} 
-        dynamicData={blogData}
-      />
+      {blogData?.seoInfo && (
+        <SEOHead 
+          seoInfo={blogData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/blogs/${slug}`}
+        />
+      )}
       {/* Blog Single Section */}
       <section className="blog-section blog-single-section">
         <div className="container">

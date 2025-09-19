@@ -11,6 +11,8 @@ export interface NewsLatest {
   data: NewsItem[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface NewsApiResponse {
   title: string;
   image: string;
@@ -21,4 +23,5 @@ export interface NewsApiResponse {
   browseMoreText: string;
   browseMoreLink: string;
   latestNewsHeading: string;
+  seoInfo: SeoInfo;
 } 

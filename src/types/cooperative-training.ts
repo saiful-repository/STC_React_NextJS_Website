@@ -3,6 +3,8 @@ export interface StaticLabel {
   displayLabel: string;
 }
 
+import { SeoInfo } from './seo';
+
 export interface CooperativeTrainingApiResponse {
   title: string;
   subTitle: string;
@@ -12,4 +14,5 @@ export interface CooperativeTrainingApiResponse {
   staticLabels: StaticLabel[];
   gpa: string[];
   yearsOfExperience: string[] | null;
+  seoInfo: SeoInfo;
 } 

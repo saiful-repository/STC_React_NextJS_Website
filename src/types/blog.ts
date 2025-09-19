@@ -12,6 +12,8 @@ export interface BlogLatest {
   data: BlogItem[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface BlogApiResponse {
   title: string;
   image: string;
@@ -22,6 +24,7 @@ export interface BlogApiResponse {
   latest: BlogLatest;
   browseMoreText: string;
   browseMoreLink: string;
+  seoInfo: SeoInfo;
 }
 
 export interface BlogLatestApiResponse {

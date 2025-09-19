@@ -8,7 +8,7 @@ import { useExperiencedProfessionalsContent } from '@/lib/hooks/useExperiencedPr
 import { CustomDropdown } from '@/components/CustomDropdown';
 import { api } from '@/lib/api-config';
 import { getTranslations } from '@/lib/translations';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 // TypeScript declarations for reCAPTCHA
@@ -548,10 +548,16 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
 
   // Show loading state while content is being fetched
   if (contentLoading) {
-    return (
-      <>
-        <PageMetadata pageKey="experienced-professionals" locale={locale} />
-        <div className="container-fluid px-7 py-5">
+  return (
+    <>
+      {experiencedProfessionalsData?.seoInfo && (
+        <SEOHead 
+          seoInfo={experiencedProfessionalsData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/careers/experienced-professionals`}
+        />
+      )}
+      <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
             <div className="spinner-border text-primary" role="status">
@@ -589,7 +595,13 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
 
   return (
     <>
-      <PageMetadata pageKey="experienced-professionals" locale={locale} />
+      {experiencedProfessionalsData?.seoInfo && (
+        <SEOHead 
+          seoInfo={experiencedProfessionalsData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/careers/experienced-professionals`}
+        />
+      )}
       <section className="career-inner-section">
         <div className="container-fluid px-7">
           <div className="contact-section" style={{backgroundImage: `url("${experiencedProfessionalsData?.image || '/assets/img/careers/bg1.png'}")`}}>

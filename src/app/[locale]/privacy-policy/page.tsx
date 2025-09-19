@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getPrivacyPolicyContent, PrivacyPolicyContent } from '@/lib/api';
 import { getTranslations } from '@/lib/translations';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 interface PrivacyPolicyPageProps {
@@ -44,7 +44,6 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="privacy" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -68,7 +67,6 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
   if (error) {
     return (
       <>
-        <PageMetadata pageKey="privacy" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -98,7 +96,6 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
   if (!content) {
     return (
       <>
-        <PageMetadata pageKey="privacy" locale={locale} />
         <section className="terms-section-content">
           <div className="container-fluid px-7">
             <div className="row">
@@ -118,7 +115,13 @@ export default function PrivacyPolicyPage({ params }: PrivacyPolicyPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="privacy" locale={locale} />
+      {content?.seoInfo && (
+        <SEOHead 
+          seoInfo={content.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/privacy-policy`}
+        />
+      )}
       <section className="terms-section-content">
         <div className="container-fluid px-7">
           <div className="row">

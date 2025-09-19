@@ -13,7 +13,7 @@ import ContactForm from '@/components/ContactForm';
 import HoverSolution from '@/components/HoverSolution';
 import TabNavigation from '@/components/TabNavigation';
 import { useSolutionDetails } from '@/lib/hooks/useSolutionDetails';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 interface SolutionPageProps {
@@ -84,12 +84,13 @@ export default function SolutionPage({ params }: SolutionPageProps) {
 
   return (
     <>
-      {/* Dynamic Metadata */}
-      <PageMetadata 
-        pageKey={`solution-${slug}`} 
-        locale={locale} 
-        dynamicData={solutionDetails}
-      />
+      {solutionDetails?.seoInfo && (
+        <SEOHead 
+          seoInfo={solutionDetails.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/solutions/${slug}`}
+        />
+      )}
       
       {/* Inner Banner */}
       <section className="solution-banner">

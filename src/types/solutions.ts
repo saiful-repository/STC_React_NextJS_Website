@@ -1,3 +1,5 @@
+import { SeoInfo } from './seo';
+
 export interface SolutionSlider {
   title: string;
   description: string;
@@ -32,4 +34,5 @@ export interface SolutionsApiResponse {
   solutionSliders: SolutionSlider[];
   circleText: string;
   solutions: Solution[];
+  seoInfo: SeoInfo;
 } 

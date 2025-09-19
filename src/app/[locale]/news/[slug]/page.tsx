@@ -8,7 +8,7 @@ import { Autoplay, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/pagination';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useNewsDetails } from '@/lib/hooks/useNewsDetails';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -28,7 +28,13 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="news" locale={locale} />
+        {newsDetails?.seoInfo && (
+          <SEOHead 
+            seoInfo={newsDetails.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/news/${slug}`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="text-center">
             <div className="spinner-border text-primary" role="status">
@@ -44,7 +50,13 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
   if (error || !newsDetails) {
     return (
       <>
-        <PageMetadata pageKey="news" locale={locale} />
+        {newsDetails?.seoInfo && (
+          <SEOHead 
+            seoInfo={newsDetails.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/news/${slug}`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="text-center">
             <h3>{t.errorLoadingNewsDetails}</h3>
@@ -57,11 +69,13 @@ export default function NewsArticlePage({ params }: NewsArticlePageProps) {
 
   return (
     <>
-      <PageMetadata 
-        pageKey="news" 
-        locale={locale} 
-        dynamicData={newsDetails}
-      />
+      {newsDetails?.seoInfo && (
+        <SEOHead 
+          seoInfo={newsDetails.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/news/${slug}`}
+        />
+      )}
       {/* News Banner */}
       <section className="news-banner">
         {newsDetails.image && <img src={newsDetails.image} className="img-fluid" alt="poster" />}

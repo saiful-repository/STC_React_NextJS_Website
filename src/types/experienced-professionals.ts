@@ -3,6 +3,8 @@ export interface StaticLabel {
   displayLabel: string;
 }
 
+import { SeoInfo } from './seo';
+
 export interface ExperiencedProfessionalsApiResponse {
   title: string;
   subTitle: string;
@@ -12,4 +14,5 @@ export interface ExperiencedProfessionalsApiResponse {
   staticLabels: StaticLabel[];
   gpa: string[] | null;
   yearsOfExperience: string[] | null;
+  seoInfo: SeoInfo;
 } 

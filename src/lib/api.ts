@@ -9,6 +9,8 @@ export interface ApiResponse<T> {
   message?: string;
 }
 
+import { SeoInfo } from '@/types/seo';
+
 // New HomeContent interface matching the API structure
 export interface HomeContent {
   topSlider: Array<{
@@ -55,6 +57,7 @@ export interface HomeContent {
       answer: string;
     }>;
   };
+  seoInfo: SeoInfo;
 }
 
 export interface PartnerContent {
@@ -81,6 +84,7 @@ export interface ContactSection {
     originalLabel: string;
     displayLabel: string;
   }>;
+  seoInfo: SeoInfo;
 }
 
 export interface ContactPage {
@@ -97,14 +101,17 @@ export interface ContactPage {
     originalLabel: string;
     displayLabel: string;
   }>;
+  seoInfo: SeoInfo;
 }
 
 export interface PrivacyPolicyContent {
   description: string;
+  seoInfo: SeoInfo;
 }
 
 export interface TermsAndConditionsContent {
   description: string;
+  seoInfo: SeoInfo;
 }
 
 export async function fetchApi<T>(

@@ -6,7 +6,7 @@ import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useNewsContent } from '@/lib/hooks/useNewsContent';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -30,7 +30,13 @@ export default function NewsPage({ params }: NewsPageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="news" locale={locale} />
+        {newsData?.seoInfo && (
+          <SEOHead 
+            seoInfo={newsData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/news`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
@@ -49,7 +55,13 @@ export default function NewsPage({ params }: NewsPageProps) {
   if (error || !newsData) {
     return (
       <>
-        <PageMetadata pageKey="news" locale={locale} />
+        {newsData?.seoInfo && (
+          <SEOHead 
+            seoInfo={newsData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/news`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="text-center">
             <h3>{t.errorLoadingNewsContent}</h3>
@@ -62,7 +74,13 @@ export default function NewsPage({ params }: NewsPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="news" locale={locale} />
+      {newsData?.seoInfo && (
+        <SEOHead 
+          seoInfo={newsData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/news`}
+        />
+      )}
       <section className="blog-section news-section">
         <div className="container-fluid p-0">
           <div className="row">

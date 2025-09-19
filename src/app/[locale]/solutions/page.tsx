@@ -9,7 +9,7 @@ import type { Swiper as SwiperType } from 'swiper';
 import { Navigation, EffectFade } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
 import ModelViewer from '@/components/ModelViewer';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useSolutions } from '@/lib/hooks/useSolutions';
 import AOS from 'aos';
 import { sanitizeHTML } from '@/lib/sanitize';
@@ -136,7 +136,13 @@ export default function SolutionsPage({ params }: SolutionsPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="solutions" locale={locale} />
+      {solutionsData?.seoInfo && (
+        <SEOHead 
+          seoInfo={solutionsData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/solutions`}
+        />
+      )}
       {/* Banner Section with Swiper */}
       <section className="solutions-banner">
         <div className="container-fluid px-7">

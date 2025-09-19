@@ -11,7 +11,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/effect-fade';
 import { useIndustryDetails } from '@/lib/hooks/useIndustryDetails';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { sanitizeHTML } from '@/lib/sanitize';
 
 interface IndustryPageProps {
@@ -61,12 +61,13 @@ export default function IndustryPage({ params }: IndustryPageProps) {
 
   return (
     <>
-      {/* Dynamic Metadata */}
-      <PageMetadata 
-        pageKey={`industry-${slug}`} 
-        locale={locale} 
-        dynamicData={data}
-      />
+      {data?.seoInfo && (
+        <SEOHead 
+          seoInfo={data.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/industries/${slug}`}
+        />
+      )}
       
       {/* Industry Banner */}
       <div className="industry-banner">

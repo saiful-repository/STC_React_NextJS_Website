@@ -11,10 +11,13 @@ export interface NewsDetailsOtherNewsSection {
   data: NewsDetailsOtherNews[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface NewsDetailsApiResponse {
   title: string;
   description: string;
   image: string;
   publishedDate: string;
   otherNews: NewsDetailsOtherNewsSection;
+  seoInfo: SeoInfo;
 } 

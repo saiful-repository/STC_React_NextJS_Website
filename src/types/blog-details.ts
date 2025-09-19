@@ -12,6 +12,8 @@ export interface BlogDetailsOtherBlogs {
   data: BlogDetailsOtherBlog[];
 }
 
+import { SeoInfo } from './seo';
+
 export interface BlogDetailsApiResponse {
   title: string;
   description: string;
@@ -19,4 +21,5 @@ export interface BlogDetailsApiResponse {
   publishedDate: string;
   readingTime: string;
   otherBlog: BlogDetailsOtherBlogs;
+  seoInfo: SeoInfo;
 } 

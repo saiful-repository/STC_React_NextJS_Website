@@ -6,7 +6,7 @@ import { getTranslations } from '@/lib/translations';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { useBlogContent } from '@/lib/hooks/useBlogContent';
 import { sanitizeHTML } from '@/lib/sanitize';
 
@@ -30,7 +30,13 @@ export default function BlogPage({ params }: BlogPageProps) {
   if (loading) {
     return (
       <>
-        <PageMetadata pageKey="blogs" locale={locale} />
+        {blogData?.seoInfo && (
+          <SEOHead 
+            seoInfo={blogData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/blogs`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
         <div className="row justify-content-center">
           <div className="col-12 text-center">
@@ -49,7 +55,13 @@ export default function BlogPage({ params }: BlogPageProps) {
   if (error || !blogData) {
     return (
       <>
-        <PageMetadata pageKey="blogs" locale={locale} />
+        {blogData?.seoInfo && (
+          <SEOHead 
+            seoInfo={blogData.seoInfo} 
+            locale={locale}
+            canonicalUrl={`/${locale}/blogs`}
+          />
+        )}
         <div className="container-fluid px-7 py-5">
           <div className="row justify-content-center">
             <div className="col-12 text-center">
@@ -66,7 +78,13 @@ export default function BlogPage({ params }: BlogPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="blogs" locale={locale} />
+      {blogData?.seoInfo && (
+        <SEOHead 
+          seoInfo={blogData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/blogs`}
+        />
+      )}
       <section className="blog-section">
         <div className="container">
           <div className="last-post-added" data-aos="fade-up">

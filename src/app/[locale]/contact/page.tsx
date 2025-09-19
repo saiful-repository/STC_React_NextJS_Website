@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { getTranslations } from '@/lib/translations';
 import ContactForm from '@/components/ContactForm';
-import PageMetadata from '@/components/PageMetadata';
+import SEOHead from '@/components/SEOHead';
 import { getContactPage, ContactPage as ContactPageData } from '@/lib/api';
 import { sanitizeAndFixImagePaths } from '@/lib/sanitize';
 
@@ -85,7 +85,13 @@ export default function ContactPage({ params }: ContactPageProps) {
 
   return (
     <>
-      <PageMetadata pageKey="contact" locale={locale} />
+      {contactData?.seoInfo && (
+        <SEOHead 
+          seoInfo={contactData.seoInfo} 
+          locale={locale}
+          canonicalUrl={`/${locale}/contact`}
+        />
+      )}
       {/* Contact Form and Info */}
       <section className="contact-section" style={{backgroundImage: `url('${contactData?.image || '/assets/img/contact-bg.jpg'}')`}}>
         <div className="container-fluid px-7">
