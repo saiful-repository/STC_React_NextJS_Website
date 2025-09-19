@@ -575,7 +575,6 @@ export default function ExperiencedProfessionalsPage({ params }: ExperiencedProf
   if (contentError) {
     return (
       <>
-        <PageMetadata pageKey="experienced-professionals" locale={locale} />
         <section className="career-inner-section">
           <div className="container-fluid px-7">
             <div className="contact-section" style={{backgroundImage: 'url("/assets/img/careers/bg1.png")'}}>
