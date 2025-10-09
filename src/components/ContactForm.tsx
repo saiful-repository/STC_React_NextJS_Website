@@ -718,7 +718,7 @@ export default function ContactForm({
                   aria-label="Close"
                 ></button>
                 <i className="fas fa-check-circle text-success mb-3"></i>
-                <p>Your message has been sent successfully. We will contact you soon.</p>
+                <p>{t.messageSentSuccessfully}</p>
               </div>
             </div>
           </div>

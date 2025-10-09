@@ -19,42 +19,40 @@ export const API_CONFIG = {
   
   // API Endpoints
   ENDPOINTS: {
-    // Country and City APIs (using proxy to avoid CORS)
-    COUNTRIES: '/api/proxy/countries',
-    CITIES: '/api/proxy/cities',
-    
-    // Assets proxy for external resources (GLB files, etc.)
-    ASSETS: '/api/proxy/assets',
+    // Country and City APIs
+    COUNTRIES: '/api/country/list',
+    CITIES: '/api/city/list',
     
     // Career APIs
     CAREERS: '/api/careers',
     
     // Solutions API
-    SOLUTIONS: '/api/proxy/solutions',
+    SOLUTIONS: '/api/solution/content',
     
     // Solution Details API
-    SOLUTION_DETAILS: '/api/proxy/solution-details',
+    SOLUTION_DETAILS: '/api/solution/details',
     
     // Industry Content API
-    INDUSTRY_CONTENT: '/api/proxy/industry-content',
+    INDUSTRY_CONTENT: '/api/industry/content',
     
     // Industry Details API
-    INDUSTRY_DETAILS: '/api/proxy/industry-details',
+    INDUSTRY_DETAILS: '/api/industry/details',
     
     // About Content API
-    ABOUT_CONTENT: '/api/proxy/about-content',
+    ABOUT_CONTENT: '/api/about/content',
     
     // News API
-    NEWS_CONTENT: '/api/proxy/news-content',
-    NEWS_DETAILS: '/api/proxy/news-details',
+    NEWS_CONTENT: '/api/news/content',
+    NEWS_DETAILS: '/api/news/details',
     
     // Header API
-    HEADER_CONTENT: '/api/proxy/header-content',
+    HEADER_CONTENT: '/api/header/content',
     
     // Footer API
-    FOOTER_CONTENT: '/api/proxy/footer-content',
+    FOOTER_CONTENT: '/api/footer/content',
     
-    // Blog APIs are called directly to external API
+    // Cookies Popup API
+    COOKIES_POPUP: '/api/cookiespopup/content',
     
     // Add more endpoints here as needed
   },
@@ -62,6 +60,7 @@ export const API_CONFIG = {
   // API Headers
   HEADERS: {
     'Content-Type': 'application/json',
+    'Accept': 'application/json',
     'Origin': 'https://stc.nexacmstest.com',
     'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
   },
@@ -72,20 +71,7 @@ export const API_CONFIG = {
 
 // Helper function to build full API URL
 export const buildApiUrl = (endpoint: string, params?: Record<string, string>): string => {
-  // For proxy endpoints, use relative URLs
-  if (endpoint.startsWith('/api/proxy/')) {
-    const url = new URL(endpoint, typeof window !== 'undefined' ? window.location.origin : 'http://localhost:3000');
-    
-    if (params) {
-      Object.entries(params).forEach(([key, value]) => {
-        url.searchParams.append(key, value);
-      });
-    }
-    
-    return url.toString();
-  }
-  
-  // For external APIs, use the full URL
+  // Build full URL with base URL and endpoint
   const url = new URL(`${API_CONFIG.BASE_URL}${endpoint}`);
   
   if (params) {

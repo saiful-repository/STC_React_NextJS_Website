@@ -1,5 +1,3 @@
-import { useRouter } from 'next/router';
-
 export function getLocaleFromPath(pathname: string): string {
   const segments = pathname.split('/');
   return segments[1] === 'ar' ? 'ar' : 'en';
@@ -67,38 +65,18 @@ export function getLanguageSwitchUrl(currentPathname: string, targetLocale: stri
 } 
 
 /**
- * Transforms external URLs to use our proxy to avoid CORS issues
+ * Returns the URL as-is (direct access, no proxy needed)
  * @param url The original URL
- * @returns The proxied URL if it's external, or the original URL if it's local
+ * @returns The original URL
  */
 export function getProxiedUrl(url: string): string {
-  if (!url) return url;
-  
-  // If it's already a relative URL or localhost, return as is
-  if (url.startsWith('/') || url.startsWith('http://localhost') || url.startsWith('https://localhost')) {
-    return url;
-  }
-  
-  // If it's an external URL, proxy it
-  try {
-    const urlObj = new URL(url);
-    const allowedDomains = ['stc.nexacmstest.com', 'html.nexatestwp.com'];
-    
-    if (allowedDomains.includes(urlObj.hostname)) {
-      return `/api/proxy/assets?url=${encodeURIComponent(url)}`;
-    }
-  } catch (error) {
-    // If URL parsing fails, return the original URL
-    console.warn('Failed to parse URL for proxying:', url);
-  }
-  
-  return url;
+  return url || '';
 }
 
 /**
- * Checks if a URL is external (needs proxying)
+ * Checks if a URL is external
  * @param url The URL to check
- * @returns True if the URL is external and needs proxying
+ * @returns True if the URL is external
  */
 export function isExternalUrl(url: string): boolean {
   if (!url) return false;
@@ -107,7 +85,7 @@ export function isExternalUrl(url: string): boolean {
     const urlObj = new URL(url);
     const allowedDomains = ['stc.nexacmstest.com', 'html.nexatestwp.com'];
     return allowedDomains.includes(urlObj.hostname);
-  } catch (error) {
+  } catch {
     return false;
   }
 } 

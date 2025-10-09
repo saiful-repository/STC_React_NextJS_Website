@@ -299,7 +299,7 @@ export const translations: Record<string, Translations> = {
     submit: 'Submit',
     submitting: 'Submitting...',
     // Success Messages
-    messageSentSuccessfully: 'Your message has been sent successfully.',
+    messageSentSuccessfully: 'Your message has been sent successfully. We will contact you soon.',
     continue: 'Continue',
     // Blog and Navigation
     readNow: 'Read Now',
@@ -511,7 +511,7 @@ export const translations: Record<string, Translations> = {
     submit: 'إرسال',
     submitting: 'جاري الإرسال...',
     // Success Messages
-    messageSentSuccessfully: 'تم إرسال رسالتك بنجاح.',
+    messageSentSuccessfully: 'تم إرسال رسالتك بنجاح. سنتواصل معك قريباً.',
     continue: 'استمرار',
     // Blog and Navigation
     readNow: 'قراءة الآن',
