@@ -15,44 +15,44 @@ import { handleApiError, logApiRequest, logApiResponse } from './api-utils';
 // API Configuration
 export const API_CONFIG = {
   // Base URL for all APIs
-  BASE_URL: 'https://stc.nexacmstest.com',
+  BASE_URL: 'https://stcproxy.nexacmstest.com',
   
   // API Endpoints
   ENDPOINTS: {
     // Country and City APIs
-    COUNTRIES: '/api/country/list',
-    CITIES: '/api/city/list',
+    COUNTRIES: '/api/proxy/country/list',
+    CITIES: '/api/proxy/city/list',
     
     // Career APIs
-    CAREERS: '/api/careers',
+    CAREERS: '/api/proxy/careers',
     
     // Solutions API
-    SOLUTIONS: '/api/solution/content',
+    SOLUTIONS: '/api/proxy/solution/content',
     
     // Solution Details API
-    SOLUTION_DETAILS: '/api/solution/details',
+    SOLUTION_DETAILS: '/api/proxy/solution/details',
     
     // Industry Content API
-    INDUSTRY_CONTENT: '/api/industry/content',
+    INDUSTRY_CONTENT: '/api/proxy/industry/content',
     
     // Industry Details API
-    INDUSTRY_DETAILS: '/api/industry/details',
+    INDUSTRY_DETAILS: '/api/proxy/industry/details',
     
     // About Content API
-    ABOUT_CONTENT: '/api/about/content',
+    ABOUT_CONTENT: '/api/proxy/about/content',
     
     // News API
-    NEWS_CONTENT: '/api/news/content',
-    NEWS_DETAILS: '/api/news/details',
+    NEWS_CONTENT: '/api/proxy/news/content',
+    NEWS_DETAILS: '/api/proxy/news/details',
     
     // Header API
-    HEADER_CONTENT: '/api/header/content',
+    HEADER_CONTENT: '/api/proxy/header/content',
     
     // Footer API
-    FOOTER_CONTENT: '/api/footer/content',
+    FOOTER_CONTENT: '/api/proxy/footer/content',
     
     // Cookies Popup API
-    COOKIES_POPUP: '/api/cookiespopup/content',
+    COOKIES_POPUP: '/api/proxy/cookiespopup/content',
     
     // Add more endpoints here as needed
   },
@@ -61,7 +61,7 @@ export const API_CONFIG = {
   HEADERS: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'Origin': 'https://stc.nexacmstest.com',
+    'Origin': 'https://stcproxy.nexacmstest.com',
     'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
   },
   
@@ -103,7 +103,7 @@ export const apiRequest = async <T>(
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         ...options.headers,
       },
@@ -202,13 +202,13 @@ export const api = {
   
   // Get blog content
   getBlogContent: async (lang: string = 'en'): Promise<BlogApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/blog/content?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/content?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -223,13 +223,13 @@ export const api = {
   
   // Get blog details
   getBlogDetails: async (urlTitle: string, lang: string = 'en'): Promise<BlogDetailsApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/blog/details?urlTitle=${encodeURIComponent(urlTitle)}&lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/details?urlTitle=${encodeURIComponent(urlTitle)}&lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -244,13 +244,13 @@ export const api = {
   
   // Get latest blogs
   getLatestBlogs: async (lang: string = 'en'): Promise<BlogLatestApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/blog/latest?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/latest?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -265,7 +265,7 @@ export const api = {
   
   // Submit career application
   submitCareerApplication: (formData: FormData) => 
-    fetch(`${API_CONFIG.BASE_URL}/api/career/submit`, {
+    fetch(`${API_CONFIG.BASE_URL}/api/proxy/career/submit`, {
       method: 'POST',
       headers: {
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
@@ -275,13 +275,13 @@ export const api = {
     
   // Get careers content
   getCareersContent: async (lang: string = 'en'): Promise<CareersApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/career/content?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/content?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -296,13 +296,13 @@ export const api = {
   
   // Get cooperative training content
   getCooperativeTrainingContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/career/cooperativetraining?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/cooperativetraining?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -317,13 +317,13 @@ export const api = {
 
   // Get fresh graduates content
   getFreshGraduatesContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/career/freshgraduates?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/freshgraduates?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -338,13 +338,13 @@ export const api = {
 
   // Get experienced professionals content
   getExperiencedProfessionalsContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/career/experiencedprofessionals?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/experiencedprofessionals?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stc.nexacmstest.com',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });

@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://stc.nexacmstest.com/api';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://stcproxy.nexacmstest.com/api/proxy';
 
 // Global request cache to prevent duplicate API calls
 const requestCache = new Map<string, Promise<any>>();
@@ -132,7 +132,7 @@ export async function fetchApi<T>(
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          'Origin': 'https://stc.nexacmstest.com',
+          'Origin': 'https://stcproxy.nexacmstest.com',
           'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         },
       });
