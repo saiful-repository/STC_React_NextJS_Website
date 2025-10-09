@@ -21,6 +21,16 @@ body.light-theme header .expand-down-wrapper {
   color: #fff;
   box-shadow: none;
 }
+body.light-theme .swiper-button-next, body.light-theme .swiper-button-prev {
+  color: #111;
+  border: 1px solid #111;
+}
+body.light-theme .swiper-button-next:hover,
+body.light-theme .swiper-button-prev:hover {
+  background-color: #4F008C;
+  border-color: #4F008C;
+  color: #fff;
+}
 body.light-theme header a.link-default ,
 body.light-theme header .text-wrapper {
   color: #1C262E;
