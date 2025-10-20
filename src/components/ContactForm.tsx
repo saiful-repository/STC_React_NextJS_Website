@@ -285,11 +285,11 @@ export default function ContactForm({
 
 
       // Submit form via API
-      const response = await fetch('https://stcproxy.nexacmstest.com/api/proxy/Contact/submit', {
+      const response = await fetch('https://cmsapi.stcsc.sa/api/proxy/Contact/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Origin': 'https://stcproxy.nexacmstest.com',
+          'Origin': 'https://cmsapi.stcsc.sa',
           'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         },
         body: JSON.stringify(submitData)

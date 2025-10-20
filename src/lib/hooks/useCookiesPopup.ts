@@ -12,11 +12,11 @@ export function useCookiesPopup(locale: string = 'en') {
     const fetchContent = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`https://stcproxy.nexacmstest.com/api/proxy/cookiespopup/content?lang=${locale}`, {
+        const response = await fetch(`https://cmsapi.stcsc.sa/api/proxy/cookiespopup/content?lang=${locale}`, {
           headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json',
-            'Origin': 'https://stcproxy.nexacmstest.com',
+            'Origin': 'https://cmsapi.stcsc.sa',
             'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
           },
         });

@@ -192,7 +192,7 @@ export default function IndustryPage({ params }: IndustryPageProps) {
               </div>
             </div>
           </div>
-          <div className="fact-content d-flex gap-3 align-items-center" data-aos="fade-up">
+          <div className="fact-content d-flex gap-3" data-aos="fade-up">
             {data.realWorldUseCase.data.map((item, index) => (
               <div key={index} className="box">
                 <div className="img-content">

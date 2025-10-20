@@ -15,7 +15,7 @@ import { handleApiError, logApiRequest, logApiResponse } from './api-utils';
 // API Configuration
 export const API_CONFIG = {
   // Base URL for all APIs
-  BASE_URL: 'https://stcproxy.nexacmstest.com',
+  BASE_URL: 'https://cmsapi.stcsc.sa',
   
   // API Endpoints
   ENDPOINTS: {
@@ -61,7 +61,7 @@ export const API_CONFIG = {
   HEADERS: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'Origin': 'https://stcproxy.nexacmstest.com',
+    'Origin': 'https://cmsapi.stcsc.sa',
     'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
   },
   
@@ -103,7 +103,7 @@ export const apiRequest = async <T>(
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         ...options.headers,
       },
@@ -208,7 +208,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -229,7 +229,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -250,7 +250,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -281,7 +281,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -302,7 +302,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -323,7 +323,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -344,7 +344,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://stcproxy.nexacmstest.com',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
