@@ -158,7 +158,7 @@ header .navigation-links .dropdown {
 header .navigation-links {
   display: inline-flex;
   align-items: center;
-  gap: 30px;
+  gap: 25px;
 }
 
 header .nav-link {
@@ -198,11 +198,10 @@ header .expand-down {
 header .text-wrapper {
   position: relative;
   width: fit-content;
-  margin-top: -1px;
   font-family: "STC Forward-Medium", Helvetica;
   font-weight: 500;
   color: #ffffff;
-  font-size: 18px;
+  font-size: 20px;
   text-align: center;
   letter-spacing: -0.54px;
   line-height: 26.4px;
@@ -2435,12 +2434,13 @@ footer {
 .vision-section .box .vision-image .content::before {
   content: "";
   position: absolute;
-  right: 92%;
-  width: 77vw;
-  height: 1.5px;
-  background-color: #a57dc4;
-  z-index: 5;
-  bottom: 11.4rem;
+  right: 49%;
+  width: 60vw;
+  height: 6.5px;
+  background-color: #4f008c;
+  z-index: 5555;
+  bottom: 11.3rem;
+  /* display: none; */
 }
 .vision-section .box .vision-title {
   h2 {
@@ -2527,7 +2527,7 @@ footer {
 }
 
 .values-text {
-  padding: 20px;
+  padding: 20px 20px 0;
 }
 
 .values-title {
@@ -5677,9 +5677,10 @@ section.solutions-features-section {
     width: calc(100% / 6);
 }
 .values-description {
-    min-height: 65px;
+    min-height: 150px; 
     margin-bottom: 0;
 }
+.values-description p {margin-bottom: 0;}
 }
 @media (min-width: 768px) {
   .footer-nav h3::after {

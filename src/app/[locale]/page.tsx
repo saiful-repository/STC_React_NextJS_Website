@@ -44,7 +44,12 @@ export default function HomePage({ params }: HomePageProps) {
   const { updateSlide } = useSlider(homeData?.topSlider?.length || 4); // Dynamic number of slides
   
   // Helper function to convert API link to Next.js link
-  const convertApiLinkToNextLink = (apiLink: string): string => {
+  const convertApiLinkToNextLink = (apiLink: string | null | undefined): string => {
+    // Handle null, undefined, or empty string cases
+    if (!apiLink || typeof apiLink !== 'string') {
+      return '';
+    }
+    
     // If the link already has a locale prefix, use it as is
     if (apiLink.startsWith('/en/') || apiLink.startsWith('/ar/')) {
       return apiLink;

@@ -104,9 +104,9 @@ export default function CareersPage({ params }: CareersPageProps) {
                   <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.secondBox.subTitle) }} />
                 </div>
                 <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(data.secondBox.description) }} />
-                <Link href={data.secondBox.applyNowLink} className="btn-default-red">
+                {/* <Link href={data.secondBox.applyNowLink} className="btn-default-red">
                   <span>{data.secondBox.applyNowText}</span>
-                </Link>
+                </Link> */}
               </div>
             </div>
             <div className="col-lg-6 col-12" data-aos="fade-right">

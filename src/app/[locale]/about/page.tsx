@@ -21,8 +21,43 @@ export default function AboutPage({ params }: AboutPageProps) {
   const { locale } = React.use(params);
   const { data: aboutData, loading, error } = useAboutContent(locale);
   const t = getTranslations(locale);
+  const [expandedCards, setExpandedCards] = React.useState<{ [key: string]: boolean }>({});
+
+  const toggleCard = (cardId: string) => {
+    setExpandedCards(prev => ({
+      ...prev,
+      [cardId]: !prev[cardId]
+    }));
+  };
 
   useEffect(() => {
+    // Handle anchor navigation from other pages
+    const handleAnchorNavigation = () => {
+      const hash = window.location.hash;
+      if (hash) {
+        // Wait for the page to fully render before scrolling
+        setTimeout(() => {
+          const element = document.querySelector(hash);
+          if (element) {
+            element.scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }, 500); // Increased delay to ensure page is fully rendered
+      }
+    };
+
+    // Handle anchor navigation on initial load
+    handleAnchorNavigation();
+
+    // Also handle it when the hash changes (for SPA navigation)
+    const handleHashChange = () => {
+      handleAnchorNavigation();
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+
     // Read More Functionality for Leader Description
     const handleReadMoreClick = (event: Event) => {
       const button = event.currentTarget as HTMLElement;
@@ -89,13 +124,13 @@ export default function AboutPage({ params }: AboutPageProps) {
       });
     }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
 
-    // Add event listeners with a small delay to ensure DOM is ready
-    setTimeout(() => {
+    // Add event listeners with a delay to ensure DOM is ready
+    const setupEventListeners = () => {
       const readMoreButtons = document.querySelectorAll('.read-more');
       const readBioButtons = document.querySelectorAll('.read-bio');
       
-      // console.log('Found read-more buttons:', readMoreButtons.length);
-      // console.log('Found read-bio buttons:', readBioButtons.length);
+      // console.log('Setting up event listeners - Found read-more buttons:', readMoreButtons.length);
+      // console.log('Setting up event listeners - Found read-bio buttons:', readBioButtons.length);
       
       readMoreButtons.forEach(button => {
         button.removeEventListener('click', handleReadMoreClick);
@@ -115,7 +150,10 @@ export default function AboutPage({ params }: AboutPageProps) {
         // console.log('Counter target:', target);
         counterObserver.observe(element);
       });
-    }, 200);
+    };
+
+    // Setup event listeners with delay
+    setTimeout(setupEventListeners, 200);
 
     // Cleanup event listeners and observers
     return () => {
@@ -129,11 +167,90 @@ export default function AboutPage({ params }: AboutPageProps) {
         button.removeEventListener('click', handleReadBioClick);
       });
       
+      window.removeEventListener('hashchange', handleHashChange);
       counterObserver.disconnect();
     };
   }, [aboutData]);
 
+  // Additional useEffect to handle anchor navigation after data is loaded
+  useEffect(() => {
+    if (aboutData && !loading) {
+      const hash = window.location.hash;
+      if (hash) {
+        // Wait a bit more to ensure all content is rendered
+        setTimeout(() => {
+          const element = document.querySelector(hash);
+          if (element) {
+            element.scrollIntoView({ 
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }, 1000); // Longer delay to ensure everything is rendered
+      }
+    }
+  }, [aboutData, loading]);
 
+  // Setup event listeners after data is loaded
+  useEffect(() => {
+    if (aboutData && !loading) {
+      // Wait for DOM to be fully rendered
+      setTimeout(() => {
+        const readMoreButtons = document.querySelectorAll('.read-more');
+        const readBioButtons = document.querySelectorAll('.read-bio');
+        
+          // console.log('Data loaded - Found read-more buttons:', readMoreButtons.length);
+          // console.log('Data loaded - Found read-bio buttons:', readBioButtons.length);
+        
+        // Read More Functionality for Leader Description
+        const handleReadMoreClick = (event: Event) => {
+          const button = event.currentTarget as HTMLElement;
+          const description = button.previousElementSibling as HTMLElement;
+          const isExpanded = description?.classList.contains('expanded');
+          
+          if (isExpanded) {
+            description?.classList.remove('expanded');
+            button.classList.remove('active');
+            button.innerHTML = `${t.learnMore} <i class="fa-solid fa-chevron-down"></i>`;
+          } else {
+            description?.classList.add('expanded');
+            button.classList.add('active');
+            button.innerHTML = `${t.showLess} <i class="fa-solid fa-chevron-up"></i>`;
+          }
+        };
+
+        // Team Member Bio Toggle
+        const handleReadBioClick = (event: Event) => {
+          const button = event.currentTarget as HTMLElement;
+          const teamCard = button.closest('.team-card') as HTMLElement;
+          const description = teamCard?.querySelector('.team-description') as HTMLElement;
+          const isExpanded = description?.classList.contains('expanded');
+          
+          if (isExpanded) {
+            description?.classList.remove('expanded');
+            button.classList.remove('active');
+            button.innerHTML = `${t.learnMore} <i class="fa-solid fa-chevron-down"></i>`;
+          } else {
+            description?.classList.add('expanded');
+            button.classList.add('active');
+            button.innerHTML = `${t.showLess} <i class="fa-solid fa-chevron-up"></i>`;
+          }
+        };
+
+        readMoreButtons.forEach((button, index) => {
+          // console.log(`Setting up read-more button ${index}:`, button);
+          button.removeEventListener('click', handleReadMoreClick);
+          button.addEventListener('click', handleReadMoreClick);
+        });
+
+        readBioButtons.forEach((button, index) => {
+          // console.log(`Setting up read-bio button ${index}:`, button);
+          button.removeEventListener('click', handleReadBioClick);
+          button.addEventListener('click', handleReadBioClick);
+        });
+      }, 500); // Wait 500ms after data is loaded
+    }
+  }, [aboutData, loading, t.learnMore, t.showLess]);
 
   // Show loading state
   if (loading) {
@@ -231,27 +348,39 @@ export default function AboutPage({ params }: AboutPageProps) {
               <div className="heading" dangerouslySetInnerHTML={{ __html: sanitizeHTML(aboutData.executeLeadership.heading) }} />
             </div>
             <div className="row row-cards">
-              {aboutData.executeLeadership.data.map((member, index) => (
-                <div key={index} className="col-lg-3 col-6" data-aos="fade-up" data-aos-delay={index * 100}>
-                  <div className="team-card">
-                    <div className="team-image">
-                      <img src={member.image} alt="team member" className="img-fluid" />
-                    </div>
-                    <div className="team-content">
-                      <div className="team-info">
-                        <h3 className="team-name">{member.name}</h3>
-                        <h4 className="team-position">{member.designation}</h4>
+              {aboutData.executeLeadership.data.map((member, index) => {
+                const cardId = `executive-${index}`;
+                const isExpanded = expandedCards[cardId] || false;
+                
+                return (
+                  <div key={index} className="col-lg-3 col-6" data-aos="fade-up" data-aos-delay={index * 100}>
+                    <div className="team-card">
+                      <div className="team-image">
+                        <img src={member.image} alt="team member" className="img-fluid" />
                       </div>
-                      <div className="team-action">
-                        <span className="read-bio">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
+                      <div className="team-content">
+                        <div className="team-info">
+                          <h3 className="team-name">{member.name}</h3>
+                          <h4 className="team-position">{member.designation}</h4>
+                        </div>
+                        <div className="team-action">
+                          <span 
+                            className={`read-bio ${isExpanded ? 'active' : ''}`}
+                            onClick={() => toggleCard(cardId)}
+                            style={{ cursor: 'pointer' }}
+                          >
+                            {isExpanded ? t.showLess : t.learnMore} 
+                            <i className={`fa-solid fa-chevron-${isExpanded ? 'up' : 'down'}`}></i>
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="team-description">
-                      <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(member.description) }} />
+                      <div className={`team-description ${isExpanded ? 'expanded' : ''}`}>
+                        <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(member.description) }} />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -262,29 +391,41 @@ export default function AboutPage({ params }: AboutPageProps) {
               </div>
             </div>
             <div className="row row-directors">
-              {aboutData.boardOfDirector.data.map((member, index) => (
-                <div key={index} className="col-lg-3 col-6" data-aos="fade-up" data-aos-delay={index * 100}>
-                  <div className="team-card">
-                    <div className="team-image">
-                      <img src={member.image} alt="team member" className="img-fluid" />
-                    </div>
-                    <div className="team-content">
-                      <div className="team-info">
-                        <h3 className="team-name">{member.name}</h3>
-                        <h4 className="team-position">{member.designation}</h4>
+              {aboutData.boardOfDirector.data.map((member, index) => {
+                const cardId = `board-${index}`;
+                const isExpanded = expandedCards[cardId] || false;
+                
+                return (
+                  <div key={index} className="col-lg-3 col-6" data-aos="fade-up" data-aos-delay={index * 100}>
+                    <div className="team-card">
+                      <div className="team-image">
+                        <img src={member.image} alt="team member" className="img-fluid" />
                       </div>
-                      <div className="team-action">
-                        <span className="read-bio">{t.learnMore} <i className="fa-solid fa-chevron-down"></i></span>
+                      <div className="team-content">
+                        <div className="team-info">
+                          <h3 className="team-name">{member.name}</h3>
+                          <h4 className="team-position">{member.designation}</h4>
+                        </div>
+                        <div className="team-action">
+                          <span 
+                            className={`read-bio ${isExpanded ? 'active' : ''}`}
+                            onClick={() => toggleCard(cardId)}
+                            style={{ cursor: 'pointer' }}
+                          >
+                            {isExpanded ? t.showLess : t.learnMore} 
+                            <i className={`fa-solid fa-chevron-${isExpanded ? 'up' : 'down'}`}></i>
+                          </span>
+                        </div>
                       </div>
-                    </div>
-                    <div className="team-description">
-                      <p>
-                        Board Member at specialized by stc, providing strategic governance and industry expertise to support the company's leadership in mission-critical communication solutions.
-                      </p>
+                      <div className={`team-description ${isExpanded ? 'expanded' : ''}`}>
+                        <p>
+                          Board Member at specialized by stc, providing strategic governance and industry expertise to support the company's leadership in mission-critical communication solutions.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>

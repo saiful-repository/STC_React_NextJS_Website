@@ -233,7 +233,6 @@ header .dropdown-menu.large-dropdown {
 .next-slide-title {text-align: right;}
   @media (min-width: 1200px) {
     .values-description {
-        min-height: 100px;
         margin-bottom: 0;
     }
 }
