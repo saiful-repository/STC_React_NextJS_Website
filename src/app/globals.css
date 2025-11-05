@@ -968,7 +968,15 @@ section.blog-section.news-section .post-content {
   border: 0;
 }
 .last-posts-section .post-content .img-content .overlay .time {
-  display: none;
+  display: none!important;
+}
+.last-posts-section .title-post h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (max-width: 991px) {
   section.blog-section.news-section .col-md-6 {
