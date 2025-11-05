@@ -956,7 +956,9 @@ section.blog-section.news-section .post-content {
   position: relative;
   display: flex;
   flex-flow: column;
-  justify-content: space-between;
+  /* justify-content: space-between; */
+  height: calc(100% - 100px);
+  padding-bottom: 5rem;
 }
 .mobile-menu .mobile-footer {
   padding: 3rem 0 0rem;
