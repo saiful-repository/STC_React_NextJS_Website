@@ -548,8 +548,10 @@ export default function AboutPage({ params }: AboutPageProps) {
       {/* Client Logos Section */}
       <ClientLogos locale={locale} />
 
-      {/* Blogs Section */}
-      <BlogCarousel locale={locale} />
+      <div className="post-about">
+        {/* Blogs Section */}
+        <BlogCarousel locale={locale} />
+      </div>
 
       {/* Contact Form */}
       <ContactForm locale={locale} />

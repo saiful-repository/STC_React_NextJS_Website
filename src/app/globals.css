@@ -967,7 +967,7 @@ section.blog-section.news-section .post-content {
 .see-all button {
   border: 0;
 }
-.last-posts-section .post-content .img-content .overlay .time {
+.post-about .post-content .img-content .overlay .time {
   display: none!important;
 }
 .last-posts-section .title-post h3 {
