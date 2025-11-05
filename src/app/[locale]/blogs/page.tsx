@@ -1,19 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { getTranslations } from '@/lib/translations';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, Autoplay } from 'swiper/modules';
 import ContactForm from '@/components/ContactForm';
 import SEOHead from '@/components/SEOHead';
 import { useBlogContent } from '@/lib/hooks/useBlogContent';
 import { sanitizeHTML } from '@/lib/sanitize';
-
-// Import Swiper styles
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 interface BlogPageProps {
   params: Promise<{
@@ -25,6 +18,14 @@ export default function BlogPage({ params }: BlogPageProps) {
   const { locale } = React.use(params);
   const { data: blogData, loading, error } = useBlogContent(locale);
   const t = getTranslations(locale);
+  const [itemsToShow, setItemsToShow] = useState(4);
+
+  const handleLoadMore = () => {
+    setItemsToShow((prev) => prev + 4);
+  };
+
+  const displayedBlogs = blogData?.latest.data?.slice(0, itemsToShow) || [];
+  const hasMoreBlogs = blogData?.latest.data && itemsToShow < blogData.latest.data.length;
 
   // Show loading state
   if (loading) {
@@ -116,34 +117,10 @@ export default function BlogPage({ params }: BlogPageProps) {
           <div className="title" data-aos="fade-left">
             <div dangerouslySetInnerHTML={{ __html: sanitizeHTML(blogData.latest.heading) }} />
           </div>
-          <div className="slider" data-aos="fade-up">
-            <Swiper
-              modules={[Navigation, Pagination, Autoplay]}
-              spaceBetween={30}
-              loop={true}
-              autoplay={{
-                delay: 5000,
-                disableOnInteraction: false,
-              }}
-              navigation={false}
-              pagination={{ clickable: true }}
-              breakpoints={{
-                0: {
-                  slidesPerView: 1,
-                },
-                768: {
-                  slidesPerView: 2,
-                },
-                1024: {
-                  slidesPerView: 3,
-                },
-                1200: {
-                  slidesPerView: 4,
-                }
-              }}
-            >
-              {blogData.latest.data.map((blog, index) => (
-                <SwiperSlide key={index}>
+          <div className="row" data-aos="fade-up">
+            {displayedBlogs.length > 0 ? (
+              displayedBlogs.map((blog, index) => (
+                <div key={index} className="col-12 col-md-6 col-lg-3 mb-4">
                   <div className="post-content">
                     <Link href={blog.readNowLink} className="img-content">
                       {blog.image && <img src={blog.image} className="img-fluid" alt="poster" />}
@@ -166,15 +143,25 @@ export default function BlogPage({ params }: BlogPageProps) {
                       </div>
                     </div>
                   </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
+                </div>
+              ))
+            ) : (
+              <div className="col-12">
+                <div className="post-content">
+                  <div className="text-center py-5">
+                    <p>{t.noBlogsAvailable}</p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
-          <div className="see-all mt-5 text-center" data-aos="fade-up">
-            <Link href={blogData.browseMoreLink} className="btn-default-red">
-              {blogData.browseMoreText}
-            </Link>
-          </div>
+          {hasMoreBlogs && (
+            <div className="see-all mt-5 text-center" data-aos="fade-up">
+              <button onClick={handleLoadMore} className="btn-default-red">
+                {blogData.browseMoreText}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

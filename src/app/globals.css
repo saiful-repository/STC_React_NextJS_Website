@@ -967,8 +967,9 @@ section.blog-section.news-section .post-content {
 .see-all button {
   border: 0;
 }
-
-
+.last-posts-section .post-content .img-content .overlay .time {
+  display: none;
+}
 @media (max-width: 991px) {
   section.blog-section.news-section .col-md-6 {
     width: 100%!important;
