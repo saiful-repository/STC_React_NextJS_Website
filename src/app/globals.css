@@ -952,6 +952,18 @@ section.blog-section.news-section .post-content {
 
 .solution-image .box-image {display: none;}
 
+.mobile-menu .mobile-menu-content {
+  position: relative;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+}
+.mobile-menu .mobile-footer {
+  padding: 3rem 0 0rem;
+  position: relative;
+}
+
+
 @media (max-width: 991px) {
   section.blog-section.news-section .col-md-6 {
     width: 100%!important;
