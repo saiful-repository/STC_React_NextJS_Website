@@ -77,8 +77,17 @@ export default function Header({ locale }: HeaderProps) {
     return () => {
       window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('click', handleClickOutside);
+      // Reset body overflow on unmount to prevent it from staying hidden
+      document.body.style.overflow = '';
     };
   }, []);
+
+  // Ensure body overflow is reset when mobile menu closes
+  useEffect(() => {
+    if (!isMobileMenuOpen) {
+      document.body.style.overflow = '';
+    }
+  }, [isMobileMenuOpen]);
 
   // Theme toggle functionality
   const toggleTheme = () => {
@@ -98,6 +107,8 @@ export default function Header({ locale }: HeaderProps) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
+      // Reset footer collapse state when menu closes
+      setIsFooterCollapsed(false);
     }
   };
 
@@ -764,7 +775,7 @@ export default function Header({ locale }: HeaderProps) {
               </div>
               <div className="left-side d-flex align-items-center gap-2">
                 <p className="language-text">{t.language}</p>
-                <Link href={getLanguageSwitchUrl(pathname, isRTL ? 'en' : 'ar')} className="language-text-wrapper">
+                <Link href={getLanguageSwitchUrl(pathname, isRTL ? 'en' : 'ar')} className="language-text-wrapper" onClick={toggleMobileMenu}>
                   {isRTL ? 'English' : 'عربي'}
                   <i className="fa-solid fa-globe"></i>
                 </Link>
