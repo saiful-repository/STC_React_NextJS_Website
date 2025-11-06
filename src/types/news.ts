@@ -24,4 +24,9 @@ export interface NewsApiResponse {
   browseMoreLink: string;
   latestNewsHeading: string;
   seoInfo: SeoInfo;
+}
+
+export interface NewsLatestApiResponse {
+  heading: string;
+  data: NewsItem[];
 } 

@@ -6,7 +6,7 @@ import { AboutApiResponse } from '@/types/about';
 import { CareersApiResponse } from '@/types/careers';
 import { BlogApiResponse, BlogLatestApiResponse } from '@/types/blog';
 import { BlogDetailsApiResponse } from '@/types/blog-details';
-import { NewsApiResponse } from '@/types/news';
+import { NewsApiResponse, NewsLatestApiResponse } from '@/types/news';
 import { NewsDetailsApiResponse } from '@/types/news-details';
 import { HeaderApiResponse } from '@/types/header';
 import { FooterApiResponse } from '@/types/footer';
@@ -251,6 +251,27 @@ export const api = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
         'Origin': 'https://cmsapi.stcsc.sa',
+        'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
+      },
+    });
+    
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`HTTP error! status: ${response.status}, message: ${errorText}`);
+    }
+    
+    return response.json();
+  },
+  
+  // Get latest news
+  getLatestNews: async (lang: string = 'en'): Promise<NewsLatestApiResponse> => {
+    const url = `https://stcproxy.nexacmstest.com/api/proxy/news/latest?lang=${lang}`;
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Origin': 'https://homes.at.world',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });

@@ -6,7 +6,7 @@ import { getTranslations } from '@/lib/translations';
 import AOSInitializer from '@/components/AOSInitializer';
 import ClientLogos from '@/components/ClientLogos';
 import ContactForm from '@/components/ContactForm';
-import BlogCarousel from '@/components/BlogCarousel';
+import NewsCarousel from '@/components/NewsCarousel';
 import SEOHead from '@/components/SEOHead';
 import { useAboutContent } from '@/lib/hooks/useAboutContent';
 import { sanitizeHTML } from '@/lib/sanitize';
@@ -549,8 +549,8 @@ export default function AboutPage({ params }: AboutPageProps) {
       <ClientLogos locale={locale} />
 
       <div className="post-about">
-        {/* Blogs Section */}
-        <BlogCarousel locale={locale} />
+        {/* News Section */}
+        <NewsCarousel locale={locale} /> 
       </div>
 
       {/* Contact Form */}
