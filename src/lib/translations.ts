@@ -29,6 +29,7 @@ export interface Translations {
   loadingCooperativeTrainingContent: string;
   loadingPartnerLogos: string;
   loadingLatestBlogs: string;
+  loadingLatestNews: string;
   // Error Messages
   errorLoadingContent: string;
   errorLoadingNewsContent: string;
@@ -46,6 +47,7 @@ export interface Translations {
   errorLoadingCooperativeTrainingContent: string;
   errorLoadingPartnerLogos: string;
   errorLoadingLatestBlogs: string;
+  errorLoadingLatestNews: string;
   // Failed to Load Messages
   failedToLoadNewsData: string;
   failedToLoadNewsDetails: string;
@@ -62,6 +64,7 @@ export interface Translations {
   failedToLoadCooperativeTrainingContent: string;
   failedToLoadPartnerLogos: string;
   failedToLoadLatestBlogs: string;
+  failedToLoadLatestNews: string;
   // No Content Available Messages
   noNewsAvailable: string;
   noOtherNewsAvailable: string;
@@ -90,6 +93,7 @@ export interface Translations {
   // Blog and Navigation
   readNow: string;
   browseMore: string;
+  latestNewsAndUpdates: string;
   // Form Labels
   firstName: string;
   companyName: string;
@@ -243,6 +247,7 @@ export const translations: Record<string, Translations> = {
     loadingCooperativeTrainingContent: 'Loading cooperative training content...',
     loadingPartnerLogos: 'Loading partner logos...',
     loadingLatestBlogs: 'Loading latest blogs...',
+    loadingLatestNews: 'Loading latest news...',
     // Error Messages
     errorLoadingContent: 'Error loading content',
     errorLoadingNewsContent: 'Error loading news content',
@@ -260,6 +265,7 @@ export const translations: Record<string, Translations> = {
     errorLoadingCooperativeTrainingContent: 'Error loading cooperative training content',
     errorLoadingPartnerLogos: 'Error loading partner logos',
     errorLoadingLatestBlogs: 'Error loading latest blogs',
+    errorLoadingLatestNews: 'Error loading latest News',
     // Failed to Load Messages
     failedToLoadNewsData: 'Failed to load news data',
     failedToLoadNewsDetails: 'Failed to load news details',
@@ -276,6 +282,7 @@ export const translations: Record<string, Translations> = {
     failedToLoadCooperativeTrainingContent: 'Failed to load cooperative training content',
     failedToLoadPartnerLogos: 'Failed to load partner logos',
     failedToLoadLatestBlogs: 'Failed to load latest blogs',
+    failedToLoadLatestNews: 'Failed to load latest news',
     // No Content Available Messages
     noNewsAvailable: 'No news available.',
     noOtherNewsAvailable: 'No other news available.',
@@ -304,6 +311,7 @@ export const translations: Record<string, Translations> = {
     // Blog and Navigation
     readNow: 'Read Now',
     browseMore: 'Browse More',
+    latestNewsAndUpdates: 'Latest News and Updates',
     // Form Labels
     firstName: 'First Name',
     companyName: 'Organization / Company Name',
@@ -455,6 +463,7 @@ export const translations: Record<string, Translations> = {
     loadingCooperativeTrainingContent: 'جاري تحميل محتوى التدريب المشترك...',
     loadingPartnerLogos: 'جاري تحميل شعارات الشركاء...',
     loadingLatestBlogs: 'جاري تحميل المدونات الأحدث...',
+    loadingLatestNews: 'جاري تحميل الأخبار الأحدث...',
     // Error Messages
     errorLoadingContent: 'خطأ في تحميل المحتوى',
     errorLoadingNewsContent: 'خطأ في تحميل الأخبار',
@@ -472,6 +481,7 @@ export const translations: Record<string, Translations> = {
     errorLoadingCooperativeTrainingContent: 'خطأ في تحميل محتوى التدريب المشترك',
     errorLoadingPartnerLogos: 'خطأ في تحميل شعارات الشركاء',
     errorLoadingLatestBlogs: 'خطأ في تحميل المدونات الأحدث',
+    errorLoadingLatestNews: 'خطأ في تحميل الاخبار الأحدث',
     // Failed to Load Messages
     failedToLoadNewsData: 'فشل في تحميل بيانات الأخبار',
     failedToLoadNewsDetails: 'فشل في تحميل تفاصيل الخبر',
@@ -488,6 +498,7 @@ export const translations: Record<string, Translations> = {
     failedToLoadCooperativeTrainingContent: 'فشل في تحميل محتوى التدريب المشترك',
     failedToLoadPartnerLogos: 'فشل في تحميل شعارات الشركاء',
     failedToLoadLatestBlogs: 'فشل في تحميل المدونات الأحدث',
+    failedToLoadLatestNews: 'فشل في تحميل الأخبار الأحدث',
     // No Content Available Messages
     noNewsAvailable: 'لا توجد أخبار متاحة.',
     noOtherNewsAvailable: 'لا توجد خبر آخر متاح.',
@@ -516,6 +527,7 @@ export const translations: Record<string, Translations> = {
     // Blog and Navigation
     readNow: 'قراءة الآن',
     browseMore: 'تصفح المزيد',
+    latestNewsAndUpdates: 'أحدث الأخبار والتحديثات',
     // Form Labels
     firstName: 'الاسم الأول',
     companyName: 'اسم المؤسسة / الشركة',

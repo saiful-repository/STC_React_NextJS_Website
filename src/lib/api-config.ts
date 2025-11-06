@@ -265,7 +265,7 @@ export const api = {
   
   // Get latest news
   getLatestNews: async (lang: string = 'en'): Promise<NewsLatestApiResponse> => {
-    const url = `https://stcproxy.nexacmstest.com/api/proxy/news/latest?lang=${lang}`;
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/news/latest?lang=${lang}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {

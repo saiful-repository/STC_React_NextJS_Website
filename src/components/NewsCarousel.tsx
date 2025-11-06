@@ -25,15 +25,15 @@ export default function NewsCarousel({ locale }: NewsCarouselProps) {
       <section className="last-posts-section">
         <div className="container-fluid px-7">
           <div className="title" data-aos="fade-left">
-            <span>News</span>
-            <h2>Latest News and Updates</h2>
+            <span>{t.news}</span>
+            <h2>{t.latestNewsAndUpdates}</h2>
           </div>
           <div className="slider" data-aos="fade-up">
             <div className="text-center py-5">
               <div className="spinner-border text-primary" role="status">
                 <span className="visually-hidden">{t.loading}</span>
               </div>
-              <p className="mt-3">{t.loadingLatestBlogs}</p>
+              <p className="mt-3">{t.loadingLatestNews}</p>
             </div>
           </div>
         </div>
@@ -47,14 +47,14 @@ export default function NewsCarousel({ locale }: NewsCarouselProps) {
       <section className="last-posts-section">
         <div className="container-fluid px-7">
           <div className="title" data-aos="fade-left">
-            <span>News</span>
-            <h2>Latest News and Updates</h2>
+            <span>{t.news}</span>
+            <h2>{t.latestNewsAndUpdates}</h2>
           </div>
           <div className="slider" data-aos="fade-up">
             <div className="text-center py-5">
               <div className="alert alert-danger" role="alert">
-                <h4>{t.errorLoadingLatestBlogs}</h4>
-                <p>{error || t.failedToLoadLatestBlogs}</p>
+                <h4>{t.errorLoadingLatestNews}</h4>
+                <p>{error || t.failedToLoadLatestNews}</p>
               </div>
             </div>
           </div>
@@ -72,8 +72,8 @@ export default function NewsCarousel({ locale }: NewsCarouselProps) {
     const h2Element = tempDiv.querySelector('h2');
     
     return {
-      subtitle: spanElement?.textContent || 'News',
-      title: h2Element?.textContent || 'Latest News and Updates'
+      subtitle: spanElement?.textContent || t.news,
+      title: h2Element?.textContent || t.latestNewsAndUpdates
     };
   };
 
