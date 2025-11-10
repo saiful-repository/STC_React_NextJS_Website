@@ -271,7 +271,7 @@ export const api = {
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://homes.at.world',
+        'Origin': 'https://cmsapi.stcsc.sa',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
