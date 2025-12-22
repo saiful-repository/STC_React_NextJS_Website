@@ -11,11 +11,12 @@ import { NewsDetailsApiResponse } from '@/types/news-details';
 import { HeaderApiResponse } from '@/types/header';
 import { FooterApiResponse } from '@/types/footer';
 import { handleApiError, logApiRequest, logApiResponse } from './api-utils';
+import { getPreviewToken } from './preview-token';
 
 // API Configuration
 export const API_CONFIG = {
   // Base URL for all APIs
-  BASE_URL: 'https://cmsapi.stcsc.sa',
+  BASE_URL: 'https://stcproxy.nexacmstest.com',
   
   // API Endpoints
   ENDPOINTS: {
@@ -61,7 +62,7 @@ export const API_CONFIG = {
   HEADERS: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
-    'Origin': 'https://cmsapi.stcsc.sa',
+    'Origin': 'https://stcproxy.nexacmstest.com',
     'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
   },
   
@@ -70,7 +71,7 @@ export const API_CONFIG = {
 } as const;
 
 // Helper function to build full API URL
-export const buildApiUrl = (endpoint: string, params?: Record<string, string>): string => {
+export const buildApiUrl = (endpoint: string, params?: Record<string, string>, includeToken: boolean = true): string => {
   // Build full URL with base URL and endpoint
   const url = new URL(`${API_CONFIG.BASE_URL}${endpoint}`);
   
@@ -80,6 +81,12 @@ export const buildApiUrl = (endpoint: string, params?: Record<string, string>): 
     });
   }
   
+  // Add preview token parameter for GET requests (except countries and cities)
+  if (includeToken && typeof window !== 'undefined') {
+    const token = getPreviewToken();
+    url.searchParams.append('token', token || '');
+  }
+  
   return url.toString();
 };
 
@@ -87,9 +94,15 @@ export const buildApiUrl = (endpoint: string, params?: Record<string, string>): 
 export const apiRequest = async <T>(
   endpoint: string, 
   options: RequestInit = {},
-  params?: Record<string, string>
+  params?: Record<string, string>,
+  includeToken: boolean = true
 ): Promise<T> => {
-  const url = buildApiUrl(endpoint, params);
+  // Exclude token from countries and cities endpoints
+  const shouldIncludeToken = includeToken && 
+    !endpoint.includes('/country/list') && 
+    !endpoint.includes('/city/list');
+  
+  const url = buildApiUrl(endpoint, params, shouldIncludeToken);
   
   // Log the request in development
   logApiRequest(endpoint, params);
@@ -103,7 +116,7 @@ export const apiRequest = async <T>(
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         ...options.headers,
       },
@@ -141,14 +154,15 @@ export const apiRequest = async <T>(
 
 // Specific API functions
 export const api = {
-  // Get countries list
-  getCountries: () => apiRequest<string[]>(API_CONFIG.ENDPOINTS.COUNTRIES),
+  // Get countries list (no token)
+  getCountries: () => apiRequest<string[]>(API_CONFIG.ENDPOINTS.COUNTRIES, {}, undefined, false),
   
-  // Get cities by country
+  // Get cities by country (no token)
   getCities: (country: string) => apiRequest<string[]>(
     API_CONFIG.ENDPOINTS.CITIES, 
     {}, 
-    { country }
+    { country },
+    false
   ),
   
   // Get solutions data
@@ -202,13 +216,14 @@ export const api = {
   
   // Get blog content
   getBlogContent: async (lang: string = 'en'): Promise<BlogApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/content?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/content?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -223,13 +238,14 @@ export const api = {
   
   // Get blog details
   getBlogDetails: async (urlTitle: string, lang: string = 'en'): Promise<BlogDetailsApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/details?urlTitle=${encodeURIComponent(urlTitle)}&lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/details?urlTitle=${encodeURIComponent(urlTitle)}&lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -244,13 +260,14 @@ export const api = {
   
   // Get latest blogs
   getLatestBlogs: async (lang: string = 'en'): Promise<BlogLatestApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/latest?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/blog/latest?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -265,13 +282,14 @@ export const api = {
   
   // Get latest news
   getLatestNews: async (lang: string = 'en'): Promise<NewsLatestApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/news/latest?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/news/latest?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -296,13 +314,14 @@ export const api = {
     
   // Get careers content
   getCareersContent: async (lang: string = 'en'): Promise<CareersApiResponse> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/content?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/content?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -317,13 +336,14 @@ export const api = {
   
   // Get cooperative training content
   getCooperativeTrainingContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/cooperativetraining?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/cooperativetraining?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -338,13 +358,14 @@ export const api = {
 
   // Get fresh graduates content
   getFreshGraduatesContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/freshgraduates?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/freshgraduates?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });
@@ -359,13 +380,14 @@ export const api = {
 
   // Get experienced professionals content
   getExperiencedProfessionalsContent: async (lang: string = 'en'): Promise<any> => {
-    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/experiencedprofessionals?lang=${lang}`;
+    const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+    const url = `${API_CONFIG.BASE_URL}/api/proxy/career/experiencedprofessionals?lang=${lang}&token=${encodeURIComponent(token || '')}`;
     const response = await fetch(url, {
       method: 'GET',
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Origin': 'https://cmsapi.stcsc.sa',
+        'Origin': 'https://stcproxy.nexacmstest.com',
         'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
       },
     });

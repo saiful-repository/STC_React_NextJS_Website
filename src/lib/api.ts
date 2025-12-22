@@ -1,4 +1,7 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://cmsapi.stcsc.sa/api/proxy';
+import { getPreviewToken } from './preview-token';
+import { SeoInfo } from '@/types/seo';
+
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://stcproxy.nexacmstest.com/api/proxy';
 
 // Global request cache to prevent duplicate API calls
 const requestCache = new Map<string, Promise<any>>();
@@ -8,8 +11,6 @@ export interface ApiResponse<T> {
   success: boolean;
   message?: string;
 }
-
-import { SeoInfo } from '@/types/seo';
 
 // New HomeContent interface matching the API structure
 export interface HomeContent {
@@ -127,12 +128,13 @@ export async function fetchApi<T>(
 
   const requestPromise = (async () => {
     try {
-      const url = `${API_BASE_URL}${endpoint}?lang=${locale}`;
+      const token = typeof window !== 'undefined' ? getPreviewToken() : '';
+      const url = `${API_BASE_URL}${endpoint}?lang=${locale}&token=${encodeURIComponent(token || '')}`;
       const response = await fetch(url, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          'Origin': 'https://cmsapi.stcsc.sa',
+          'Origin': 'https://stcproxy.nexacmstest.com',
           'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
         },
       });

@@ -978,6 +978,35 @@ section.blog-section.news-section .post-content {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Preview Mode Bar */
+.preview-mode-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: 4px 10px;
+  width: 100%;
+}
+
+.preview-mode-bar .close-preview-button {
+  background-color: transparent;
+  border: 1px solid #ff385e;
+  box-shadow: none;
+  color: #ff385e;
+  font-size: 14px;
+  padding: 6px 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.preview-mode-bar .close-preview-button:hover {
+  background-color: #ff385e;
+  color: #fff;
+}
+
 @media (max-width: 991px) {
   section.blog-section.news-section .col-md-6 {
     width: 100%!important;

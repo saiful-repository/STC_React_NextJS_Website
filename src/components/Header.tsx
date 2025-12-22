@@ -7,6 +7,7 @@ import { getLocaleFromPath, isArabic, getDirection, getLanguageSwitchUrl } from 
 import { getTranslations } from '@/lib/translations';
 import { useDropdown } from '@/lib/hooks/useDropdown';
 import { useHeaderContent } from '@/lib/hooks/useHeaderContent';
+import { usePreviewMode } from '@/lib/hooks/usePreviewMode';
 
 interface HeaderProps {
   locale: string;
@@ -31,6 +32,9 @@ export default function Header({ locale }: HeaderProps) {
   
   // Fetch header content from API
   const { data: headerData, loading: headerLoading, error: headerError } = useHeaderContent(locale);
+  
+  // Preview mode state
+  const { isPreviewMode, closePreview } = usePreviewMode();
 
   // Helper function to get the appropriate logo based on theme
   const getLogoByTheme = () => {
@@ -292,6 +296,20 @@ export default function Header({ locale }: HeaderProps) {
 
   return (
     <header className={`${isSticky ? 'sticky' : ''}`}>
+      {isPreviewMode && (
+        <div className="preview-mode-bar">
+          <div className="container-fluid">
+            <div className="d-flex justify-content-end align-items-center">
+              <button 
+                onClick={closePreview}
+                className="close-preview-button"
+              >
+                <span>{isRTL ? 'إغلاق المعاينة' : 'Close Preview'}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <div className="container-fluid px-7">
         <div className="row">
           <div className="col-8 right-side align-items-center d-flex gap-4">
@@ -636,6 +654,7 @@ export default function Header({ locale }: HeaderProps) {
           </div>
 
           <div className="col-4 d-flex justify-content-end align-items-center left-side gap-4">
+           
             <div className="theme-switch">
               <a href="#" onClick={toggleTheme}>
                 <img src="/assets/img/dropdown/theme-dark.png" alt="theme" className="img-fluid theme-dark" />

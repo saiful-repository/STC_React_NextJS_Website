@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { CookiesPopupContent } from '@/types/cookies-popup';
+import { getPreviewToken } from '@/lib/preview-token';
 
 const COOKIES_ACCEPTED_KEY = 'cookies_accepted';
 
@@ -12,11 +13,12 @@ export function useCookiesPopup(locale: string = 'en') {
     const fetchContent = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`https://cmsapi.stcsc.sa/api/proxy/cookiespopup/content?lang=${locale}`, {
+        const token = getPreviewToken();
+        const response = await fetch(`https://stcproxy.nexacmstest.com/api/proxy/cookiespopup/content?lang=${locale}&token=${encodeURIComponent(token || '')}`, {
           headers: {
             'Accept': 'application/json',
             'Content-Type': 'application/json',
-            'Origin': 'https://cmsapi.stcsc.sa',
+            'Origin': 'https://stcproxy.nexacmstest.com',
             'Authorization': 'Bearer STULDO>EFGTVMoHIbUpEGzyErTRTXiRTYOSCTYIOPGTYUID',
           },
         });
