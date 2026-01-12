@@ -3,6 +3,11 @@ import { NextRequest, NextResponse } from 'next/server';
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Skip SEO files - they should be accessible at root level
+  if (pathname === '/robots.txt' || pathname === '/sitemap.xml') {
+    return NextResponse.next();
+  }
+
   // Handle root path redirect
   if (pathname === '/') {
     return NextResponse.redirect(new URL('/en', request.url));
@@ -24,7 +29,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    // Skip all internal paths (_next)
-    '/((?!_next|api|favicon.ico|assets).*)',
+    // Skip all internal paths (_next), API routes, static assets, and SEO files
+    '/((?!_next|api|favicon.ico|assets|robots.txt|sitemap.xml).*)',
   ],
 }; 
